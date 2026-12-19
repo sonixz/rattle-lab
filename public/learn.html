@@ -28,13 +28,10 @@
         </button>
         <nav id="site-nav" class="site-nav" aria-label="Main">
           <ul>
-            <li><a href="index.html">Home</a></li>
+            <li><a href="experiments.html">Experiments</a></li>
+            <li><a href="watch.html">Watch</a></li>
             <li><a href="learn.html" aria-current="page">Learn</a></li>
-            <li><a href="concepts.html">Concepts</a></li>
-            <li><a href="evidence.html">Evidence</a></li>
-            <li><a href="research.html">Research</a></li>
-            <li><a href="roadmap.html">Roadmap</a></li>
-            <li><a href="devlog/index.html">Devlog</a></li>
+            <li><a href="about.html">About</a></li>
             <li><a href="https://github.com/sonixz/rattle-lab">GitHub</a></li>
           </ul>
         </nav>
@@ -47,9 +44,8 @@
           <p class="eyebrow">Learning path</p>
           <h1>Ten labs, from toolchain to proofs</h1>
           <p class="lede">
-            Each lab states what you will learn, the ideas it rests on, an exercise to do with pen,
-            paper or a terminal, and where to read further upstream. The status says what has
-            actually been run in this lab so far.
+            Each lab is one idea, one exercise and its sources. Open a lab for the detail; the full
+            text is in the lab READMEs on GitHub.
           </p>
         </div>
       </div>
@@ -57,11 +53,9 @@
       <div class="wrap">
         <div class="notice" role="note">
           <p>
-            <strong>Loop 001 status.</strong> Lab 00's preflight has been run and recorded. The
-            Rattle toolchain has <em>not</em> been built here yet (the maintainer host has 15.5 GiB
-            of memory, below the 32 GiB upstream reports), so no lab has compiled or checked Rattle
-            code in this repository. Code shown below is quoted from or modelled on upstream's
-            documentation at the pinned revision, and is marked as such.
+            <strong>Status.</strong> Lab 00 has been run. The Rattle compiler has not been built
+            here yet, so no lab has checked Rattle code. Code in the labs is quoted from upstream or
+            marked as a sketch. <a href="experiments.html">See the experiments</a>.
           </p>
         </div>
 
@@ -95,66 +89,71 @@
             <h2><span class="num">00</span>Toolchain &amp; preflight</h2>
             <div class="statuses">
               <span class="status measured">preflight: measured</span>
+              <span class="status measured">AnTT build: measured</span>
               <span class="status not-run">bootstrap: not_run</span>
             </div>
           </header>
-          <div class="cols">
-            <div>
-              <h3>You will learn</h3>
-              <ul>
-                <li>
-                  What the upstream repository contains: the <code>rattle</code> language, the
-                  <code>antt</code> proof assistant and the <code>x86-model</code>.
-                </li>
-                <li>
-                  How the compiler is bootstrapped from AnTT, and why the final binary is still
-                  trusted.
-                </li>
-                <li>
-                  How to tell, in a second and without installing anything, whether your host can
-                  build it.
-                </li>
-              </ul>
-              <h3>Key ideas</h3>
-              <p>
-                The Rattle compiler is written in Rattle. To build it from nothing, Cargo first
-                builds AnTT; AnTT runs a small compiler written in AnTT; that compiler builds the
-                real one, which then rebuilds itself until two optimised builds match byte for byte.
-                Upstream reports four to six hours on 12 cores with 32 GiB of memory.
-              </p>
-            </div>
-            <div>
-              <h3>Exercise</h3>
-              <div class="exercise">
-                <p>Run <code>bash scripts/preflight.sh</code> from the lab repository.</p>
+          <p class="lab-sum">What is in the box, what it costs to build, is your host ready?</p>
+          <details class="lab-more">
+            <summary>Objectives, exercise and sources</summary>
+            <div class="cols">
+              <div>
+                <h3>You will learn</h3>
+                <ul>
+                  <li>
+                    What the upstream repository contains: the <code>rattle</code> language, the
+                    <code>antt</code> proof assistant and the <code>x86-model</code>.
+                  </li>
+                  <li>
+                    How the compiler is bootstrapped from AnTT, and why the final binary is still
+                    trusted.
+                  </li>
+                  <li>
+                    How to tell, in a second and without installing anything, whether your host can
+                    build it.
+                  </li>
+                </ul>
+                <h3>Key ideas</h3>
                 <p>
-                  Compare your verdict with <a href="evidence.html#preflight">ours</a>. Which check
-                  fails first on your machine, and is it a requirement from upstream or an estimate
-                  from this lab?
+                  The Rattle compiler is written in Rattle. To build it from nothing, Cargo first
+                  builds AnTT; AnTT runs a small compiler written in AnTT; that compiler builds the
+                  real one, which then rebuilds itself until two optimised builds match byte for
+                  byte. Upstream reports four to six hours on 12 cores with 32 GiB of memory.
                 </p>
               </div>
-              <h3>Read upstream</h3>
-              <ul>
-                <li>
-                  <a
-                    href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md"
-                    >Rattle README: building and bootstrapping</a
+              <div>
+                <h3>Exercise</h3>
+                <div class="exercise">
+                  <p>Run <code>bash scripts/preflight.sh</code> from the lab repository.</p>
+                  <p>
+                    Compare your verdict with <a href="evidence.html#preflight">ours</a>. Which
+                    check fails first on your machine, and is it a requirement from upstream or an
+                    estimate from this lab?
+                  </p>
+                </div>
+                <h3>Read upstream</h3>
+                <ul>
+                  <li>
+                    <a
+                      href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md"
+                      >Rattle README: building and bootstrapping</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md"
+                      >Threat model: what is trusted</a
+                    >
+                  </li>
+                </ul>
+                <p>
+                  <a href="https://github.com/sonixz/rattle-lab/tree/main/labs/00-toolchain"
+                    >Full lab README →</a
                   >
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md"
-                    >Threat model: what is trusted</a
-                  >
-                </li>
-              </ul>
-              <p>
-                <a href="https://github.com/sonixz/rattle-lab/tree/main/labs/00-toolchain"
-                  >Full lab README →</a
-                >
-              </p>
+                </p>
+              </div>
             </div>
-          </div>
+          </details>
         </article>
 
         <article class="lab" id="lab-01" data-status="outlined not-run">
@@ -165,65 +164,69 @@
               <span class="status not-run">build: not_run</span>
             </div>
           </header>
-          <div class="cols">
-            <div>
-              <h3>You will learn</h3>
-              <ul>
-                <li>
-                  How a crate is laid out: <code>src/</code> for code, <code>specs/</code> for
-                  definitions, <code>proofs/</code> for proofs, and a Bazel file.
-                </li>
-                <li>
-                  What the Rust dialect (<code>#![dialect(Rust)]</code>) is for: starting without
-                  proofs.
-                </li>
-                <li>Why "it built" and "it is verified" are different statements.</li>
-              </ul>
-              <h3>Key ideas</h3>
-              <p>
-                In the Rust dialect, overflows and out-of-bounds indices panic, as in Rust. Rattle
-                can still prove such a program <em>safe</em>, meaning free of undefined behaviour,
-                but that says nothing about whether it prints the right thing or terminates. A build
-                made with proofs skipped carries no guarantee at all.
-              </p>
-            </div>
-            <div>
-              <h3>Exercise</h3>
-              <div class="exercise">
+          <p class="lab-sum">Crate layout, the Rust dialect, and what a "verdict" promises</p>
+          <details class="lab-more">
+            <summary>Objectives, exercise and sources</summary>
+            <div class="cols">
+              <div>
+                <h3>You will learn</h3>
+                <ul>
+                  <li>
+                    How a crate is laid out: <code>src/</code> for code, <code>specs/</code> for
+                    definitions, <code>proofs/</code> for proofs, and a Bazel file.
+                  </li>
+                  <li>
+                    What the Rust dialect (<code>#![dialect(Rust)]</code>) is for: starting without
+                    proofs.
+                  </li>
+                  <li>Why "it built" and "it is verified" are different statements.</li>
+                </ul>
+                <h3>Key ideas</h3>
                 <p>
-                  Read upstream's <code>tests/programs/hello</code>. Its comment says its variants
-                  "get no verdict". Explain, in two sentences, what a verdict would have told you
-                  and why this program does not get one.
+                  In the Rust dialect, overflows and out-of-bounds indices panic, as in Rust. Rattle
+                  can still prove such a program <em>safe</em>, meaning free of undefined behaviour,
+                  but that says nothing about whether it prints the right thing or terminates. A
+                  build made with proofs skipped carries no guarantee at all.
                 </p>
               </div>
-              <h3>Read upstream</h3>
-              <ul>
-                <li>
-                  <a
-                    href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md"
-                    >A guide to Rattle: setting up a crate</a
+              <div>
+                <h3>Exercise</h3>
+                <div class="exercise">
+                  <p>
+                    Read upstream's <code>tests/programs/hello</code>. Its comment says its variants
+                    "get no verdict". Explain, in two sentences, what a verdict would have told you
+                    and why this program does not get one.
+                  </p>
+                </div>
+                <h3>Read upstream</h3>
+                <ul>
+                  <li>
+                    <a
+                      href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md"
+                      >A guide to Rattle: setting up a crate</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/hello"
+                      >tests/programs/hello</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/first_programs/README.md"
+                      >First programs: safe is not correct</a
+                    >
+                  </li>
+                </ul>
+                <p>
+                  <a href="https://github.com/sonixz/rattle-lab/tree/main/labs/01-hello"
+                    >Full lab README →</a
                   >
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/hello"
-                    >tests/programs/hello</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/first_programs/README.md"
-                    >First programs: safe is not correct</a
-                  >
-                </li>
-              </ul>
-              <p>
-                <a href="https://github.com/sonixz/rattle-lab/tree/main/labs/01-hello"
-                  >Full lab README →</a
-                >
-              </p>
+                </p>
+              </div>
             </div>
-          </div>
+          </details>
         </article>
 
         <article class="lab" id="lab-02" data-status="outlined not-run">
@@ -234,59 +237,63 @@
               <span class="status not-run">build: not_run</span>
             </div>
           </header>
-          <div class="cols">
-            <div>
-              <h3>You will learn</h3>
-              <ul>
-                <li>
-                  The three kinds of types: <strong>linear</strong> (the default),
-                  <strong>Drop</strong> (affine, like most Rust types) and <strong>Copy</strong>.
-                </li>
-                <li>
-                  How ownership and borrowing (<code>&amp;</code>, <code>&amp;mut</code>) carry over
-                  from Rust.
-                </li>
-                <li>Why a panic aborts the process instead of unwinding.</li>
-              </ul>
-              <h3>Key ideas</h3>
-              <p>
-                A linear value must be consumed exactly once: letting it fall out of scope is a
-                compile error. That turns "you forgot to close it" into something the compiler
-                catches. Linearity does not rule out every leak; a value parked in a static or an
-                <code>Rc</code> cycle still escapes.
-              </p>
-            </div>
-            <div>
-              <h3>Exercise</h3>
-              <div class="exercise">
+          <p class="lab-sum">Linear by default, Drop and Copy, borrows, panics that abort</p>
+          <details class="lab-more">
+            <summary>Objectives, exercise and sources</summary>
+            <div class="cols">
+              <div>
+                <h3>You will learn</h3>
+                <ul>
+                  <li>
+                    The three kinds of types: <strong>linear</strong> (the default),
+                    <strong>Drop</strong> (affine, like most Rust types) and <strong>Copy</strong>.
+                  </li>
+                  <li>
+                    How ownership and borrowing (<code>&amp;</code>, <code>&amp;mut</code>) carry
+                    over from Rust.
+                  </li>
+                  <li>Why a panic aborts the process instead of unwinding.</li>
+                </ul>
+                <h3>Key ideas</h3>
                 <p>
-                  Take a small Rust struct you know, say a file handle wrapper. List what changes if
-                  it is linear: where must the code consume it, and how (a pattern naming all
-                  fields, or a consuming method)?
+                  A linear value must be consumed exactly once: letting it fall out of scope is a
+                  compile error. That turns "you forgot to close it" into something the compiler
+                  catches. Linearity does not rule out every leak; a value parked in a static or an
+                  <code>Rc</code> cycle still escapes.
                 </p>
               </div>
-              <h3>Read upstream</h3>
-              <ul>
-                <li>
-                  <a
-                    href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md"
-                    >Guide: types are linear unless they implement Drop</a
+              <div>
+                <h3>Exercise</h3>
+                <div class="exercise">
+                  <p>
+                    Take a small Rust struct you know, say a file handle wrapper. List what changes
+                    if it is linear: where must the code consume it, and how (a pattern naming all
+                    fields, or a consuming method)?
+                  </p>
+                </div>
+                <h3>Read upstream</h3>
+                <ul>
+                  <li>
+                    <a
+                      href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md"
+                      >Guide: types are linear unless they implement Drop</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/linear"
+                      >tests/programs/linear</a
+                    >
+                  </li>
+                </ul>
+                <p>
+                  <a href="https://github.com/sonixz/rattle-lab/tree/main/labs/02-types-ownership"
+                    >Full lab README →</a
                   >
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/linear"
-                    >tests/programs/linear</a
-                  >
-                </li>
-              </ul>
-              <p>
-                <a href="https://github.com/sonixz/rattle-lab/tree/main/labs/02-types-ownership"
-                  >Full lab README →</a
-                >
-              </p>
+                </p>
+              </div>
             </div>
-          </div>
+          </details>
         </article>
 
         <article class="lab" id="lab-03" data-status="outlined not-run">
@@ -297,69 +304,73 @@
               <span class="status not-run">build: not_run</span>
             </div>
           </header>
-          <div class="cols">
-            <div>
-              <h3>You will learn</h3>
-              <ul>
-                <li>
-                  How <code>requires</code> and <code>ensures</code> state what a function assumes
-                  and guarantees.
-                </li>
-                <li>
-                  What <code>#[total]</code>, <code>#[never_panics]</code> and
-                  <code>#[unconfined]</code> promise.
-                </li>
-                <li>
-                  How references are described: <code>x.now</code>, <code>x.old</code>,
-                  <code>x.new</code>.
-                </li>
-                <li>Why <code>a + b</code> or <code>a[i]</code> creates a proof obligation.</li>
-              </ul>
-              <h3>Key ideas</h3>
-              <p>
-                A contract is written in AnTT and never runs. A <code>requires</code> is something
-                every verified caller must prove; nothing checks it at run time. Inside a clause, a
-                <code>u8</code> is a natural number and a <code>Vec</code> is a list.
-              </p>
-              <p class="kicker">Quoted from upstream's guide, pinned revision:</p>
-              <pre tabindex="0"><code>#[total]
+          <p class="lab-sum">requires, ensures, total, and why operators need proofs</p>
+          <details class="lab-more">
+            <summary>Objectives, exercise and sources</summary>
+            <div class="cols">
+              <div>
+                <h3>You will learn</h3>
+                <ul>
+                  <li>
+                    How <code>requires</code> and <code>ensures</code> state what a function assumes
+                    and guarantees.
+                  </li>
+                  <li>
+                    What <code>#[total]</code>, <code>#[never_panics]</code> and
+                    <code>#[unconfined]</code> promise.
+                  </li>
+                  <li>
+                    How references are described: <code>x.now</code>, <code>x.old</code>,
+                    <code>x.new</code>.
+                  </li>
+                  <li>Why <code>a + b</code> or <code>a[i]</code> creates a proof obligation.</li>
+                </ul>
+                <h3>Key ideas</h3>
+                <p>
+                  A contract is written in AnTT and never runs. A <code>requires</code> is something
+                  every verified caller must prove; nothing checks it at run time. Inside a clause,
+                  a <code>u8</code> is a natural number and a <code>Vec</code> is a list.
+                </p>
+                <p class="kicker">Quoted from upstream's guide, pinned revision:</p>
+                <pre tabindex="0"><code>#[total]
 pub fn max(x: u8, y: u8) -&gt; u8
     ensures { result ≡ specs.larger x y }
 {
     if x &lt; y { y } else { x }
 }</code></pre>
-            </div>
-            <div>
-              <h3>Exercise</h3>
-              <div class="exercise">
+              </div>
+              <div>
+                <h3>Exercise</h3>
+                <div class="exercise">
+                  <p>
+                    Write, on paper, a contract for <code>clamp(x, lo, hi)</code>. What must the
+                    caller prove? What does the function guarantee? Then list every proof obligation
+                    hidden in <code>v[i] + 1</code>.
+                  </p>
+                </div>
+                <h3>Read upstream</h3>
+                <ul>
+                  <li>
+                    <a
+                      href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md"
+                      >Guide: contracts, operators need proofs</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/REFERENCE.md"
+                      >Reference</a
+                    >
+                  </li>
+                </ul>
                 <p>
-                  Write, on paper, a contract for <code>clamp(x, lo, hi)</code>. What must the
-                  caller prove? What does the function guarantee? Then list every proof obligation
-                  hidden in <code>v[i] + 1</code>.
+                  <a href="https://github.com/sonixz/rattle-lab/tree/main/labs/03-contracts"
+                    >Full lab README →</a
+                  >
                 </p>
               </div>
-              <h3>Read upstream</h3>
-              <ul>
-                <li>
-                  <a
-                    href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md"
-                    >Guide: contracts, operators need proofs</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/REFERENCE.md"
-                    >Reference</a
-                  >
-                </li>
-              </ul>
-              <p>
-                <a href="https://github.com/sonixz/rattle-lab/tree/main/labs/03-contracts"
-                  >Full lab README →</a
-                >
-              </p>
             </div>
-          </div>
+          </details>
         </article>
 
         <article class="lab" id="lab-04" data-status="outlined not-run">
@@ -370,62 +381,66 @@ pub fn max(x: u8, y: u8) -&gt; u8
               <span class="status not-run">checker: not_run</span>
             </div>
           </header>
-          <div class="cols">
-            <div>
-              <h3>You will learn</h3>
-              <ul>
-                <li>
-                  That the compiler hands you a list of <em>goals</em>, and a proof is a value of a
-                  record type with one field per goal.
-                </li>
-                <li>
-                  How to use what is <em>known</em> at a point in the code, split cases with
-                  <code>elim</code>, and call a tactic such as <code>grind_qf</code>.
-                </li>
-                <li>
-                  How holes (<code>?</code>), <code>prove!</code>, loop invariants and measures
-                  work.
-                </li>
-                <li>Why axioms are off by default and printed when used.</li>
-              </ul>
-              <h3>Key ideas</h3>
-              <p>
-                Proving a function is "like filling in a struct", in upstream's words. Proofs cannot
-                contain holes or add their own axioms, so a reviewer can trust a program without
-                reading its proofs, but must still read its contracts and specifications.
-              </p>
-            </div>
-            <div>
-              <h3>Exercise</h3>
-              <div class="exercise">
+          <p class="lab-sum">Goals as records, what is known, tactics, holes and axioms</p>
+          <details class="lab-more">
+            <summary>Objectives, exercise and sources</summary>
+            <div class="cols">
+              <div>
+                <h3>You will learn</h3>
+                <ul>
+                  <li>
+                    That the compiler hands you a list of <em>goals</em>, and a proof is a value of
+                    a record type with one field per goal.
+                  </li>
+                  <li>
+                    How to use what is <em>known</em> at a point in the code, split cases with
+                    <code>elim</code>, and call a tactic such as <code>grind_qf</code>.
+                  </li>
+                  <li>
+                    How holes (<code>?</code>), <code>prove!</code>, loop invariants and measures
+                    work.
+                  </li>
+                  <li>Why axioms are off by default and printed when used.</li>
+                </ul>
+                <h3>Key ideas</h3>
                 <p>
-                  For <code>max</code> above, how many goals does the compiler produce, and which
-                  branch facts would you need for each? Then explain why "the build passed" is the
-                  claim to check, not "the proof file exists".
+                  Proving a function is "like filling in a struct", in upstream's words. Proofs
+                  cannot contain holes or add their own axioms, so a reviewer can trust a program
+                  without reading its proofs, but must still read its contracts and specifications.
                 </p>
               </div>
-              <h3>Read upstream</h3>
-              <ul>
-                <li>
-                  <a
-                    href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md"
-                    >Guide: proofs and axioms</a
+              <div>
+                <h3>Exercise</h3>
+                <div class="exercise">
+                  <p>
+                    For <code>max</code> above, how many goals does the compiler produce, and which
+                    branch facts would you need for each? Then explain why "the build passed" is the
+                    claim to check, not "the proof file exists".
+                  </p>
+                </div>
+                <h3>Read upstream</h3>
+                <ul>
+                  <li>
+                    <a
+                      href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md"
+                      >Guide: proofs and axioms</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/primer.md"
+                      >AnTT primer</a
+                    >
+                  </li>
+                </ul>
+                <p>
+                  <a href="https://github.com/sonixz/rattle-lab/tree/main/labs/04-proofs"
+                    >Full lab README →</a
                   >
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/primer.md"
-                    >AnTT primer</a
-                  >
-                </li>
-              </ul>
-              <p>
-                <a href="https://github.com/sonixz/rattle-lab/tree/main/labs/04-proofs"
-                  >Full lab README →</a
-                >
-              </p>
+                </p>
+              </div>
             </div>
-          </div>
+          </details>
         </article>
 
         <article class="lab" id="lab-05" data-status="outlined not-run">
@@ -436,59 +451,64 @@ pub fn max(x: u8, y: u8) -&gt; u8
               <span class="status not-run">checker: not_run</span>
             </div>
           </header>
-          <div class="cols">
-            <div>
-              <h3>You will learn</h3>
-              <ul>
-                <li>
-                  How a <code>ghost</code> field states an invariant that exists only in proofs.
-                </li>
-                <li>How a <em>model</em> lets contracts see a value as a mathematical object.</li>
-                <li>
-                  What obligations appear when code creates or changes a value with an invariant.
-                </li>
-              </ul>
-              <h3>Key ideas</h3>
-              <p>
-                An invariant is a fact that verified code keeps true for every value of a type.
-                Whoever builds or modifies the value proves it; everyone holding the value may
-                assume it. Upstream's guide shows an <code>Even</code> type whose ghost field
-                records that its number is even.
-              </p>
-            </div>
-            <div>
-              <h3>Exercise</h3>
-              <div class="exercise">
+          <p class="lab-sum">Ghost fields, models, and facts that always hold</p>
+          <details class="lab-more">
+            <summary>Objectives, exercise and sources</summary>
+            <div class="cols">
+              <div>
+                <h3>You will learn</h3>
+                <ul>
+                  <li>
+                    How a <code>ghost</code> field states an invariant that exists only in proofs.
+                  </li>
+                  <li>How a <em>model</em> lets contracts see a value as a mathematical object.</li>
+                  <li>
+                    What obligations appear when code creates or changes a value with an invariant.
+                  </li>
+                </ul>
+                <h3>Key ideas</h3>
                 <p>
-                  Design a <code>BoundedCounter</code> with invariant <code>n ≤ LIMIT</code>. Write
-                  the contracts of <code>new</code>, <code>increment</code> and <code>value</code>.
-                  Which method needs a <code>requires</code>, and what would a saturating version
-                  promise instead?
+                  An invariant is a fact that verified code keeps true for every value of a type.
+                  Whoever builds or modifies the value proves it; everyone holding the value may
+                  assume it. Upstream's guide shows an <code>Even</code> type whose ghost field
+                  records that its number is even.
                 </p>
               </div>
-              <h3>Read upstream</h3>
-              <ul>
-                <li>
+              <div>
+                <h3>Exercise</h3>
+                <div class="exercise">
+                  <p>
+                    Design a <code>BoundedCounter</code> with invariant <code>n ≤ LIMIT</code>.
+                    Write the contracts of <code>new</code>, <code>increment</code> and
+                    <code>value</code>. Which method needs a <code>requires</code>, and what would a
+                    saturating version promise instead?
+                  </p>
+                </div>
+                <h3>Read upstream</h3>
+                <ul>
+                  <li>
+                    <a
+                      href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md"
+                      >Guide: invariants and models</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/counter"
+                      >tests/programs/counter</a
+                    >
+                    (a counter with locks)
+                  </li>
+                </ul>
+                <p>
                   <a
-                    href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md"
-                    >Guide: invariants and models</a
+                    href="https://github.com/sonixz/rattle-lab/tree/main/labs/05-counter-invariants"
+                    >Full lab README →</a
                   >
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/counter"
-                    >tests/programs/counter</a
-                  >
-                  (a counter with locks)
-                </li>
-              </ul>
-              <p>
-                <a href="https://github.com/sonixz/rattle-lab/tree/main/labs/05-counter-invariants"
-                  >Full lab README →</a
-                >
-              </p>
+                </p>
+              </div>
             </div>
-          </div>
+          </details>
         </article>
 
         <article class="lab" id="lab-06" data-status="outlined not-run">
@@ -499,48 +519,52 @@ pub fn max(x: u8, y: u8) -&gt; u8
               <span class="status not-run">checker: not_run</span>
             </div>
           </header>
-          <div class="cols">
-            <div>
-              <h3>You will learn</h3>
-              <ul>
-                <li>
-                  How to write a transition relation as a specification, separate from the code.
-                </li>
-                <li>How linear types can make a consumed state impossible to reuse.</li>
-                <li>How to state "only legal transitions happen" as a contract.</li>
-              </ul>
-              <h3>Key ideas</h3>
-              <p>
-                This lab is original: no dedicated upstream example has been identified for it at
-                the pinned revision. It models a document review workflow (draft, in review,
-                approved, published) where a published document cannot go back to draft.
-              </p>
-            </div>
-            <div>
-              <h3>Exercise</h3>
-              <div class="exercise">
+          <p class="lab-sum">Legal transitions only, with linear states</p>
+          <details class="lab-more">
+            <summary>Objectives, exercise and sources</summary>
+            <div class="cols">
+              <div>
+                <h3>You will learn</h3>
+                <ul>
+                  <li>
+                    How to write a transition relation as a specification, separate from the code.
+                  </li>
+                  <li>How linear types can make a consumed state impossible to reuse.</li>
+                  <li>How to state "only legal transitions happen" as a contract.</li>
+                </ul>
+                <h3>Key ideas</h3>
                 <p>
-                  Draw the transition graph. Write the spec <code>Allowed from to</code> as a list
-                  of pairs, then the contract of <code>step</code>: which state must the caller
-                  prove, and which does the function guarantee?
+                  This lab is original: no dedicated upstream example has been identified for it at
+                  the pinned revision. It models a document review workflow (draft, in review,
+                  approved, published) where a published document cannot go back to draft.
                 </p>
               </div>
-              <h3>Read upstream</h3>
-              <ul>
-                <li>
-                  <a
-                    href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md"
-                    >Guide: contracts and linear types</a
+              <div>
+                <h3>Exercise</h3>
+                <div class="exercise">
+                  <p>
+                    Draw the transition graph. Write the spec <code>Allowed from to</code> as a list
+                    of pairs, then the contract of <code>step</code>: which state must the caller
+                    prove, and which does the function guarantee?
+                  </p>
+                </div>
+                <h3>Read upstream</h3>
+                <ul>
+                  <li>
+                    <a
+                      href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md"
+                      >Guide: contracts and linear types</a
+                    >
+                  </li>
+                </ul>
+                <p>
+                  <a href="https://github.com/sonixz/rattle-lab/tree/main/labs/06-state-machine"
+                    >Full lab README →</a
                   >
-                </li>
-              </ul>
-              <p>
-                <a href="https://github.com/sonixz/rattle-lab/tree/main/labs/06-state-machine"
-                  >Full lab README →</a
-                >
-              </p>
+                </p>
+              </div>
             </div>
-          </div>
+          </details>
         </article>
 
         <article class="lab" id="lab-07" data-status="outlined not-run">
@@ -551,51 +575,56 @@ pub fn max(x: u8, y: u8) -&gt; u8
               <span class="status not-run">checker: not_run</span>
             </div>
           </header>
-          <div class="cols">
-            <div>
-              <h3>You will learn</h3>
-              <ul>
-                <li>How to write a role-based access policy as a specification.</li>
-                <li>
-                  How an <code>ensures</code> can promise "access is granted only if the policy
-                  allows it".
-                </li>
-                <li>
-                  Why, in a verified program, reviewers read contracts and specs rather than proofs.
-                </li>
-              </ul>
-              <h3>Key ideas</h3>
-              <p>
-                A proof shows that code meets its contract; it cannot show that the contract says
-                what you meant. Upstream's threat model is explicit: you still review contracts and
-                specifications. This lab trains that review, the step no checker does for you.
-              </p>
-            </div>
-            <div>
-              <h3>Exercise</h3>
-              <div class="exercise">
+          <p class="lab-sum">A policy as a specification; reviewing contracts, not proofs</p>
+          <details class="lab-more">
+            <summary>Objectives, exercise and sources</summary>
+            <div class="cols">
+              <div>
+                <h3>You will learn</h3>
+                <ul>
+                  <li>How to write a role-based access policy as a specification.</li>
+                  <li>
+                    How an <code>ensures</code> can promise "access is granted only if the policy
+                    allows it".
+                  </li>
+                  <li>
+                    Why, in a verified program, reviewers read contracts and specs rather than
+                    proofs.
+                  </li>
+                </ul>
+                <h3>Key ideas</h3>
                 <p>
-                  Write a three-role policy (viewer, editor, admin). Then write a deliberately weak
-                  contract for <code>can_delete</code> that a correct-looking proof would still
-                  satisfy. What did the weak contract forget to say?
+                  A proof shows that code meets its contract; it cannot show that the contract says
+                  what you meant. Upstream's threat model is explicit: you still review contracts
+                  and specifications. This lab trains that review, the step no checker does for you.
                 </p>
               </div>
-              <h3>Read upstream</h3>
-              <ul>
-                <li>
-                  <a
-                    href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md"
-                    >Threat model</a
+              <div>
+                <h3>Exercise</h3>
+                <div class="exercise">
+                  <p>
+                    Write a three-role policy (viewer, editor, admin). Then write a deliberately
+                    weak contract for <code>can_delete</code> that a correct-looking proof would
+                    still satisfy. What did the weak contract forget to say?
+                  </p>
+                </div>
+                <h3>Read upstream</h3>
+                <ul>
+                  <li>
+                    <a
+                      href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md"
+                      >Threat model</a
+                    >
+                  </li>
+                </ul>
+                <p>
+                  <a href="https://github.com/sonixz/rattle-lab/tree/main/labs/07-access-control"
+                    >Full lab README →</a
                   >
-                </li>
-              </ul>
-              <p>
-                <a href="https://github.com/sonixz/rattle-lab/tree/main/labs/07-access-control"
-                  >Full lab README →</a
-                >
-              </p>
+                </p>
+              </div>
             </div>
-          </div>
+          </details>
         </article>
 
         <article class="lab" id="lab-08" data-status="outlined not-run">
@@ -606,58 +635,62 @@ pub fn max(x: u8, y: u8) -&gt; u8
               <span class="status not-run">comparison: not_run</span>
             </div>
           </header>
-          <div class="cols">
-            <div>
-              <h3>You will learn</h3>
-              <ul>
-                <li>
-                  Where Rust checks at run time and Rattle asks for a proof: overflow, bounds,
-                  division, NaN.
-                </li>
-                <li>
-                  What changes with linear types, aborting panics and optional monomorphisation.
-                </li>
-                <li>How to compare two toolchains without making claims you did not measure.</li>
-              </ul>
-              <h3>Key ideas</h3>
-              <p>
-                Upstream states performance <em>goals</em> (faster debug builds than Rust, binaries
-                competitive with LLVM O3) and reports preliminary benchmarks. This lab has measured
-                none of them. Any comparison here will publish its method, host and raw output, or
-                stay <code>not_run</code>.
-              </p>
-            </div>
-            <div>
-              <h3>Exercise</h3>
-              <div class="exercise">
+          <p class="lab-sum">Same program, two languages: runtime checks versus obligations</p>
+          <details class="lab-more">
+            <summary>Objectives, exercise and sources</summary>
+            <div class="cols">
+              <div>
+                <h3>You will learn</h3>
+                <ul>
+                  <li>
+                    Where Rust checks at run time and Rattle asks for a proof: overflow, bounds,
+                    division, NaN.
+                  </li>
+                  <li>
+                    What changes with linear types, aborting panics and optional monomorphisation.
+                  </li>
+                  <li>How to compare two toolchains without making claims you did not measure.</li>
+                </ul>
+                <h3>Key ideas</h3>
                 <p>
-                  Take a 20-line Rust function with indexing and arithmetic. Mark every place Rust
-                  would panic at run time. For each, write the fact a Rattle caller or the function
-                  itself would have to prove.
+                  Upstream states performance <em>goals</em> (faster debug builds than Rust,
+                  binaries competitive with LLVM O3) and reports preliminary benchmarks. This lab
+                  has measured none of them. Any comparison here will publish its method, host and
+                  raw output, or stay <code>not_run</code>.
                 </p>
               </div>
-              <h3>Read upstream</h3>
-              <ul>
-                <li>
-                  <a
-                    href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/dialect/README.md"
-                    >The Rust dialect and how it differs</a
+              <div>
+                <h3>Exercise</h3>
+                <div class="exercise">
+                  <p>
+                    Take a 20-line Rust function with indexing and arithmetic. Mark every place Rust
+                    would panic at run time. For each, write the fact a Rattle caller or the
+                    function itself would have to prove.
+                  </p>
+                </div>
+                <h3>Read upstream</h3>
+                <ul>
+                  <li>
+                    <a
+                      href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/dialect/README.md"
+                      >The Rust dialect and how it differs</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md"
+                      >Guide: the language</a
+                    >
+                  </li>
+                </ul>
+                <p>
+                  <a href="https://github.com/sonixz/rattle-lab/tree/main/labs/08-rust-comparison"
+                    >Full lab README →</a
                   >
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md"
-                    >Guide: the language</a
-                  >
-                </li>
-              </ul>
-              <p>
-                <a href="https://github.com/sonixz/rattle-lab/tree/main/labs/08-rust-comparison"
-                  >Full lab README →</a
-                >
-              </p>
+                </p>
+              </div>
             </div>
-          </div>
+          </details>
         </article>
 
         <article class="lab" id="lab-09" data-status="outlined not-run">
@@ -668,51 +701,55 @@ pub fn max(x: u8, y: u8) -&gt; u8
               <span class="status not-run">experiment: not_run</span>
             </div>
           </header>
-          <div class="cols">
-            <div>
-              <h3>You will learn</h3>
-              <ul>
-                <li>
-                  How to design a fair experiment where an AI model writes proofs and the checker
-                  decides.
-                </li>
-                <li>Why the human still owns the specification, and how to review it.</li>
-                <li>What to record so that someone else can reproduce the run.</li>
-              </ul>
-              <h3>Key ideas</h3>
-              <p>
-                Upstream ships two skills for AI models, one for Rattle and one for AnTT. The
-                checker is a useful judge for agents because it cannot be argued with: a proof
-                checks or it does not. The weak point moves to the specification, which an agent
-                could quietly weaken.
-              </p>
-            </div>
-            <div>
-              <h3>Exercise</h3>
-              <div class="exercise">
+          <p class="lab-sum">An AI writes the proofs, the checker is the judge</p>
+          <details class="lab-more">
+            <summary>Objectives, exercise and sources</summary>
+            <div class="cols">
+              <div>
+                <h3>You will learn</h3>
+                <ul>
+                  <li>
+                    How to design a fair experiment where an AI model writes proofs and the checker
+                    decides.
+                  </li>
+                  <li>Why the human still owns the specification, and how to review it.</li>
+                  <li>What to record so that someone else can reproduce the run.</li>
+                </ul>
+                <h3>Key ideas</h3>
                 <p>
-                  Write a pre-registration for a small experiment: the task, the fixed
-                  specification, the time budget, the model and its settings, and the success rule.
-                  Decide in advance what counts as cheating (for example, editing
-                  <code>specs/</code>).
+                  Upstream ships two skills for AI models, one for Rattle and one for AnTT. The
+                  checker is a useful judge for agents because it cannot be argued with: a proof
+                  checks or it does not. The weak point moves to the specification, which an agent
+                  could quietly weaken.
                 </p>
               </div>
-              <h3>Read upstream</h3>
-              <ul>
-                <li>
-                  <a
-                    href="https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/skills"
-                    >skills/ for AI models</a
+              <div>
+                <h3>Exercise</h3>
+                <div class="exercise">
+                  <p>
+                    Write a pre-registration for a small experiment: the task, the fixed
+                    specification, the time budget, the model and its settings, and the success
+                    rule. Decide in advance what counts as cheating (for example, editing
+                    <code>specs/</code>).
+                  </p>
+                </div>
+                <h3>Read upstream</h3>
+                <ul>
+                  <li>
+                    <a
+                      href="https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/skills"
+                      >skills/ for AI models</a
+                    >
+                  </li>
+                </ul>
+                <p>
+                  <a href="https://github.com/sonixz/rattle-lab/tree/main/labs/09-agent-experiment"
+                    >Full lab README →</a
                   >
-                </li>
-              </ul>
-              <p>
-                <a href="https://github.com/sonixz/rattle-lab/tree/main/labs/09-agent-experiment"
-                  >Full lab README →</a
-                >
-              </p>
+                </p>
+              </div>
             </div>
-          </div>
+          </details>
         </article>
       </div>
     </main>
@@ -722,23 +759,24 @@ pub fn max(x: u8, y: u8) -&gt; u8
         <section>
           <h2>Rattle Lab</h2>
           <p>
-            Independent educational lab. Original content under the Apache License 2.0. Not
-            affiliated with Anthropic. No tracking, no cookies, no external requests.
+            An independent lab, not affiliated with Anthropic. Original content under the Apache
+            License 2.0. No tracking, no cookies, no external requests.
           </p>
         </section>
         <section>
-          <h2>Learn</h2>
+          <h2>Start here</h2>
           <ul>
-            <li><a href="learn.html">Learning path</a></li>
-            <li><a href="concepts.html">Concepts</a></li>
-            <li><a href="concepts.html#glossary">Glossary</a></li>
+            <li><a href="experiments.html">Experiments</a></li>
+            <li><a href="watch.html">Watch</a></li>
+            <li><a href="learn.html">Learn</a></li>
           </ul>
         </section>
         <section>
-          <h2>Evidence</h2>
+          <h2>Go deeper</h2>
           <ul>
-            <li><a href="evidence.html">Evidence &amp; status</a></li>
-            <li><a href="research.html">Methodology &amp; sources</a></li>
+            <li><a href="concepts.html">Concepts &amp; glossary</a></li>
+            <li><a href="evidence.html">Evidence board</a></li>
+            <li><a href="research.html">Method &amp; sources</a></li>
             <li><a href="roadmap.html">Roadmap</a></li>
             <li><a href="devlog/index.html">Devlog</a></li>
           </ul>

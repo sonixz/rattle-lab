@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loop 003 — Shorter site, first checker · Rattle Lab</title>
+    <meta
+      name="description"
+      content="Rattle Lab Loop 003: a short landing page with three entry points, measured before and after; AnTT built on a 15.5 GiB machine and its first checks; a five-episode pilot plan."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f4ec;
+        --fg: #142033;
+        --muted: #5b6678;
+        --accent: #a3410b;
+        --card: #ffffff;
+        --line: #d8d1bf;
+        --ok: #0d6b63;
+        --okbg: #d5f1ec;
+        --nr: #8a4b00;
+        --nrbg: #fff1c9;
+        --focus: #1d5fd1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1422;
+          --fg: #ebeef5;
+          --muted: #9aa5bb;
+          --accent: #ffb35c;
+          --card: #152036;
+          --line: #2a3750;
+          --ok: #6fe0d0;
+          --okbg: #0e3532;
+          --nr: #ffd27a;
+          --nrbg: #3a2e0c;
+          --focus: #8fb6ff;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          17px/1.65 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 36px 18px 80px;
+      }
+      h1,
+      h2 {
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 40px);
+        margin: 0 0 6px;
+      }
+      h2 {
+        font-size: 23px;
+        margin: 38px 0 10px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 6px;
+      }
+      a {
+        color: var(--fg);
+        text-decoration-color: var(--accent);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .lead {
+        color: var(--muted);
+        margin-top: 0;
+      }
+      .eyebrow {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 8px;
+      }
+      blockquote {
+        margin: 12px 0;
+        padding: 10px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--card);
+        border-radius: 0 8px 8px 0;
+      }
+      code {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 14px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 0 4px;
+        overflow-wrap: anywhere;
+      }
+      figure {
+        margin: 20px 0;
+      }
+      figure img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        display: block;
+      }
+      figure.phone img {
+        max-width: 300px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      figcaption {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 6px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+      }
+      td,
+      th {
+        border-bottom: 1px solid var(--line);
+        padding: 7px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .ok,
+      .nr {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 1px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .ok {
+        color: var(--ok);
+        background: var(--okbg);
+      }
+      .nr {
+        color: var(--nr);
+        background: var(--nrbg);
+      }
+      .nav {
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .entry {
+        display: block;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin: 16px 0;
+        color: inherit;
+        text-decoration: none;
+      }
+      .entry:hover {
+        border-color: var(--accent);
+      }
+      .entry small {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="nav"><a href="index.html">← Devlog</a> · <a href="../index.html">Rattle Lab</a></p>
+      <p class="eyebrow">Loop 003 · 2026-12-19</p>
+      <h1>A shorter site, and a first checker</h1>
+      <p class="lead">
+        The front page now asks one question and offers three ways in. And for the first time, a
+        proof checker ran on our own machine: it said yes to a sound proof and no to a paradox.
+      </p>
+
+      <h2>Why</h2>
+      <p>The owner's words that started this loop, quoted as said:</p>
+      <blockquote>
+        Owner feedback: public site feels slow and overly complex, exposing too much model-generated
+        material. […] make public landing concise, fast, editorial, explain why lab exists, value of
+        designing agentic systems with Claude Code and formal verification, what is proven vs
+        planned, 3 clear entry points (experiments, watch, learn), progressive disclosure […] avoid
+        claiming speed gains without evidence. […] Also plan and if feasible run AnTT-only build as
+        low-resource experiment […]
+      </blockquote>
+
+      <h2>What we measured first</h2>
+      <p>
+        Before changing anything, we measured the live site in Chromium: five cold runs a page, on a
+        desktop and on a throttled phone profile. The pages were already light, about 11 KB and five
+        requests each, and painted in about 0.7 s on the phone profile, with smooth scrolling. What
+        stood out was length: on a phone the home page ran to 8 screens and 621 words, and the Learn
+        page to 17 screens. So this loop made the site shorter, and does not claim it made it
+        faster.
+      </p>
+
+      <h2>What changed</h2>
+      <ul>
+        <li>
+          <strong>A short front page.</strong> One question ("When an agent writes the code, who
+          checks it?"), three entry points (Experiments, Watch, Learn), a short "why", and a ledger
+          of what is proven and what is not yet. 244 words.
+        </li>
+        <li>
+          <strong>Detail one click deeper.</strong> Each lab shows one line; its objectives,
+          exercise and sources open on demand. Concepts, evidence, method and roadmap moved to the
+          footer and the About page. The full text stays in the repository.
+        </li>
+        <li>
+          <strong>AnTT built here.</strong> The proof assistant behind Rattle compiled from source
+          in about 22 minutes, using at most 6.1 GiB, under a 10 GiB cap that the system enforced.
+          On upstream's Russell's paradox pair it refused the paradox and accepted the corrected
+          twin, and its slow, proved kernel agreed. This is the checker, not the Rattle compiler.
+        </li>
+        <li>
+          <strong>A pilot of five episodes, planned.</strong> Built on the editorial branch's
+          roadmap, with the owner approving at three gates and nothing published.
+        </li>
+      </ul>
+
+      <h2>Before and after</h2>
+      <figure class="phone">
+        <img
+          src="img/loop-002-live-home-phone.png"
+          alt="Before: the old home page on a phone, a long paragraph and two buttons filling the first screen."
+          width="412"
+          height="839"
+        />
+        <figcaption>
+          Before: the first phone screen of the old home page (8 screens in all).
+        </figcaption>
+      </figure>
+      <figure class="phone">
+        <img
+          src="img/loop-003-home-phone.png"
+          alt="After: the new home page on a phone, a question as headline, one sentence, and the first entry point, Experiments."
+          width="412"
+          height="839"
+        />
+        <figcaption>
+          After: the question, one sentence, and the first way in (3.4 screens in all).
+        </figcaption>
+      </figure>
+      <figure>
+        <img
+          src="img/loop-003-home-desktop.png"
+          alt="The new home page on a desktop with three entry cards: Experiments, Watch, Learn."
+          width="1366"
+          height="900"
+        />
+        <figcaption>On a desktop, the three entry points sit side by side.</figcaption>
+      </figure>
+      <figure class="phone">
+        <img
+          src="img/loop-003-experiments-phone.png"
+          alt="The Experiments page on a phone, starting with the AnTT build and checks."
+          width="412"
+          height="839"
+        />
+        <figcaption>Experiments: each run, with its date and a link to the raw output.</figcaption>
+      </figure>
+
+      <h2>Checks</h2>
+      <section
+        class="table-wrap"
+        tabindex="0"
+        aria-label="Checks run in Loop 003 (scrolls sideways)"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Command</th>
+              <th scope="col">Result</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>npm run check (local)</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>
+                Format, lint, types, unit tests, links, browser tests on desktop and phone with axe.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code>node scripts/measure-perf.mjs (live before, local before and after)</code>
+              </td>
+              <td><span class="ok">passed</span></td>
+              <td>
+                Same script and settings. Landing 621 → 244 visible words; load timings within
+                noise.
+              </td>
+            </tr>
+            <tr>
+              <td><code>cargo build --release -p antt -p antt-core (10 GiB cap)</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>About 22 min, 6.1 GiB peak, watchdog never fired.</td>
+            </tr>
+            <tr>
+              <td><code>antt check RussellTwin / Russell</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>Accepted / refused with TypeMismatch, as the fixtures require.</td>
+            </tr>
+            <tr>
+              <td><code>antt-core --kernel proved (both files)</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>The slow, proved kernel agrees.</td>
+            </tr>
+            <tr>
+              <td><code>Live recheck after deploy</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>See the loop report for run ids.</td>
+            </tr>
+            <tr>
+              <td><code>Real phone measurement</code></td>
+              <td><span class="nr">not_run</span></td>
+              <td>Headless Chromium only; no real device here.</td>
+            </tr>
+            <tr>
+              <td><code>Rattle compiler bootstrap</code></td>
+              <td><span class="nr">not_run</span></td>
+              <td>Out of scope; still needs about 32 GiB.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <h2>What is left</h2>
+      <ul>
+        <li>The owner reviews Loops 001 to 003.</li>
+        <li>Episode 1 of the pilot goes through the owner's gates; nothing is published.</li>
+        <li>The studio branches push and hand off; then they are merged.</li>
+        <li>The Rattle compiler still needs a machine with about 32 GiB.</li>
+        <li>A measurement on a real phone (<span class="nr">not_run</span>).</li>
+      </ul>
+
+      <p class="nav">
+        Mission: <code>loops/003-mission.md</code> · Report: <code>loops/003-report.json</code>
+      </p>
+    </main>
+  </body>
+</html>

@@ -1,13 +1,16 @@
 # BACKLOG · Rattle Lab
 
-> What is left, in order. Proposals until the owner decides. Last updated: 2026-12-19 · after Loop 002
+> What is left, in order. Proposals until the owner decides. Last updated: 2026-12-19 · after Loop 003
 
-## Next (Loop 003 candidates, proposed)
+## Next (proposed)
 
-1. Owner reviews Loops 001 and 002; fixes from that review.
+1. Owner reviews Loops 001 to 003; fixes from that review.
 2. Integrate the studio branches as they become ready (editorial → design → media), per [the integration rules](docs/integration.md); settle the area loop ids.
 3. Ask one or two independent readers to run the preflight and read labs 00 and 03; record what confused them.
-4. Owner answers the open questions in [build options](docs/build-options.md): another Linux machine with 32 GiB or more? Raise the WSL2 limits? Build AnTT alone as a smaller step?
+4. Owner answers the open questions in [build options](docs/build-options.md): another Linux machine with 32 GiB or more? Raise the WSL2 limits? (AnTT alone is done.)
+5. Episodes pilot ([plan](docs/episodes-pilot.md)): episode 1 through the owner's three gates; owner answers its open questions (audience, narration, real session).
+6. Use the built AnTT for small, original AnTT exercises in the labs (checked, with recorded verdicts), and run upstream's full fixture gate as a broader smoke test.
+7. Measure the live site on a real phone; the headless profile is not a phone GPU.
 
 ## Then (toolchain loop, blocked)
 

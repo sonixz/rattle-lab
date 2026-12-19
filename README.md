@@ -220,7 +220,7 @@ PLAYWRIGHT_BASE_URL=https://sonixz.github.io/rattle-lab/ npx playwright test
 
 ## The website
 
-The site in [`public/`](public/) is plain HTML and CSS with a small, optional script for search. It makes no external requests, sets no cookies and has no backend. It is **live at <https://sonixz.github.io/rattle-lab/>** and redeploys from `main` on every push, after the checks (Loop 002). See the [Pages runbook](docs/pages-runbook.md), [INFRASTRUCTURE.md](INFRASTRUCTURE.md) and, for parallel contributors, [the integration rules](docs/integration.md).
+The site in [`public/`](public/) is plain HTML and CSS with a small, optional script for search. It makes no external requests, sets no cookies and has no backend. It is **live at <https://sonixz.github.io/rattle-lab/>** and redeploys from `main` on every push, after the checks (Loop 002). Since Loop 003 the landing page is deliberately short: one question, three entry points (Experiments, Watch, Learn), why the lab exists, and what is proven versus not yet. Everything else is one click deeper, and the full text stays in this repository. See the [Pages runbook](docs/pages-runbook.md), [INFRASTRUCTURE.md](INFRASTRUCTURE.md) and, for parallel contributors, [the integration rules](docs/integration.md).
 
 ## Contributing, security, license
 

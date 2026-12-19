@@ -1,0 +1,22 @@
+# antt check (fast kernel)
+## RussellTwin
+fixtures/accept/core/RussellTwin.core.antt: ok, 3 definition(s), 0 data declaration(s), 0 record declaration(s)
+time 0.01s maxrss 11776KB
+## Russell
+fixtures/reject/core/Russell.core.antt:18:12: TypeMismatch: in the body of `SET`: `((X : Type 0) → (X → R) → R) → R` has type `Type 1` but is expected to have type `Type 0`
+rejected [TypeMismatch]
+Command exited with non-zero status 1
+time 0.01s maxrss 15488KB
+
+# antt-core --kernel proved --show SET (slow, proved kernel)
+## RussellTwin
+kernel: proved
+checked: 3 items
+native extensions enabled: none; items that took an answer from native code: 0
+
+SET : Type 0 → Type 1
+-- it rests on 0 other items; items that took an answer from native code: 0; axioms: none
+passed
+## Russell
+kernel: proved
+antt-core: "fixtures/reject/core/Russell.core.antt": SET: 17:1: TypeMismatch: in the check of `SET`: the kernel refuses this (TypeMismatch)

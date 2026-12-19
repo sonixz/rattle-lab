@@ -28,13 +28,10 @@
         </button>
         <nav id="site-nav" class="site-nav" aria-label="Main">
           <ul>
-            <li><a href="index.html">Home</a></li>
+            <li><a href="experiments.html">Experiments</a></li>
+            <li><a href="watch.html">Watch</a></li>
             <li><a href="learn.html">Learn</a></li>
-            <li><a href="concepts.html">Concepts</a></li>
-            <li><a href="evidence.html" aria-current="page">Evidence</a></li>
-            <li><a href="research.html">Research</a></li>
-            <li><a href="roadmap.html">Roadmap</a></li>
-            <li><a href="devlog/index.html">Devlog</a></li>
+            <li><a href="about.html">About</a></li>
             <li><a href="https://github.com/sonixz/rattle-lab">GitHub</a></li>
           </ul>
         </nav>
@@ -119,9 +116,27 @@
                 <td>No toolchain on this host.</td>
               </tr>
               <tr>
-                <td>Any proof checked here</td>
+                <td>AnTT proof checker built from source on the maintainer host</td>
+                <td><span class="status measured">measured</span></td>
+                <td>
+                  About 22 min, 6.1 GiB peak under a 10 GiB cap.
+                  <a href="https://github.com/sonixz/rattle-lab/blob/main/evidence/antt/README.md"
+                    >Record</a
+                  >.
+                </td>
+              </tr>
+              <tr>
+                <td>AnTT accepts an upstream fixture and refuses its paradoxical twin</td>
+                <td><span class="status measured">measured</span></td>
+                <td>
+                  Russell's paradox refused with <code>TypeMismatch</code>, twin accepted; fast and
+                  proved kernels agree. Two upstream test files, not the lab's own proofs.
+                </td>
+              </tr>
+              <tr>
+                <td>Any Rattle program or lab proof checked here</td>
                 <td><span class="status not-run">not_run</span></td>
-                <td>None. No proof is claimed as verified by this lab.</td>
+                <td>Needs the Rattle compiler. No lab proof is claimed as verified.</td>
               </tr>
               <tr>
                 <td>Rattle versus Rust timings</td>
@@ -287,23 +302,24 @@ bash scripts/preflight.sh --json   # machine-readable</code></pre>
         <section>
           <h2>Rattle Lab</h2>
           <p>
-            Independent educational lab. Original content under the Apache License 2.0. Not
-            affiliated with Anthropic. No tracking, no cookies, no external requests.
+            An independent lab, not affiliated with Anthropic. Original content under the Apache
+            License 2.0. No tracking, no cookies, no external requests.
           </p>
         </section>
         <section>
-          <h2>Learn</h2>
+          <h2>Start here</h2>
           <ul>
-            <li><a href="learn.html">Learning path</a></li>
-            <li><a href="concepts.html">Concepts</a></li>
-            <li><a href="concepts.html#glossary">Glossary</a></li>
+            <li><a href="experiments.html">Experiments</a></li>
+            <li><a href="watch.html">Watch</a></li>
+            <li><a href="learn.html">Learn</a></li>
           </ul>
         </section>
         <section>
-          <h2>Evidence</h2>
+          <h2>Go deeper</h2>
           <ul>
-            <li><a href="evidence.html">Evidence &amp; status</a></li>
-            <li><a href="research.html">Methodology &amp; sources</a></li>
+            <li><a href="concepts.html">Concepts &amp; glossary</a></li>
+            <li><a href="evidence.html">Evidence board</a></li>
+            <li><a href="research.html">Method &amp; sources</a></li>
             <li><a href="roadmap.html">Roadmap</a></li>
             <li><a href="devlog/index.html">Devlog</a></li>
           </ul>

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "loop0.report/1",
+  "projectId": "rattle-lab",
+  "loopId": "loop-003",
+  "summary": "The public site is now short and editorial. The landing page asks one question, gives three entry points (Experiments, Watch, Learn), says why the lab exists and lists what is proven versus not yet: 621 to 244 visible words, 7.9 to 3.4 phone screens. Navigation is Experiments, Watch, Learn, About on every page; lab detail opens on demand; the rich docs stay in the repository. Performance was measured before and after with one script (5 cold runs, desktop and throttled mobile): load was already fast before (about 11 KB, about 0.7 s first paint on the phone profile, smooth scroll) and load timings changed only within noise, so no speed gain is claimed; the change is length. AnTT alone was built from source on the 15.5 GiB maintainer host under an enforced 10 GiB cgroup cap (about 22 min, 6.1 GiB peak, watchdog never fired). It accepted upstream's RussellTwin fixture and refused Russell's paradox with TypeMismatch in SET, and the slow proved kernel agreed. No Rattle compiler bootstrap, no WSL change, no spending. A 5-episode pilot plan builds on the editorial branch's roadmap; nothing is produced or published.",
+  "delivered": [
+    "loops/003-mission.md saved exactly as rendered by loop0 (zero warnings)",
+    "New landing (public/index.html), Experiments, Watch and About pages; nav Experiments/Watch/Learn/About and a shared footer on every page",
+    "Learn page: one-line summary per lab, detail in <details>, learn.html#lab-NN opens that lab (site.js)",
+    "CSS: solid sticky header instead of backdrop blur, unused hero-figure and path rules removed, new door/ledger/run styles",
+    "scripts/measure-perf.mjs and evidence/perf/ (before live, before local, after local; README with method, limits and findings)",
+    "AnTT-only build at the pin with rustup 1.29.4 (checksum-verified installer, user-local) and nightly-2026-08-15; evidence/antt/ with build log tail, toolchain, memory samples and checker output",
+    "docs/episodes-pilot.md: 5 pilot episodes, workstreams, owner gates, rules, hand-offs, open questions; Watch page lists them and states nothing is published",
+    "Browser tests: short landing with exactly three entry points and under 350 words, headline and first door in view on phone, Watch page states nothing is published, progressive disclosure on Learn",
+    "Docs: README, STATUS, CHANGELOG, DECISIONS (D15-D18), BACKLOG, roadmap (repo and site), integration (pilot section), CLAUDE.md conventions, lab 00 status; devlog/loop-003.html linked from devlog/index.html"
+  ],
+  "changedFiles": [
+    "BACKLOG.md",
+    "CHANGELOG.md",
+    "CLAUDE.md",
+    "DECISIONS.md",
+    "README.md",
+    "STATUS.md",
+    "devlog/img/loop-003-experiments-phone.png",
+    "devlog/img/loop-003-home-desktop.png",
+    "devlog/img/loop-003-home-phone.png",
+    "devlog/img/loop-003-learn-phone.png",
+    "devlog/img/loop-003-watch-phone.png",
+    "devlog/index.html",
+    "devlog/loop-003.html",
+    "docs/episodes-pilot.md",
+    "docs/integration.md",
+    "docs/roadmap.md",
+    "evidence/antt/2026-12-19-build-log-tail.txt",
+    "evidence/antt/2026-12-19-checks.txt",
+    "evidence/antt/2026-12-19-memory-samples.txt",
+    "evidence/antt/2026-12-19-toolchain.txt",
+    "evidence/antt/README.md",
+    "evidence/perf/2026-12-19-after-local.json",
+    "evidence/perf/2026-12-19-before-live.json",
+    "evidence/perf/2026-12-19-before-local.json",
+    "evidence/perf/README.md",
+    "labs/00-toolchain/README.md",
+    "loops/003-mission.md",
+    "loops/003-report.json",
+    "public/404.html",
+    "public/about.html",
+    "public/assets/css/site.css",
+    "public/assets/js/site.js",
+    "public/concepts.html",
+    "public/evidence.html",
+    "public/experiments.html",
+    "public/index.html",
+    "public/learn.html",
+    "public/research.html",
+    "public/roadmap.html",
+    "public/watch.html",
+    "scripts/measure-perf.mjs",
+    "tests/e2e/site.spec.mjs"
+  ],
+  "decisions": [
+    "Confirmed by owner: short landing with three entry points and progressive disclosure (D15).",
+    "Confirmed by owner: keep Pages deploy on push to main as the reversible default (D16).",
+    "Confirmed by owner (limits) / assumed (install): AnTT-only build, memory-capped, rustup installed user-locally (D17).",
+    "Proposed: a 5-episode pilot drawn from the editorial roadmap, no publication (D18).",
+    "Proposed: speed is reported as measured; the change is length, not load time."
+  ],
+  "tests": [
+    {
+      "command": "npm run check",
+      "result": "passed",
+      "notes": "Prettier clean; html-validate and markdownlint 0 issues; 27 Mermaid blocks 0 problems; tsc 0 errors; node:test 28/28; 627 links resolve; Playwright 46 passed, 2 skipped by design (desktop-only keyboard test, mobile-only menu test), axe on 13 pages."
+    },
+    {
+      "command": "node scripts/measure-perf.mjs https://sonixz.github.io/rattle-lab/ --runs 5 (before, live)",
+      "result": "passed",
+      "notes": "evidence/perf/2026-12-19-before-live.json: about 11-14 KB, 5 requests; mobile FCP 660-732 ms; home 621 words, 7.9 phone screens; learn 1592 words, 17.2 screens; scroll p95 under 20 ms."
+    },
+    {
+      "command": "node scripts/measure-perf.mjs (local server, before = commit 90e0c51, after = working tree)",
+      "result": "passed",
+      "notes": "Home 621 -> 244 visible words, 7.9 -> 3.4 phone screens, DOM 224 -> 118; learn 1592 -> 282 words, 17.2 -> 5.5 screens; mobile FCP home 592 -> 568 ms, learn 620 -> 588 ms: within noise, not claimed as a gain."
+    },
+    {
+      "command": "systemd-run --user --scope -p MemoryMax=64M -p MemorySwapMax=0 python3 (allocate 300 MB)",
+      "result": "passed",
+      "notes": "Killed (exit 137): the memory cap is enforced on this host."
+    },
+    {
+      "command": "systemd-run --user --scope -p MemoryMax=10G -p MemorySwapMax=0 cargo build --release -p antt -p antt-core",
+      "result": "passed",
+      "notes": "Exit 0; cargo 'Finished release in 21m 58s'; peak cgroup memory 6271 MiB incl. page cache; lowest host MemAvailable 7502 MiB; watchdog never fired. evidence/antt/"
+    },
+    {
+      "command": "antt check fixtures/accept/core/RussellTwin.core.antt",
+      "result": "passed",
+      "notes": "Exit 0, 'ok, 3 definition(s)', as its header expects."
+    },
+    {
+      "command": "antt check fixtures/reject/core/Russell.core.antt",
+      "result": "passed",
+      "notes": "Exit 1, 'TypeMismatch: in the body of SET ... has type Type 1 but is expected to have type Type 0', matching its header 'expect: reject [TypeMismatch] SET'."
+    },
+    {
+      "command": "antt-core --kernel proved --show SET (twin and paradox)",
+      "result": "passed",
+      "notes": "Twin: exit 0 'passed', 0 axioms, no native code. Paradox: exit 1, kernel refuses (TypeMismatch). Both kernels agree."
+    },
+    {
+      "command": "Upstream full fixture gate (cargo test -p antt --test fixture_gate)",
+      "result": "not_run",
+      "notes": "Not in scope; one pair is a smoke test. Carried over."
+    },
+    {
+      "command": "Real phone measurement",
+      "result": "not_run",
+      "notes": "Only headless Chromium with a phone profile; no real device available."
+    },
+    {
+      "command": "Rattle compiler bootstrap",
+      "result": "not_run",
+      "notes": "Out of scope by the owner's instruction; host below 32 GiB."
+    },
+    {
+      "command": "Studio branch test suites",
+      "result": "not_run",
+      "notes": "Design and editorial committed locally, media has uncommitted work; nothing pushed, no HANDOFF.md, nothing merged."
+    }
+  ],
+  "blockers": [
+    "Rattle compiler bootstrap: needs a host with about 32 GiB and the owner's approval (AnTT alone is done).",
+    "Studio integration: no branch pushed or handed off yet.",
+    "Episode production: needs the owner's choices on audience, narration (spending for a synthetic voice) and showing a real session."
+  ],
+  "remainingWork": [
+    "Owner review and acceptance of Loops 001 to 003.",
+    "Confirm D13 (integration rules), D18 (pilot) and the area loop ids.",
+    "Episode 1 through the owner's three gates; nothing published.",
+    "Merge studio branches when pushed, green and handed off; add their tests to CI.",
+    "Run upstream's full AnTT fixture gate; write small original AnTT exercises with recorded verdicts.",
+    "Measure the live site on a real phone.",
+    "Independent reader test.",
+    "Owner answers on build options (second machine, WSL2 limits).",
+    "4 low-severity dev-only npm audit findings; English and Apache-2.0 confirmation; copyright holder."
+  ],
+  "recommendedNextSteps": [
+    "Owner opens https://sonixz.github.io/rattle-lab/ on their own phone and says whether it now feels right.",
+    "Studio agents merge origin/main, push, and write HANDOFF.md; integrate editorial, then design, then media.",
+    "Next technical loop: AnTT exercises for labs 03-04 with real checker verdicts, which fit this host."
+  ],
+  "reportedAt": "2026-12-19T22:15:00Z",
+  "submittedBy": "Claude Code (Claude Opus 5.5)",
+  "cost": {
+    "durationSeconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "usd": null
+  }
+}

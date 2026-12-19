@@ -246,8 +246,7 @@ main {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(8px);
+  background: var(--paper);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -398,20 +397,6 @@ main {
   max-width: 60ch;
 }
 
-.hero-figure {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 1.25rem;
-}
-
-.hero-figure figcaption {
-  font-size: 0.85rem;
-  color: var(--muted);
-  margin-top: 0.6rem;
-}
-
 @media (max-width: 880px) {
   .hero {
     padding-top: 2.5rem;
@@ -419,10 +404,6 @@ main {
 
   .hero .wrap {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .hero-figure td .status {
-    white-space: normal;
   }
 }
 
@@ -594,67 +575,6 @@ main {
 }
 
 /* --- Learning path ------------------------------------------------------ */
-
-.path {
-  list-style: none;
-  padding: 0;
-  margin: 1.5rem 0;
-  counter-reset: step;
-  display: grid;
-  gap: 0.6rem;
-}
-
-.path li {
-  max-width: none;
-}
-
-.path a {
-  display: grid;
-  grid-template-columns: 3.2rem 1fr auto;
-  gap: 0.9rem;
-  align-items: center;
-  padding: 0.8rem 1rem;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-s);
-  text-decoration: none;
-}
-
-.path a:hover {
-  border-color: var(--signal);
-  color: var(--ink);
-}
-
-.path .num {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: var(--signal);
-  text-align: center;
-  border-right: 1px dashed var(--rule);
-}
-
-.path .title {
-  font-weight: 650;
-}
-
-.path .sub {
-  display: block;
-  font-size: 0.9rem;
-  color: var(--muted);
-  font-weight: 400;
-}
-
-@media (max-width: 560px) {
-  .path a {
-    grid-template-columns: 2.4rem 1fr;
-  }
-
-  .path .status {
-    grid-column: 2;
-    justify-self: start;
-  }
-}
 
 /* --- Lab articles ------------------------------------------------------- */
 
@@ -989,5 +909,169 @@ main {
 
   body {
     background: #fff;
+  }
+}
+
+/* --- Loop 003: short landing, entry points, progressive disclosure ------ */
+
+.hero-short {
+  padding: 3rem 0 1.5rem;
+  border-bottom: 0;
+}
+
+.hero-short .wrap {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hero-short h1 {
+  max-width: 20ch;
+}
+
+.doors {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0.5rem 0 3rem;
+}
+
+.door {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  padding: 1.2rem 1.3rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--signal);
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.door:hover {
+  border-color: var(--signal);
+  color: var(--ink);
+}
+
+.door-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--signal);
+}
+
+.door-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.door-title::after {
+  content: " →";
+  color: var(--signal);
+}
+
+.door-text {
+  color: var(--ink-2);
+}
+
+.prose {
+  max-width: 44rem;
+}
+
+.ledger {
+  display: grid;
+  gap: 1rem 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+}
+
+.ledger h3 {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.ledger ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ledger li {
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.ledger .status {
+  margin-right: 0.4rem;
+}
+
+.runs {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+}
+
+.run {
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.run-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.run h2,
+.run h3 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.run p {
+  max-width: 48rem;
+}
+
+.run-links {
+  font-size: 0.95rem;
+}
+
+.lab-sum {
+  margin: 0.8rem 0 0.4rem;
+  color: var(--ink-2);
+}
+
+.lab-more > summary,
+.more > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--signal);
+  padding: 0.3rem 0;
+}
+
+.more {
+  margin: 1rem 0 2rem;
+  max-width: 48rem;
+}
+
+@media (max-width: 880px) {
+  .hero-short {
+    padding: 1.6rem 0 1rem;
+  }
+
+  .doors {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+
+  .door {
+    padding: 0.9rem 1rem;
+  }
+
+  .door-title {
+    font-size: 1.25rem;
   }
 }

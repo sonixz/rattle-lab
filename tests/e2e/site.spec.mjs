@@ -8,6 +8,9 @@ const BASE = (process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:4173/").repla
 
 const PAGES = [
   "index.html",
+  "experiments.html",
+  "watch.html",
+  "about.html",
   "learn.html",
   "concepts.html",
   "evidence.html",
@@ -16,6 +19,7 @@ const PAGES = [
   "devlog/index.html",
   "devlog/loop-001.html",
   "devlog/loop-002.html",
+  "devlog/loop-003.html",
   "404.html",
 ];
 
@@ -53,18 +57,27 @@ for (const url of PAGES) {
 
 test("a newcomer goes from the home page to a lab's objectives", async ({ page, isMobile }) => {
   await page.goto("index.html");
-  await page.getByRole("link", { name: "Start the learning path" }).click();
+  await page
+    .getByRole("navigation", { name: "Start here" })
+    .getByRole("link", { name: /Learn/ })
+    .click();
   await expect(page).toHaveURL(/learn\.html$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Ten labs/);
-  await expect(page.locator("#lab-00")).toContainText("You will learn");
+  // Progressive disclosure: the detail is one click away.
+  const details = page.locator("#lab-00 details.lab-more");
+  await expect(details).not.toHaveAttribute("open", "");
+  await details.locator("summary").click();
+  await expect(
+    page.locator("#lab-00").getByRole("heading", { name: "You will learn" }),
+  ).toBeVisible();
 
-  // The path from the home page links straight to a lab.
-  await page.goto("index.html");
-  await page.locator('.path a[href="learn.html#lab-05"]').click();
+  // A link to a lab opens that lab.
+  await page.goto("learn.html#lab-05");
   await expect(page.locator("#lab-05")).toBeInViewport();
+  await expect(page.locator("#lab-05 details.lab-more")).toHaveAttribute("open", "");
 
   // Measured and planned are told apart.
-  await expect(page.locator("#lab-00 .status.measured")).toBeVisible();
+  await expect(page.locator("#lab-00 .status.measured").first()).toBeVisible();
   await expect(page.locator("#lab-05 .status.not-run")).toBeVisible();
 
   if (isMobile) {
@@ -72,16 +85,20 @@ test("a newcomer goes from the home page to a lab's objectives", async ({ page, 
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
-    await page.getByRole("link", { name: "Evidence", exact: true }).first().click();
-    await expect(page).toHaveURL(/evidence\.html$/);
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: "Experiments" })
+      .click();
   } else {
     await page
       .getByRole("navigation", { name: "Main" })
-      .getByRole("link", { name: "Evidence" })
+      .getByRole("link", { name: "Experiments" })
       .click();
-    await expect(page).toHaveURL(/evidence\.html$/);
   }
-  await expect(page.locator("#preflight")).toBeVisible();
+  await expect(page).toHaveURL(/experiments\.html$/);
+  await expect(
+    page.getByRole("heading", { level: 2, name: /Can this machine build Rattle/ }),
+  ).toBeVisible();
 });
 
 test("the lab filter narrows by words and by status", async ({ page }) => {
@@ -137,7 +154,7 @@ test("keyboard: skip link first, then visible focus in the navigation", async ({
   await page.keyboard.press("Tab"); // brand
   await page.keyboard.press("Tab"); // first nav link
   const focused = page.locator(":focus");
-  await expect(focused).toHaveText("Home");
+  await expect(focused).toHaveText("Experiments");
   const outline = await focused.evaluate((el) => getComputedStyle(el).outlineStyle);
   expect(outline).not.toBe("none");
 });
@@ -181,4 +198,28 @@ test("a mistyped deep link shows a styled 404 whose buttons lead to real pages",
   await page.getByRole("link", { name: "Open the learning path" }).click();
   await expect(page).toHaveURL(/learn\.html$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Ten labs/);
+});
+
+test("the landing is short and offers exactly three ways in", async ({ page }) => {
+  await page.goto("index.html");
+  const doors = page.getByRole("navigation", { name: "Start here" }).getByRole("link");
+  await expect(doors).toHaveCount(3);
+  await expect(doors.nth(0)).toContainText("Experiments");
+  await expect(doors.nth(1)).toContainText("Watch");
+  await expect(doors.nth(2)).toContainText("Learn");
+  // The headline and the first way in show without scrolling, on desktop and phone.
+  await expect(page.locator("h1")).toBeInViewport();
+  await expect(doors.nth(0)).toBeInViewport();
+  const words = await page
+    .locator("main")
+    .evaluate((m) => /** @type {HTMLElement} */ (m).innerText.split(/\s+/).filter(Boolean).length);
+  expect(words, "landing words").toBeLessThan(350);
+  await expect(page.getByRole("heading", { name: "Proven so far, and not yet" })).toBeVisible();
+});
+
+test("the Watch page says plainly that nothing is published", async ({ page }) => {
+  await page.goto("watch.html");
+  await expect(page.locator(".lede")).toContainText("No episode is published yet.");
+  // No embedded players and no requests to video sites.
+  await expect(page.locator("iframe, video")).toHaveCount(0);
 });

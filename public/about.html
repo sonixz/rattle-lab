@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About · Rattle Lab</title>
+    <meta
+      name="description"
+      content="Why Rattle Lab exists, how it labels its claims, how it is made with Claude Code in reviewed loops, and its independence from upstream."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script type="module" src="assets/js/site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html">
+          <img src="assets/img/mark.svg" alt="" width="34" height="34" />
+          Rattle Lab <small>v0.1</small>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          Menu
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+          <ul>
+            <li><a href="experiments.html">Experiments</a></li>
+            <li><a href="watch.html">Watch</a></li>
+            <li><a href="learn.html">Learn</a></li>
+            <li><a href="about.html" aria-current="page">About</a></li>
+            <li><a href="https://github.com/sonixz/rattle-lab">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-head">
+        <div class="wrap">
+          <p class="eyebrow">About</p>
+          <h1>About the lab</h1>
+          <p class="lede">
+            A small, independent lab that studies one practice: designing software with AI agents,
+            and letting a proof checker, not trust, decide whether the result is right.
+          </p>
+        </div>
+      </div>
+
+      <div class="wrap prose">
+        <h2 id="why">Why formal verification, why now</h2>
+        <p>
+          When an agent proposes a change, someone has to decide whether it is correct. Reading
+          every line does not scale, and tests only sample behaviour. A contract says what a
+          function must do; a proof shows it does, for every input; a checker accepts or refuses the
+          proof mechanically. The agent can then be as fast as it likes: the checker is the gate.
+        </p>
+        <p>
+          Rattle and AnTT, published by Anthropic as research previews, make that idea concrete down
+          to the executable. They are new, heavy to build, and not security audited. This lab learns
+          them step by step and records what actually works.
+        </p>
+
+        <h2 id="how">How claims are labelled</h2>
+        <ul class="legend">
+          <li>
+            <span class="status measured">measured</span> We ran it; the command and output are
+            recorded.
+          </li>
+          <li><span class="status outlined">outlined</span> Written and reviewed, not run.</li>
+          <li><span class="status planned">planned</span> Decided, not started.</li>
+          <li>
+            <span class="status not-run">not_run</span> Could have run, did not, with the reason.
+          </li>
+          <li><span class="status blocked">blocked</span> Waiting on something outside the lab.</li>
+        </ul>
+        <p>"Verified" is kept for proofs a checker accepted. None is claimed yet.</p>
+
+        <h2 id="made">How the lab is made</h2>
+        <p>
+          The lab itself is built with Claude Code, in short loops: a written mission, the work, the
+          checks, a report with every command and result, and a devlog page. The owner decides what
+          starts and accepts each loop. The <a href="devlog/index.html">devlog</a> tells each loop.
+        </p>
+
+        <h2 id="independent">Independent</h2>
+        <p>
+          Rattle Lab is not affiliated with, endorsed by or maintained by Anthropic. Rattle and AnTT
+          are Copyright 2026 Anthropic PBC, under the Apache License 2.0. This lab teaches; it gives
+          no security assurance.
+        </p>
+
+        <h2 id="deeper">Go deeper</h2>
+        <ul>
+          <li>
+            <a href="concepts.html">Concepts and glossary</a>: contracts, proofs, the trusted base.
+          </li>
+          <li><a href="research.html">Method and sources</a>: what we read and how we check it.</li>
+          <li><a href="roadmap.html">Roadmap</a>: what comes next, in order.</li>
+          <li>
+            <a href="https://github.com/sonixz/rattle-lab">The repository</a>: full lab READMEs and
+            docs.
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <section>
+          <h2>Rattle Lab</h2>
+          <p>
+            An independent lab, not affiliated with Anthropic. Original content under the Apache
+            License 2.0. No tracking, no cookies, no external requests.
+          </p>
+        </section>
+        <section>
+          <h2>Start here</h2>
+          <ul>
+            <li><a href="experiments.html">Experiments</a></li>
+            <li><a href="watch.html">Watch</a></li>
+            <li><a href="learn.html">Learn</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Go deeper</h2>
+          <ul>
+            <li><a href="concepts.html">Concepts &amp; glossary</a></li>
+            <li><a href="evidence.html">Evidence board</a></li>
+            <li><a href="research.html">Method &amp; sources</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="devlog/index.html">Devlog</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Source</h2>
+          <ul>
+            <li><a href="https://github.com/sonixz/rattle-lab">Lab repository</a></li>
+            <li><a href="https://github.com/anthropics/rattle">Upstream Rattle</a></li>
+          </ul>
+        </section>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -58,7 +58,11 @@ The integrator stops and asks the owner before:
 
 ## Loop ids across areas
 
-Each area keeps its own loop files in its own folder, so files never collide. Loop **ids** can still clash: the media branch's mission is numbered `loop-002`, the same as the core Loop 002. Proposal, for the owner to confirm: before merging, an area's report uses the project number plus a letter for its area, such as `loop-002m` (media), `loop-002d` (design) and `loop-002e` (editorial, already used). Its folder and file names stay as they are.
+Each area keeps its own loop files in its own folder, so files never collide. Loop **ids** can still clash: the media branch's mission is numbered `loop-002`, the same as the core Loop 002. Proposal, for the owner to confirm: before merging, an area's report uses the project number plus a letter for its area, such as `loop-002m` (media), `loop-002d` (design, already used) and `loop-002e` (editorial, already used). Its folder and file names stay as they are.
+
+## Episodes pilot
+
+The first joint work of the three areas is a pilot of 5 episodes, described in [episodes-pilot.md](episodes-pilot.md): editorial writes, design builds the scenes, media renders, and the owner approves at three gates. Nothing is published.
 
 ## Conflicts
 

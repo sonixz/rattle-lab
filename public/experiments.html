@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Experiments · Rattle Lab</title>
+    <meta
+      name="description"
+      content="Every experiment Rattle Lab has run, with its command and its output, and the ones still waiting. Failures count."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script type="module" src="assets/js/site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html">
+          <img src="assets/img/mark.svg" alt="" width="34" height="34" />
+          Rattle Lab <small>v0.1</small>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          Menu
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+          <ul>
+            <li><a href="experiments.html" aria-current="page">Experiments</a></li>
+            <li><a href="watch.html">Watch</a></li>
+            <li><a href="learn.html">Learn</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="https://github.com/sonixz/rattle-lab">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-head">
+        <div class="wrap">
+          <p class="eyebrow">Experiments</p>
+          <h1>What we ran, and what happened</h1>
+          <p class="lede">
+            Each experiment has a command, a date and a recorded output. A failure is a result too.
+          </p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <ol class="runs">
+          <li class="run">
+            <div class="run-head">
+              <h2>Can the proof checker run on an ordinary machine?</h2>
+              <span class="status measured">measured · 2026-12-19</span>
+            </div>
+            <p>
+              We built AnTT, the proof assistant behind Rattle, from source: about 22 minutes, 6.1
+              GiB of memory at peak, under a 10 GiB cap. Then we gave it a pair of upstream test
+              files. It accepted the sound one and refused the one that encodes Russell's paradox,
+              with both of its kernels agreeing. This is the checker, not the Rattle compiler.
+            </p>
+            <p class="run-links">
+              <a href="https://github.com/sonixz/rattle-lab/blob/main/evidence/antt/README.md"
+                >Build and check record</a
+              >
+              ·
+              <a
+                href="https://github.com/sonixz/rattle-lab/blob/main/evidence/antt/2026-12-19-checks.txt"
+                >Raw checker output</a
+              >
+            </p>
+          </li>
+          <li class="run">
+            <div class="run-head">
+              <h2>Can this machine build Rattle?</h2>
+              <span class="status measured">measured · 2026-12-19</span>
+            </div>
+            <p>
+              A read-only check of memory, CPU, disk and tools. Verdict: <strong>not ready</strong>.
+              15.5 GiB of memory against the 32 GiB upstream asks for, and no Rust toolchain at the
+              time.
+            </p>
+            <p class="run-links">
+              <a
+                href="https://github.com/sonixz/rattle-lab/blob/main/evidence/preflight/2026-12-19-maintainer-host.txt"
+                >Raw output</a
+              >
+              ·
+              <a href="https://github.com/sonixz/rattle-lab/blob/main/docs/build-options.md"
+                >Ways to get a bigger machine</a
+              >
+            </p>
+          </li>
+          <li class="run">
+            <div class="run-head">
+              <h2>Is this website really live and usable?</h2>
+              <span class="status measured">measured · 2026-12-19</span>
+            </div>
+            <p>
+              Every page fetched from GitHub Pages, every link followed, and the browser test suite,
+              with accessibility checks, run on desktop and phone against the live site. All passed.
+            </p>
+            <p class="run-links">
+              <a
+                href="https://github.com/sonixz/rattle-lab/blob/main/evidence/live/2026-12-19-live-check.md"
+                >Live check record</a
+              >
+            </p>
+          </li>
+          <li class="run">
+            <div class="run-head">
+              <h2>Is the site fast?</h2>
+              <span class="status measured">measured · 2026-12-19</span>
+            </div>
+            <p>
+              Already light before this loop: about 11 KB and 5 requests a page, first paint in
+              about 0.7 s on a throttled phone profile. The redesign did not change load time beyond
+              noise. What it changed is length: the home page went from 621 words and 8 phone
+              screens to 244 words and 3.4 screens.
+            </p>
+            <p class="run-links">
+              <a href="https://github.com/sonixz/rattle-lab/blob/main/evidence/perf/README.md"
+                >Before and after measurements</a
+              >
+            </p>
+          </li>
+          <li class="run">
+            <div class="run-head">
+              <h2>Build the Rattle compiler from source</h2>
+              <span class="status blocked">blocked</span>
+            </div>
+            <p>
+              Upstream reports four to six hours with 32 GiB of memory; one step alone takes about
+              17 GB. Waiting for a machine that passes the check, and for the owner's go.
+            </p>
+          </li>
+          <li class="run">
+            <div class="run-head">
+              <h2>Check the labs' programs</h2>
+              <span class="status planned">planned</span>
+            </div>
+            <p>
+              Each lab becomes a program the checker accepts, with the verdict recorded. Needs the
+              compiler.
+            </p>
+          </li>
+          <li class="run">
+            <div class="run-head">
+              <h2>An agent writes the proofs</h2>
+              <span class="status planned">planned</span>
+            </div>
+            <p>
+              How often does an agent's proof pass the checker, and at what cost? The method will be
+              published before the first run.
+            </p>
+          </li>
+        </ol>
+        <p>
+          The full list of claims with their status is on the
+          <a href="evidence.html">evidence board</a>.
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <section>
+          <h2>Rattle Lab</h2>
+          <p>
+            An independent lab, not affiliated with Anthropic. Original content under the Apache
+            License 2.0. No tracking, no cookies, no external requests.
+          </p>
+        </section>
+        <section>
+          <h2>Start here</h2>
+          <ul>
+            <li><a href="experiments.html">Experiments</a></li>
+            <li><a href="watch.html">Watch</a></li>
+            <li><a href="learn.html">Learn</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Go deeper</h2>
+          <ul>
+            <li><a href="concepts.html">Concepts &amp; glossary</a></li>
+            <li><a href="evidence.html">Evidence board</a></li>
+            <li><a href="research.html">Method &amp; sources</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="devlog/index.html">Devlog</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Source</h2>
+          <ul>
+            <li><a href="https://github.com/sonixz/rattle-lab">Lab repository</a></li>
+            <li><a href="https://github.com/anthropics/rattle">Upstream Rattle</a></li>
+          </ul>
+        </section>
+      </div>
+    </footer>
+  </body>
+</html>

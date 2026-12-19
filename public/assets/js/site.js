@@ -79,3 +79,12 @@ wireFilter({
   empty: "#term-empty",
   noun: "term",
 });
+
+// Progressive disclosure: a link to a lab (learn.html#lab-05) opens that lab's details.
+function openTarget() {
+  const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+  const details = target?.querySelector("details.lab-more");
+  if (details instanceof HTMLDetailsElement) details.open = true;
+}
+openTarget();
+window.addEventListener("hashchange", openTarget);

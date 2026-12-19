@@ -8,6 +8,7 @@ Before writing a single line of Rattle, you need to know what you are about to i
 | -------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | Upstream revision pinned         | `measured` | [evidence/upstream-pin.md](../../evidence/upstream-pin.md), recorded 2026-12-19                                                          |
 | Preflight on the maintainer host | `measured` | [text output](../../evidence/preflight/2026-12-19-maintainer-host.txt), [JSON](../../evidence/preflight/2026-12-19-maintainer-host.json) |
+| AnTT alone, built from source    | `measured` | [evidence/antt/](../../evidence/antt/README.md), 2026-12-19: about 22 min, 6.1 GiB peak; a fixture pair accepted and refused as expected |
 | Full toolchain bootstrap         | `not_run`  | Host has 15.5 GiB of memory; upstream reports 32 GiB. Needs a bigger host and the owner's approval.                                      |
 | Lesson text                      | `outlined` | This page                                                                                                                                |
 

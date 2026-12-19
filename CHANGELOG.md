@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Loop 003
+
+- Changed: the landing page is short: one question, three entry points (Experiments, Watch, Learn), why the lab exists, proven vs not yet. 621 → 244 visible words.
+- Changed: navigation on every page is Experiments, Watch, Learn, About. Concepts, evidence, method, roadmap and devlog sit one click deeper (footer, About).
+- Changed: each lab on the Learn page shows a one-line summary, with its detail in a `<details>` element; links to `learn.html#lab-NN` open that lab.
+- Changed: the sticky header has a solid background instead of a blur. Unused CSS was removed.
+- Added: Experiments, Watch and About pages.
+- Added: `scripts/measure-perf.mjs` (load and scroll timings, desktop and throttled mobile) and before/after records in `evidence/perf/`.
+- Added: AnTT-only build evidence in `evidence/antt/` (memory-capped; Russell fixture pair checked with both kernels).
+- Added: `docs/episodes-pilot.md`, a 5-episode pilot plan; nothing published.
+- Added: decisions D15–D18; browser tests for the short landing, the Watch page and progressive disclosure.
+
+### Loop 002
+
 ### Added
 
 - Loop 002: GitHub Pages enabled (source GitHub Actions); the site is live at <https://sonixz.github.io/rattle-lab/> and was checked live on desktop and phone.
