@@ -17,7 +17,7 @@ Owner feedback (2026-12-19): the site "feels slow and overly complex". This fold
    - The home page went from 621 to 244 visible words, from 7.9 to 3.4 phone screens, and from 224 to 118 DOM nodes.
    - The Learn page went from 1,592 to 282 visible words and from 17.2 to 5.5 phone screens. Its detail is one click away.
    - **Load timings changed within noise:** mobile FCP 592 → 568 ms for the home page and 620 → 588 ms for Learn, differences under 35 ms on a profile with a 150 ms round trip. This is not reported as a speed gain.
-4. The live site after deployment is in section "After, live" below.
+4. **After, live (commit 37c79d4), compared with before, live.** On the throttled phone profile, first paint came about 100 to 130 ms earlier on every page measured: home 688 → 560 ms, Learn 732 → 572 ms, Evidence 700 → 588 ms. **But Concepts, whose content barely changed, moved by the same amount (660 → 564 ms).** So the gain does not come from the shorter content. It may come from the CSS change (the blur removed, unused rules dropped), or from network and CDN variance between two runs about 30 minutes apart; this was not isolated. The local comparison showed no meaningful change. **Conclusion: no speed gain is claimed.** The measured change is the length of the pages.
 
 ## Before, live (<https://sonixz.github.io/rattle-lab/>, commit 90e0c51)
 
@@ -69,3 +69,24 @@ Owner feedback (2026-12-19): the site "feels slow and overly complex". This fold
 | mobile experiments.html  | 560    | 560    | 740     | 31.6 | 5        | 120       | 304           | 3.7                   | 17.8                |
 | mobile watch.html        | 568    | 568    | 740     | 29.4 | 5        | 104       | 129           | 2.7                   | 17.9                |
 | mobile about.html        | 576    | 576    | 752     | 29.9 | 5        | 102       | 306           | 3.6                   | 17.9                |
+
+## After, live (<https://sonixz.github.io/rattle-lab/>, commit 37c79d4)
+
+[2026-12-19-after-live.json](2026-12-19-after-live.json)
+
+| Profile and page         | FCP ms | LCP ms | load ms | KB   | requests | DOM nodes | visible words | phone/desktop screens | scroll p95 frame ms |
+| ------------------------ | ------ | ------ | ------- | ---- | -------- | --------- | ------------- | --------------------- | ------------------- |
+| desktop index            | 164    | 164    | 138     | 10.0 | 5        | 118       | 244           | 1.8                   | 17.5                |
+| desktop learn.html       | 180    | 180    | 176     | 14.6 | 5        | 456       | 282           | 3.2                   | 17.5                |
+| desktop concepts.html    | 168    | 168    | 142     | 12.4 | 5        | 232       | 812           | 4.2                   | 17.5                |
+| desktop evidence.html    | 164    | 164    | 139     | 11.4 | 5        | 242       | 526           | 3.5                   | 17.5                |
+| desktop experiments.html | 156    | 156    | 127     | 10.2 | 5        | 120       | 358           | 2.4                   | 17.5                |
+| desktop watch.html       | 168    | 168    | 161     | 9.6  | 5        | 104       | 129           | 1.7                   | 17.5                |
+| desktop about.html       | 156    | 156    | 146     | 10.0 | 5        | 102       | 306           | 2.3                   | 17.4                |
+| mobile index             | 560    | 560    | 717     | 10.0 | 5        | 118       | 244           | 3.4                   | 18.1                |
+| mobile learn.html        | 572    | 572    | 728     | 14.6 | 5        | 456       | 282           | 5.5                   | 17.9                |
+| mobile concepts.html     | 564    | 564    | 727     | 12.4 | 5        | 232       | 812           | 8.8                   | 17.9                |
+| mobile evidence.html     | 588    | 588    | 761     | 11.3 | 5        | 242       | 526           | 6.5                   | 17.9                |
+| mobile experiments.html  | 556    | 556    | 708     | 10.2 | 5        | 120       | 358           | 3.9                   | 18                  |
+| mobile watch.html        | 540    | 540    | 694     | 9.6  | 5        | 104       | 129           | 2.7                   | 18                  |
+| mobile about.html        | 544    | 544    | 703     | 10.0 | 5        | 102       | 306           | 3.6                   | 18                  |

@@ -2,13 +2,13 @@
   "schemaVersion": "loop0.report/1",
   "projectId": "rattle-lab",
   "loopId": "loop-003",
-  "summary": "The public site is now short and editorial. The landing page asks one question, gives three entry points (Experiments, Watch, Learn), says why the lab exists and lists what is proven versus not yet: 621 to 244 visible words, 7.9 to 3.4 phone screens. Navigation is Experiments, Watch, Learn, About on every page; lab detail opens on demand; the rich docs stay in the repository. Performance was measured before and after with one script (5 cold runs, desktop and throttled mobile): load was already fast before (about 11 KB, about 0.7 s first paint on the phone profile, smooth scroll) and load timings changed only within noise, so no speed gain is claimed; the change is length. AnTT alone was built from source on the 15.5 GiB maintainer host under an enforced 10 GiB cgroup cap (about 22 min, 6.1 GiB peak, watchdog never fired). It accepted upstream's RussellTwin fixture and refused Russell's paradox with TypeMismatch in SET, and the slow proved kernel agreed. No Rattle compiler bootstrap, no WSL change, no spending. A 5-episode pilot plan builds on the editorial branch's roadmap; nothing is produced or published.",
+  "summary": "The public site is now short and editorial. The landing page asks one question, gives three entry points (Experiments, Watch, Learn), says why the lab exists and lists what is proven versus not yet: 621 to 244 visible words, 7.9 to 3.4 phone screens. Navigation is Experiments, Watch, Learn, About on every page; lab detail opens on demand; the rich docs stay in the repository. Performance was measured before and after with one script (5 cold runs, desktop and throttled mobile): load was already fast before (about 11 KB, about 0.7 s first paint on the phone profile, smooth scroll) and load timings changed only within noise, so no speed gain is claimed (live, first paint was about 0.1 s earlier after deploy on every page, including one whose content barely changed, so it is not attributed); the change is length. AnTT alone was built from source on the 15.5 GiB maintainer host under an enforced 10 GiB cgroup cap (about 22 min, 6.1 GiB peak, watchdog never fired). It accepted upstream's RussellTwin fixture and refused Russell's paradox with TypeMismatch in SET, and the slow proved kernel agreed. No Rattle compiler bootstrap, no WSL change, no spending. A 5-episode pilot plan builds on the editorial branch's roadmap; nothing is produced or published.",
   "delivered": [
     "loops/003-mission.md saved exactly as rendered by loop0 (zero warnings)",
     "New landing (public/index.html), Experiments, Watch and About pages; nav Experiments/Watch/Learn/About and a shared footer on every page",
     "Learn page: one-line summary per lab, detail in <details>, learn.html#lab-NN opens that lab (site.js)",
     "CSS: solid sticky header instead of backdrop blur, unused hero-figure and path rules removed, new door/ledger/run styles",
-    "scripts/measure-perf.mjs and evidence/perf/ (before live, before local, after local; README with method, limits and findings)",
+    "scripts/measure-perf.mjs and evidence/perf/ (before live, before local, after local, after live; README with method, limits and findings)",
     "AnTT-only build at the pin with rustup 1.29.4 (checksum-verified installer, user-local) and nightly-2026-08-15; evidence/antt/ with build log tail, toolchain, memory samples and checker output",
     "docs/episodes-pilot.md: 5 pilot episodes, workstreams, owner gates, rules, hand-offs, open questions; Watch page lists them and states nothing is published",
     "Browser tests: short landing with exactly three entry points and under 350 words, headline and first door in view on phone, Watch page states nothing is published, progressive disclosure on Learn",
@@ -36,6 +36,7 @@
     "evidence/antt/2026-12-19-memory-samples.txt",
     "evidence/antt/2026-12-19-toolchain.txt",
     "evidence/antt/README.md",
+    "evidence/perf/2026-12-19-after-live.json",
     "evidence/perf/2026-12-19-after-local.json",
     "evidence/perf/2026-12-19-before-live.json",
     "evidence/perf/2026-12-19-before-local.json",
@@ -105,6 +106,26 @@
       "command": "antt-core --kernel proved --show SET (twin and paradox)",
       "result": "passed",
       "notes": "Twin: exit 0 'passed', 0 axioms, no native code. Paradox: exit 1, kernel refuses (TypeMismatch). Both kernels agree."
+    },
+    {
+      "command": "Pages run 50545160650 and CI run 50545160677 on 37c79d4",
+      "result": "passed",
+      "notes": "https://github.com/sonixz/rattle-lab/actions/runs/50545160650 and https://github.com/sonixz/rattle-lab/actions/runs/50545160677"
+    },
+    {
+      "command": "node scripts/check-live.mjs https://sonixz.github.io/rattle-lab/",
+      "result": "passed",
+      "notes": "30 live URLs, all 200."
+    },
+    {
+      "command": "PLAYWRIGHT_BASE_URL=https://sonixz.github.io/rattle-lab/ npx playwright test",
+      "result": "passed",
+      "notes": "Live: 46 passed, 2 skipped by design, including the short-landing, Watch and progressive-disclosure tests, desktop and Pixel 7 with axe."
+    },
+    {
+      "command": "node scripts/measure-perf.mjs https://sonixz.github.io/rattle-lab/ (after, live)",
+      "result": "passed",
+      "notes": "evidence/perf/2026-12-19-after-live.json. Mobile FCP about 100-130 ms earlier on all pages, including concepts whose content barely changed, so not attributed to the redesign; cause not isolated (CSS change or network variance). No speed gain claimed."
     },
     {
       "command": "Upstream full fixture gate (cargo test -p antt --test fixture_gate)",
