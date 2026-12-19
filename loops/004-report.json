@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "loop0.report/1",
+  "projectId": "rattle-lab",
+  "loopId": "loop-004",
+  "summary": "The pilot is prepared for real ElevenLabs v4 narration up to the first paid call, and stops there. Official pages (read 2026-12-19) give the model ID eleven_v4 (plus a cheaper eleven_v4_turbo, not substituted) at 1 credit per character through the API; they disagree on the request limit (10,000 vs 100,000 characters) and none states whether v4 is GA or preview, which only the account can answer. No ElevenLabs key is reachable from this session (presence test, nothing printed); four other projects hold dotenvx pairs, which were not opened or borrowed. docs/narration-production.md holds the verified facts, credential routes, voice audition procedure, v4 settings, pronunciation list, episode 1 timing (2,469 characters, about 172 s of voice in 201 s planned), the shared contract between editorial, narration, design and media, three changes for the media adapter, a credit estimate (about 5,240 credits upper bound for episode 1 with auditions and retakes; about 20,800-27,700 for the pilot) and the owner's gates. No paid call, no audio, no publication.",
+  "delivered": [
+    "loops/004-mission.md saved as rendered (0 warnings)",
+    "docs/narration-production.md: facts with sources, credentials, voices, settings, episode 1 timing, contract, estimate, gates",
+    "Pilot plan, integration, decisions D19 (confirmed) and D20 (proposed), status, changelog, roadmap (repo and site), Watch page note",
+    "Generated audio ignored under studio/ in .gitignore",
+    "devlog/loop-004.html with a phone screenshot, linked from devlog/index.html"
+  ],
+  "changedFiles": [
+    ".gitignore",
+    "CHANGELOG.md",
+    "DECISIONS.md",
+    "STATUS.md",
+    "devlog/img/loop-004-watch-phone.png",
+    "devlog/index.html",
+    "devlog/loop-004.html",
+    "docs/episodes-pilot.md",
+    "docs/integration.md",
+    "docs/narration-production.md",
+    "docs/roadmap.md",
+    "loops/004-mission.md",
+    "loops/004-report.json",
+    "public/roadmap.html",
+    "public/watch.html",
+    "tests/e2e/site.spec.mjs"
+  ],
+  "decisions": [
+    "Confirmed by owner: pilot narration with ElevenLabs eleven_v4, no placeholder, no silent substitution (D19).",
+    "Proposed: takes with timestamps, kept outside git; records and timing.json committed; v4 gets only stability and similarity_boost (D20).",
+    "Proposed: a project-specific key restricted to text to speech with a 30,000-credit quota, stored with dotenvx by the owner."
+  ],
+  "tests": [
+    {
+      "command": "ElevenLabs official pages read (models, pricing, pricing/api, v4, text-to-speech convert)",
+      "result": "passed",
+      "notes": "2026-12-19 via a fetch agent; model IDs, prices, plans, conflicts recorded in docs/narration-production.md section 1."
+    },
+    {
+      "command": "presence test of ELEVENLABS_API_KEY, XI_API_KEY, ELEVEN_API_KEY",
+      "result": "passed",
+      "notes": "All absent; the test prints no value."
+    },
+    {
+      "command": "scan for .env, .env.keys, .env.local by name",
+      "result": "passed",
+      "notes": "None in this repository or its worktrees; four other projects have a dotenvx pair, not opened."
+    },
+    {
+      "command": "episode 1 timing computed from scenes.json and narration-en-voice.txt (editorial 72b8114)",
+      "result": "passed",
+      "notes": "15 lines, 2,469 characters, 171.5 s at 14.4 char/s, 201 s planned; every shot longer than its line."
+    },
+    {
+      "command": "Playwright phone screenshot of watch.html with details open",
+      "result": "passed",
+      "notes": "devlog/img/loop-004-watch-phone.png"
+    },
+    {
+      "command": "npm run check",
+      "result": "passed",
+      "notes": "Prettier, html-validate, markdownlint, 28 Mermaid blocks, tsc clean; node:test 28/28; 646 links resolve; Playwright 48 passed, 2 skipped by design, axe on 14 pages."
+    },
+    {
+      "command": "gitleaks dir . and privacy grep",
+      "result": "passed",
+      "notes": "No leaks; no private paths or names."
+    },
+    {
+      "command": "GET /v1/models and GET /v1/user/subscription",
+      "result": "not_run",
+      "notes": "No key reachable; settles v4 availability, alpha status, plan and credits."
+    },
+    {
+      "command": "Voice previews and paid auditions",
+      "result": "not_run",
+      "notes": "Need a key and the owner's budget."
+    },
+    {
+      "command": "Narration takes",
+      "result": "not_run",
+      "notes": "Out of scope: paid, waiting for the owner's gates."
+    }
+  ],
+  "blockers": [
+    "No ElevenLabs key reachable from this session: the owner chooses a new restricted key, reuse of another project's key, or recordings.",
+    "Budget approval: about 5,300 credits for episode 1, about 28,000 for the pilot (upper bound).",
+    "Episode 1 words not yet approved; pronunciations not yet dictated."
+  ],
+  "remainingWork": [
+    "Owner review of Loops 001 to 004.",
+    "Free account checks, voice previews, auditions, then episode 1 takes with timestamps.",
+    "Media branch applies the three adapter changes; editorial applies the contract headers.",
+    "Read the publication terms again if v4 is a beta feature on the account."
+  ],
+  "recommendedNextSteps": [
+    "Owner makes a restricted key and stores it with dotenvx in this repository, then says go for the free checks.",
+    "Owner listens to the voice previews and approves the episode 1 budget."
+  ],
+  "reportedAt": "2026-12-19T23:30:00Z",
+  "submittedBy": "Claude Code (Claude Opus 5.5)",
+  "cost": {
+    "durationSeconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "usd": null
+  }
+}

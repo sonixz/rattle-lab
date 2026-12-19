@@ -79,3 +79,7 @@ The first joint work of the three areas is a pilot of 5 episodes, described in [
 | `am/rattle-lab-media-engineering`   | 1 (its mission)         | no     | no    |
 
 Nothing has been merged yet. All three branches start from `cc566da`; `main` has moved ahead with Loop 002, and since the areas don't overlap, merging `origin/main` into each branch should be conflict-free.
+
+## Narration contract
+
+The files that editorial, narration, design and media exchange for the pilot's voice (approved words, pronunciation, take records, `timing.json`) are defined in [narration-production.md](narration-production.md#6-the-shared-contract). Generated audio stays out of git; records are committed. No paid call without the owner's approval.

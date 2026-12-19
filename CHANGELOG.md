@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Loop 004
+
+- Added `docs/narration-production.md`: ElevenLabs v4 facts verified against official pages, credential status by presence only, voice audition procedure, v4 settings, episode 1 timing table, credit estimate, shared narration contract and gates (no paid call made).
+- Changed the pilot plan: real `eleven_v4` narration instead of a placeholder (D19); proposed contract D20; generated audio ignored under `studio/`.
+
 ### Loop 003
 
 - Changed: the landing page is short: one question, three entry points (Experiments, Watch, Learn), why the lab exists, proven vs not yet. 621 → 244 visible words.

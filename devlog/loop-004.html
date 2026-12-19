@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loop 004 — A real voice for the pilot · Rattle Lab</title>
+    <meta
+      name="description"
+      content="Rattle Lab Loop 004: the pilot will be narrated with ElevenLabs v4; model, price and settings checked against official pages, credentials checked without exposing them, a shared contract and a credit estimate; no paid call."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f4ec;
+        --fg: #142033;
+        --muted: #5b6678;
+        --accent: #a3410b;
+        --card: #ffffff;
+        --line: #d8d1bf;
+        --ok: #0d6b63;
+        --okbg: #d5f1ec;
+        --nr: #8a4b00;
+        --nrbg: #fff1c9;
+        --focus: #1d5fd1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1422;
+          --fg: #ebeef5;
+          --muted: #9aa5bb;
+          --accent: #ffb35c;
+          --card: #152036;
+          --line: #2a3750;
+          --ok: #6fe0d0;
+          --okbg: #0e3532;
+          --nr: #ffd27a;
+          --nrbg: #3a2e0c;
+          --focus: #8fb6ff;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          17px/1.65 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 36px 18px 80px;
+      }
+      h1,
+      h2 {
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 40px);
+        margin: 0 0 6px;
+      }
+      h2 {
+        font-size: 23px;
+        margin: 38px 0 10px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 6px;
+      }
+      a {
+        color: var(--fg);
+        text-decoration-color: var(--accent);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .lead {
+        color: var(--muted);
+        margin-top: 0;
+      }
+      .eyebrow {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 8px;
+      }
+      blockquote {
+        margin: 12px 0;
+        padding: 10px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--card);
+        border-radius: 0 8px 8px 0;
+      }
+      code {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 14px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 0 4px;
+        overflow-wrap: anywhere;
+      }
+      figure {
+        margin: 20px 0;
+      }
+      figure img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        display: block;
+      }
+      figure.phone img {
+        max-width: 300px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      figcaption {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 6px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+      }
+      td,
+      th {
+        border-bottom: 1px solid var(--line);
+        padding: 7px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .ok,
+      .nr {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 1px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .ok {
+        color: var(--ok);
+        background: var(--okbg);
+      }
+      .nr {
+        color: var(--nr);
+        background: var(--nrbg);
+      }
+      .nav {
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .entry {
+        display: block;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin: 16px 0;
+        color: inherit;
+        text-decoration: none;
+      }
+      .entry:hover {
+        border-color: var(--accent);
+      }
+      .entry small {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="nav"><a href="index.html">← Devlog</a> · <a href="../index.html">Rattle Lab</a></p>
+      <p class="eyebrow">Loop 004 · 2026-12-19</p>
+      <h1>A real voice for the pilot</h1>
+      <p class="lead">
+        The owner decided the pilot episodes get a real voice, made with ElevenLabs v4, and no
+        placeholder. This loop prepared everything up to the first paid call, and stopped there.
+      </p>
+
+      <h2>Why</h2>
+      <p>The owner's words that started this loop, quoted as said:</p>
+      <blockquote>
+        Owner directive: no placeholder narration for the pilot. Use our existing Loop0 ElevenLabs
+        and video-production expertise, target ElevenLabs V4 as requested by owner; verify exact
+        model ID, availability, capabilities and pricing against official sources/account, do not
+        invent or silently substitute. Prepare production-quality narration and coordinated scene
+        timing. Check existing secure credential configuration without exposing secrets. Report
+        estimated credits, voice options and any missing access before paid generation; no YouTube
+        publication. Coordinate via shared documented contracts.
+      </blockquote>
+
+      <h2>What we found</h2>
+      <ul>
+        <li>
+          The model is <code>eleven_v4</code>. ElevenLabs' pages state 1 credit per character
+          through the API, the same as its previous models. A cheaper <code>eleven_v4_turbo</code>
+          exists; we do not switch to it without the owner's word.
+        </li>
+        <li>
+          The pages disagree on how much text one request takes (10,000 or 100,000 characters), and
+          none says whether v4 is still a preview. Only the account can answer, for free, once a key
+          is reachable.
+        </li>
+        <li>
+          This session has no ElevenLabs key, and we did not borrow one from another project: that
+          is the owner's choice.
+        </li>
+        <li>
+          Episode 1's draft words take about 172 seconds to say; every scene already leaves room.
+        </li>
+        <li>
+          Estimate: about 5,300 credits for episode 1 with voice auditions and retakes, about 21,000
+          to 28,000 for the five pilot episodes (upper bound).
+        </li>
+      </ul>
+
+      <figure class="phone">
+        <img
+          src="img/loop-004-watch-phone.png"
+          alt="The Watch page on a phone, its How an episode is made section open, saying the narration will be a synthetic voice made with ElevenLabs, model eleven_v4, and that no audio exists yet."
+          width="412"
+          height="839"
+        />
+        <figcaption>
+          The Watch page says which voice is planned, and that no audio exists yet.
+        </figcaption>
+      </figure>
+
+      <h2>A shared contract</h2>
+      <p>
+        Editorial writes the approved words; narration makes one take per scene, with the time of
+        every character; design and media read the same timing file. Generated audio stays out of
+        git; the record of each take is committed, never a key. Details in
+        <code>docs/narration-production.md</code>.
+      </p>
+
+      <h2>Checks</h2>
+      <section
+        class="table-wrap"
+        tabindex="0"
+        aria-label="Checks run in Loop 004 (scrolls sideways)"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Command</th>
+              <th scope="col">Result</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <code>ElevenLabs official pages (models, pricing, API pricing, v4, convert)</code>
+              </td>
+              <td><span class="ok">passed</span></td>
+              <td>
+                Read 2026-12-19: model IDs eleven_v4 and eleven_v4_turbo; 1 credit per character;
+                two conflicts recorded.
+              </td>
+            </tr>
+            <tr>
+              <td><code>presence test of ELEVENLABS_API_KEY</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>Absent from this session; no value printed.</td>
+            </tr>
+            <tr>
+              <td><code>scan for .env files by name</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>
+                None in this repository or its worktrees; four other projects hold a dotenvx pair,
+                not opened.
+              </td>
+            </tr>
+            <tr>
+              <td><code>ep01 timing from scenes.json and spoken copy</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>2,469 characters, about 172 s of voice, 201 s planned.</td>
+            </tr>
+            <tr>
+              <td><code>npm run check</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>See the report for counts.</td>
+            </tr>
+            <tr>
+              <td><code>GET /v1/models, /v1/user/subscription</code></td>
+              <td><span class="nr">not_run</span></td>
+              <td>No key reachable from this session; the owner chooses the key route.</td>
+            </tr>
+            <tr>
+              <td><code>Voice previews and auditions</code></td>
+              <td><span class="nr">not_run</span></td>
+              <td>Need a key; auditions are paid and wait for the owner.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <h2>What is left</h2>
+      <ul>
+        <li>The owner chooses how the key reaches this project, and the budget.</li>
+        <li>The owner listens to free voice previews, then to short paid auditions.</li>
+        <li>The owner dictates pronunciations and approves episode 1's words.</li>
+        <li>The media branch applies three changes to its ElevenLabs adapter.</li>
+        <li>No audio is published, anywhere.</li>
+      </ul>
+
+      <p class="nav">
+        Mission: <code>loops/004-mission.md</code> · Report: <code>loops/004-report.json</code>
+      </p>
+    </main>
+  </body>
+</html>

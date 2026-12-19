@@ -12,6 +12,10 @@ blob-report/
 .env.*
 !.env.example
 
+# Generated narration takes stay outside git (paid, plan-dependent rights); their records are committed
+studio/**/*.mp3
+studio/**/*.wav
+
 # Local upstream checkouts and toolchain builds stay outside the repository
 upstream/
 build/

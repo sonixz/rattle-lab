@@ -43,7 +43,7 @@ _Scope: one pilot episode, from script to approved cut. Last reviewed: 2026-12-1
 ## Rules for the pilot
 
 - **Every claim cites a source** in the claims table: an upstream file at the pinned commit, or a record in `evidence/`. If a claim has no source, it is cut.
-- **Voice:** the default is the placeholder track. A synthetic voice service costs money, so it needs the owner's approval for spending first, and no key ever goes into git.
+- **Voice:** real narration with ElevenLabs `eleven_v4`, no placeholder (owner's directive, 2026-12-19). No model is substituted without the owner's word. Every paid call waits for the owner's approval of the budget, the voice and the words, and no key ever goes into git. The contract, the verified facts, the estimate and the gates are in [narration-production.md](narration-production.md).
 - **Renders stay out of git.** The recipe and manifest are committed; the video file is not.
 - **No publication.** No upload to YouTube or any other site, and no player on the lab's website. The [Watch page](../public/watch.html) says plainly that nothing is published.
 
@@ -51,12 +51,12 @@ _Scope: one pilot episode, from script to approved cut. Last reviewed: 2026-12-1
 
 1. Editorial: merge `origin/main` and confirm episode 1 still matches the evidence. Then draft episodes 2 to 5 in the order above.
 2. Design: build episode 1's deck from the editorial manifest.
-3. Media: render episode 1 with the placeholder voice, and run the automated checks.
+3. Narration and media: after the gates of [narration-production.md](narration-production.md), make episode 1's takes with timestamps, write `timing.json`, render, and run the automated checks. The media branch applies the three adapter changes listed there.
 4. When a branch is ready, it writes `studio/<area>/HANDOFF.md` and the integrator merges it ([integration](integration.md)).
 
 ## Open questions for the owner
 
 - Should episode 2 show a real Claude Code session, cleaned of private data, or only the brief files?
 - Who is the audience? The editorial bible targets building architects who do not program, while the landing page now speaks to people designing agentic systems. Can the pilot serve both, or should it pick one?
-- Narration: the placeholder voice only, or a synthetic voice with approved spending?
+- Narration (decided: ElevenLabs v4): which key route, which budget, which voice? See [narration-production.md](narration-production.md#8-gates-before-paid-generation).
 - After the pilot: publish, keep private, or stop?
