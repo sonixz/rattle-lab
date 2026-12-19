@@ -70,6 +70,11 @@
       "notes": "No leaks; no private paths or names."
     },
     {
+      "command": "CI run 50549794019 and Pages run 50549793993 on 7f3eda1; node scripts/check-live.mjs https://sonixz.github.io/rattle-lab/",
+      "result": "passed",
+      "notes": "Both green; 32 live URLs, all 200; live watch.html carries the eleven_v4 note."
+    },
+    {
       "command": "GET /v1/models and GET /v1/user/subscription",
       "result": "not_run",
       "notes": "No key reachable; settles v4 availability, alpha status, plan and credits."
