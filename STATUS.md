@@ -14,7 +14,7 @@ The educational foundation is in place: ten lab READMEs, docs, a static website 
 | Preflight (maintainer host) | `not_ready`: memory 15.5 GiB (< 32), rustup missing, bazel missing (warn)                                 | [evidence/preflight/](evidence/preflight/2026-12-19-maintainer-host.txt) |
 | Labs 00–09                  | written; lab 00 preflight measured; all builds and proof checks `not_run`                                 | [labs/](labs/README.md)                                                  |
 | Website                     | 7 pages + devlog; passes html-validate, link check, Playwright desktop and mobile, axe (WCAG 2.2 AA tags) | [loops/001-report.json](loops/001-report.json)                           |
-| CI                          | workflow defined; first run happens on the first push                                                     | `.github/workflows/ci.yml`                                               |
+| CI                          | first run green on GitHub (run 50520373505, commit 980736c), incl. gitleaks full-history scan             | `.github/workflows/ci.yml`                                               |
 | Pages                       | workflow prepared (manual only); not activated; no public URL                                             | [docs/pages-runbook.md](docs/pages-runbook.md)                           |
 | Dev dependencies            | `npm audit`: 4 low-severity findings in dev-only tooling, none in anything shipped                        | loop report                                                              |
 

@@ -162,7 +162,7 @@
     {
       "command": "gitleaks dir --redact . (v8.30.1, release checksum verified)",
       "result": "passed",
-      "notes": "No leaks found in the working tree. The full-history scan runs in CI on push; its first CI run had not happened at report time."
+      "notes": "No leaks found in the working tree, nor with gitleaks git over the commit before push. The CI full-history scan also passed (run 50520373505)."
     },
     {
       "command": "grep for personal paths, user names, emails and private session identifiers",
@@ -176,8 +176,8 @@
     },
     {
       "command": "GitHub Actions CI run on push",
-      "result": "not_run",
-      "notes": "The workflow is defined; its first run happens when this commit reaches GitHub. Result to be checked by the owner or the next loop."
+      "result": "passed",
+      "notes": "Run 50520373505 on commit 980736c (ubuntu-24.04): every step passed in 1m15s, including format, lint, typecheck, unit tests, links, Chromium e2e with axe, informational preflight, and the gitleaks full-history secret scan. https://github.com/sonixz/rattle-lab/actions/runs/50520373505"
     },
     {
       "command": "Rattle toolchain bootstrap (./bootstrap.sh at the pinned revision)",
@@ -206,7 +206,6 @@
   ],
   "remainingWork": [
     "Owner review of Loop 001.",
-    "Confirm the first GitHub Actions CI run is green, including the gitleaks full-history scan.",
     "Activate GitHub Pages per docs/pages-runbook.md and verify the live site on desktop and phone.",
     "Make 404.html links robust on deep paths under the Pages project path.",
     "Independent reader test of the preflight and labs 00 and 03.",
@@ -215,11 +214,11 @@
     "Revisit the 4 low-severity dev-only npm audit findings."
   ],
   "recommendedNextSteps": [
-    "Loop 002 (proposal): review fixes, confirm CI on GitHub, then activate Pages with approval and verify the live site.",
+    "Loop 002 (proposal): review fixes, then activate Pages with approval and verify the live site.",
     "Decide whether to provide or rent a 32 GiB x86-64 Linux host for Loop 003 (first real bootstrap and lab 01 verdict).",
     "Ask one or two independent readers to try lab 00 and lab 03 and record where they got stuck."
   ],
-  "reportedAt": "2026-12-19T18:10:00Z",
+  "reportedAt": "2026-12-19T18:05:00Z",
   "submittedBy": "Claude Code (Claude Opus 5.5)",
   "cost": {
     "durationSeconds": null,

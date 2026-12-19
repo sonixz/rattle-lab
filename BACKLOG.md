@@ -6,9 +6,8 @@
 
 1. Owner reviews Loop 001; fixes from that review.
 2. Activate GitHub Pages per [the runbook](docs/pages-runbook.md), with approval; verify the live site on desktop and phone; record the run.
-3. Confirm the first CI run on GitHub is green, including the gitleaks scan.
-4. Make `404.html` robust on deep paths under Pages (it uses relative links, which break on nested missing URLs).
-5. Ask one or two independent readers to run the preflight and read labs 00 and 03; record what confused them.
+3. Make `404.html` robust on deep paths under Pages (it uses relative links, which break on nested missing URLs).
+4. Ask one or two independent readers to run the preflight and read labs 00 and 03; record what confused them.
 
 ## Then (Loop 003, blocked)
 
