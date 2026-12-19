@@ -3,6 +3,9 @@
 import { test, expect } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 
+// The site under test: the local preview, or the live site (see playwright.config.mjs).
+const BASE = (process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:4173/").replace(/\/?$/, "/");
+
 const PAGES = [
   "index.html",
   "learn.html",
@@ -24,7 +27,7 @@ for (const url of PAGES) {
     /** @type {string[]} */
     const outside = [];
     page.on("request", (r) => {
-      if (!r.url().startsWith("http://127.0.0.1:4173/")) outside.push(r.url());
+      if (!r.url().startsWith(BASE)) outside.push(r.url());
     });
 
     const res = await page.goto(url);
@@ -153,8 +156,28 @@ test("keyboard: the mobile menu opens and closes with Escape", async ({ page, is
 test("the site still works without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto("http://127.0.0.1:4173/learn.html");
+  await page.goto(new URL("learn.html", BASE).href);
   await expect(page.locator(".lab")).toHaveCount(10);
   await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible();
   await context.close();
+});
+
+test("a mistyped deep link shows a styled 404 whose buttons lead to real pages", async ({
+  page,
+}) => {
+  const res = await page.goto("labs/no-such-lab/deeper/page");
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/not in the lab notebook/);
+  // The stylesheet loaded: the header is laid out as on every other page.
+  const sheets = await page.evaluate(() => document.styleSheets.length);
+  expect(sheets).toBeGreaterThan(0);
+  const brand = page.locator(".brand img");
+  await expect(brand).toBeVisible();
+  expect(
+    await brand.evaluate((img) => /** @type {HTMLImageElement} */ (img).naturalWidth),
+  ).toBeGreaterThan(0);
+
+  await page.getByRole("link", { name: "Open the learning path" }).click();
+  await expect(page).toHaveURL(/learn\.html$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Ten labs/);
 });
