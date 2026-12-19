@@ -98,6 +98,16 @@
       "notes": "h1 bottom 340 px, 'Start the learning path' bottom 746 px, both within the viewport. Screenshot devlog/img/loop-002-live-home-phone.png"
     },
     {
+      "command": "Pages run 50541300941 and CI run 50541300925 on 09707e0",
+      "result": "passed",
+      "notes": "Second deploy (docs, devlog, report). https://github.com/sonixz/rattle-lab/actions/runs/50541300941 and https://github.com/sonixz/rattle-lab/actions/runs/50541300925"
+    },
+    {
+      "command": "Live recheck after 09707e0: check-live.mjs and PLAYWRIGHT_BASE_URL=https://sonixz.github.io/rattle-lab/ npx playwright test",
+      "result": "passed",
+      "notes": "23 live URLs all 200; Playwright 34 passed, 2 skipped by design, now including devlog/loop-002.html."
+    },
+    {
       "command": "gitleaks dir . (v8.30.1)",
       "result": "passed",
       "notes": "No leaks found, before commit."

@@ -99,3 +99,12 @@ Command: `PLAYWRIGHT_BASE_URL=https://sonixz.github.io/rattle-lab/ npx playwrigh
 
 Pixel 7 profile (viewport 412 × 839): the h1 ends at 340 px and the "Start the learning path" button ends at 746 px, so both show without scrolling.
 Screenshots: devlog/img/loop-002-live-home-phone.png, loop-002-live-404-phone.png, loop-002-live-home-desktop.png, loop-002-live-evidence-desktop.png.
+
+## 5. Recheck after the second deploy (commit 09707e0)
+
+Pages run 50541300941 and CI run 50541300925 both succeeded. Then, against the live site:
+
+```text
+node scripts/check-live.mjs https://sonixz.github.io/rattle-lab/   → 23 live URLs checked, 0 not 200.
+PLAYWRIGHT_BASE_URL=https://sonixz.github.io/rattle-lab/ npx playwright test   → 34 passed, 2 skipped (by design)
+```
