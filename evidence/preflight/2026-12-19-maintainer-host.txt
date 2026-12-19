@@ -1,0 +1,16 @@
+Rattle Lab preflight (read-only)
+Upstream: https://github.com/anthropics/rattle @ 3237c1496bb7
+
+  [pass] platform       Linux x86_64  (required: Linux x86_64)
+  [pass] cpu_x86_64_v3  avx2 bmi2 fma present  (required: x86-64-v3)
+  [pass] cpu_cores      12  (required: >= 12 (upstream reference machine))
+  [fail] memory         15.5 GiB  (required: >= 32 GiB)
+  [pass] disk_free      249 GiB free here  (required: >= 20 GiB (lab estimate))
+  [pass] bash           5.2  (required: >= 4.4)
+  [pass] coreutils      9.4  (required: >= 8.31)
+  [pass] git            git version 2.43.0  (required: any recent git)
+  [fail] rustup         missing  (required: rustup)
+  [warn] bazel          missing  (required: bazel or bazelisk (upstream pins 9.3.1))
+
+Verdict: not_ready. This host does not meet the reported prerequisites. Do not start a full bootstrap here.
+Failures: 2, warnings: 1

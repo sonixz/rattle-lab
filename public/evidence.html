@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Evidence &amp; status · Rattle Lab</title>
+    <meta
+      name="description"
+      content="What this lab has actually measured: the pinned upstream revision, a recorded host preflight, and a status board that separates measured results from plans."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script type="module" src="assets/js/site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html">
+          <img src="assets/img/mark.svg" alt="" width="34" height="34" />
+          Rattle Lab <small>v0.1</small>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          Menu
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="learn.html">Learn</a></li>
+            <li><a href="concepts.html">Concepts</a></li>
+            <li><a href="evidence.html" aria-current="page">Evidence</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="devlog/index.html">Devlog</a></li>
+            <li><a href="https://github.com/sonixz/rattle-lab">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-head">
+        <div class="wrap">
+          <p class="eyebrow">Experiments &amp; evidence</p>
+          <h1>What we measured, and what we did not</h1>
+          <p class="lede">
+            Every measured result on this site points to a file in <code>evidence/</code> with the
+            command that produced it. Everything else is labelled as a plan.
+          </p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <h2 id="board">Status board</h2>
+        <section
+          class="table-wrap"
+          tabindex="0"
+          aria-label="Claims and their status (scrolls sideways)"
+        >
+          <table>
+            <caption class="visually-hidden">
+              Claims and their status
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Claim or check</th>
+                <th scope="col">Status</th>
+                <th scope="col">Evidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Upstream revision pinned</td>
+                <td><span class="status measured">measured</span></td>
+                <td>
+                  <code>git ls-remote</code> and a read-only clone, 2026-12-19. See
+                  <a href="#pin">pin</a>.
+                </td>
+              </tr>
+              <tr>
+                <td>Upstream license is Apache-2.0</td>
+                <td><span class="status measured">measured</span></td>
+                <td>Read <code>LICENSE</code> and <code>NOTICE</code> at the pinned revision.</td>
+              </tr>
+              <tr>
+                <td>Host preflight on the maintainer machine</td>
+                <td><span class="status measured">measured</span></td>
+                <td><code>evidence/preflight/2026-12-19-maintainer-host.json</code></td>
+              </tr>
+              <tr>
+                <td>Toolchain bootstrap</td>
+                <td><span class="status not-run">not_run</span></td>
+                <td>
+                  Host has 15.5 GiB memory; upstream reports 32 GiB. Needs a bigger host and owner
+                  approval.
+                </td>
+              </tr>
+              <tr>
+                <td>Any Rattle program compiled here</td>
+                <td><span class="status not-run">not_run</span></td>
+                <td>No toolchain on this host.</td>
+              </tr>
+              <tr>
+                <td>Any proof checked here</td>
+                <td><span class="status not-run">not_run</span></td>
+                <td>None. No proof is claimed as verified by this lab.</td>
+              </tr>
+              <tr>
+                <td>Rattle versus Rust timings</td>
+                <td><span class="status planned">planned</span></td>
+                <td>Lab 08; method to be published before any number.</td>
+              </tr>
+              <tr>
+                <td>Agent writes proofs</td>
+                <td><span class="status planned">planned</span></td>
+                <td>Lab 09; pre-registration first.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <h2 id="pin">Pinned upstream</h2>
+        <dl class="kv">
+          <dt>Repository</dt>
+          <dd><a href="https://github.com/anthropics/rattle">github.com/anthropics/rattle</a></dd>
+          <dt>Revision</dt>
+          <dd>3237c1496bb7566637d2bacf51c67d8c984d4e56</dd>
+          <dt>Commit date</dt>
+          <dd>2026-12-17, "Initial release"</dd>
+          <dt>License</dt>
+          <dd>Apache-2.0 (with third-party notices listed in NOTICE)</dd>
+          <dt>Upstream status</dt>
+          <dd>
+            Research preview, not maintained, not accepting contributions, not security audited
+          </dd>
+          <dt>Pinned build tools</dt>
+          <dd>
+            Bazel 9.3.1 (.bazelversion); Rust nightly-2026-08-15 for AnTT (rust-toolchain.toml)
+          </dd>
+          <dt>Target</dt>
+          <dd>x86-64 Linux only, no glibc</dd>
+        </dl>
+        <p>
+          Recorded in
+          <a href="https://github.com/sonixz/rattle-lab/blob/main/evidence/upstream-pin.md"
+            ><code>evidence/upstream-pin.md</code></a
+          >. The lab links to upstream at this revision so that lessons do not drift when upstream
+          changes.
+        </p>
+
+        <h2 id="preflight">Host preflight</h2>
+        <p>
+          <code>scripts/preflight.sh</code> is read-only: it installs, downloads and writes nothing
+          (unless you pass <code>--out</code>). It compares your host with the prerequisites
+          upstream publishes for building from source. Run it yourself:
+        </p>
+        <pre tabindex="0"><code>git clone https://github.com/sonixz/rattle-lab.git
+cd rattle-lab
+bash scripts/preflight.sh          # human-readable
+bash scripts/preflight.sh --json   # machine-readable</code></pre>
+
+        <h3 id="preflight-result">Result on the maintainer host, 2026-12-19</h3>
+        <p>Verdict: <span class="status blocked">not_ready</span> — 2 failures, 1 warning.</p>
+        <section
+          class="table-wrap"
+          tabindex="0"
+          aria-label="Preflight checks on the maintainer host (scrolls sideways)"
+        >
+          <table>
+            <caption class="visually-hidden">
+              Preflight checks on the maintainer host
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Check</th>
+                <th scope="col">Result</th>
+                <th scope="col">Observed</th>
+                <th scope="col">Required</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="check-row">
+                <td>platform</td>
+                <td>pass</td>
+                <td>Linux x86_64</td>
+                <td>Linux x86_64</td>
+              </tr>
+              <tr class="check-row">
+                <td>cpu_x86_64_v3</td>
+                <td>pass</td>
+                <td>avx2 bmi2 fma present</td>
+                <td>x86-64-v3</td>
+              </tr>
+              <tr class="check-row">
+                <td>cpu_cores</td>
+                <td>pass</td>
+                <td>12</td>
+                <td>≥ 12 (upstream reference machine)</td>
+              </tr>
+              <tr class="check-row">
+                <td>memory</td>
+                <td><strong>fail</strong></td>
+                <td>15.5 GiB</td>
+                <td>≥ 32 GiB</td>
+              </tr>
+              <tr class="check-row">
+                <td>disk_free</td>
+                <td>pass</td>
+                <td>249 GiB</td>
+                <td>≥ 20 GiB (lab estimate)</td>
+              </tr>
+              <tr class="check-row">
+                <td>bash</td>
+                <td>pass</td>
+                <td>5.2</td>
+                <td>≥ 4.4</td>
+              </tr>
+              <tr class="check-row">
+                <td>coreutils</td>
+                <td>pass</td>
+                <td>9.4</td>
+                <td>≥ 8.31</td>
+              </tr>
+              <tr class="check-row">
+                <td>git</td>
+                <td>pass</td>
+                <td>2.43.0</td>
+                <td>any recent git</td>
+              </tr>
+              <tr class="check-row">
+                <td>rustup</td>
+                <td><strong>fail</strong></td>
+                <td>missing</td>
+                <td>rustup</td>
+              </tr>
+              <tr class="check-row">
+                <td>bazel</td>
+                <td>warn</td>
+                <td>missing</td>
+                <td>bazel or bazelisk (optional here)</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <p>
+          The host is a Windows workstation running Ubuntu 24.04 under WSL2. Raw output:
+          <a
+            href="https://github.com/sonixz/rattle-lab/blob/main/evidence/preflight/2026-12-19-maintainer-host.txt"
+            >text</a
+          >
+          and
+          <a
+            href="https://github.com/sonixz/rattle-lab/blob/main/evidence/preflight/2026-12-19-maintainer-host.json"
+            >JSON</a
+          >. The disk threshold is this lab's estimate, not an upstream figure.
+        </p>
+
+        <h2 id="share">Share your result</h2>
+        <p>
+          A preflight from another machine helps everyone plan. Open an issue with the JSON output;
+          it contains hardware facts and tool versions, and no user name or path. Read it before you
+          post.
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <section>
+          <h2>Rattle Lab</h2>
+          <p>
+            Independent educational lab. Original content under the Apache License 2.0. Not
+            affiliated with Anthropic. No tracking, no cookies, no external requests.
+          </p>
+        </section>
+        <section>
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="learn.html">Learning path</a></li>
+            <li><a href="concepts.html">Concepts</a></li>
+            <li><a href="concepts.html#glossary">Glossary</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Evidence</h2>
+          <ul>
+            <li><a href="evidence.html">Evidence &amp; status</a></li>
+            <li><a href="research.html">Methodology &amp; sources</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="devlog/index.html">Devlog</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Source</h2>
+          <ul>
+            <li><a href="https://github.com/sonixz/rattle-lab">Lab repository</a></li>
+            <li><a href="https://github.com/anthropics/rattle">Upstream Rattle</a></li>
+          </ul>
+        </section>
+      </div>
+    </footer>
+  </body>
+</html>

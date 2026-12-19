@@ -1,0 +1,36 @@
+{
+  "name": "rattle-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Independent educational lab for learning verified systems programming with Rattle and AnTT.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "serve": "node scripts/build-site.mjs && node scripts/serve.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "npm run lint:html && npm run lint:md && npm run lint:diagrams",
+    "lint:html": "html-validate \"public/**/*.html\" \"devlog/**/*.html\"",
+    "lint:md": "markdownlint-cli2",
+    "lint:diagrams": "node scripts/check-mermaid.mjs",
+    "typecheck": "tsc -p jsconfig.json",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "test:links": "node scripts/build-site.mjs && node scripts/check-links.mjs",
+    "test:e2e": "node scripts/build-site.mjs && playwright test",
+    "preflight": "bash scripts/preflight.sh",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run test:links && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "html-validate": "11.29.0",
+    "markdownlint-cli2": "0.25.0",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2"
+  }
+}

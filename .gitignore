@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules/
+_site/
+
+# Test artefacts
+test-results/
+playwright-report/
+blob-report/
+
+# Environment files: never commit secrets
+.env
+.env.*
+!.env.example
+
+# Local upstream checkouts and toolchain builds stay outside the repository
+upstream/
+build/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roadmap · Rattle Lab</title>
+    <meta
+      name="description"
+      content="Where Rattle Lab is going, loop by loop: the foundation, publishing the site, a first real build on adequate hardware, then the labs validated one by one."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script type="module" src="assets/js/site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html">
+          <img src="assets/img/mark.svg" alt="" width="34" height="34" />
+          Rattle Lab <small>v0.1</small>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          Menu
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="learn.html">Learn</a></li>
+            <li><a href="concepts.html">Concepts</a></li>
+            <li><a href="evidence.html">Evidence</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="roadmap.html" aria-current="page">Roadmap</a></li>
+            <li><a href="devlog/index.html">Devlog</a></li>
+            <li><a href="https://github.com/sonixz/rattle-lab">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-head">
+        <div class="wrap">
+          <p class="eyebrow">Roadmap</p>
+          <h1>One loop at a time</h1>
+          <p class="lede">
+            The order below is a proposal. Each loop starts only when the owner says go, and each
+            ends with a report the owner accepts or sends back.
+          </p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <ol class="timeline">
+          <li class="current">
+            <h3>Loop 001 · Educational foundation and toolchain feasibility</h3>
+            <p><span class="status measured">delivered for review</span></p>
+            <p>
+              Ten lab outlines, this site, the read-only preflight and its first recorded result,
+              the pinned upstream revision, CI, and a GitHub Pages workflow that is prepared but not
+              switched on.
+            </p>
+          </li>
+          <li>
+            <h3>Loop 002 · Publish the site</h3>
+            <p><span class="status planned">planned</span></p>
+            <p>
+              With the owner's approval: enable GitHub Pages, run the prepared workflow, then check
+              the live site in a real browser on desktop and phone. See the
+              <a href="https://github.com/sonixz/rattle-lab/blob/main/docs/pages-runbook.md"
+                >Pages runbook</a
+              >.
+            </p>
+          </li>
+          <li>
+            <h3>Loop 003 · A first real build</h3>
+            <p><span class="status blocked">blocked: needs a host with ≥ 32 GiB</span></p>
+            <p>
+              Run the preflight on a machine that passes it, get approval for a multi-hour
+              bootstrap, record the run, then compile lab 01's program and record the verdict.
+            </p>
+          </li>
+          <li>
+            <h3>Loops 004 to 008 · Labs 01 to 05 checked</h3>
+            <p><span class="status planned">planned</span></p>
+            <p>
+              Turn each outline into a working crate whose build the checker accepts, with the exact
+              command and output in <code>evidence/</code>. A lab moves from <em>outlined</em> to
+              <em>measured</em> only then.
+            </p>
+          </li>
+          <li>
+            <h3>Later · Labs 06 to 09</h3>
+            <p><span class="status planned">planned</span></p>
+            <p>
+              The state machine, access control, a published method for the Rust comparison, and a
+              pre-registered agent experiment.
+            </p>
+          </li>
+        </ol>
+        <p>
+          The detailed, ordered list of what is left lives in
+          <a href="https://github.com/sonixz/rattle-lab/blob/main/BACKLOG.md"
+            ><code>BACKLOG.md</code></a
+          >, and the verified state of the project in
+          <a href="https://github.com/sonixz/rattle-lab/blob/main/STATUS.md"
+            ><code>STATUS.md</code></a
+          >.
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <section>
+          <h2>Rattle Lab</h2>
+          <p>
+            Independent educational lab. Original content under the Apache License 2.0. Not
+            affiliated with Anthropic. No tracking, no cookies, no external requests.
+          </p>
+        </section>
+        <section>
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="learn.html">Learning path</a></li>
+            <li><a href="concepts.html">Concepts</a></li>
+            <li><a href="concepts.html#glossary">Glossary</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Evidence</h2>
+          <ul>
+            <li><a href="evidence.html">Evidence &amp; status</a></li>
+            <li><a href="research.html">Methodology &amp; sources</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="devlog/index.html">Devlog</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Source</h2>
+          <ul>
+            <li><a href="https://github.com/sonixz/rattle-lab">Lab repository</a></li>
+            <li><a href="https://github.com/anthropics/rattle">Upstream Rattle</a></li>
+          </ul>
+        </section>
+      </div>
+    </footer>
+  </body>
+</html>

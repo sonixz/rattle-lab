@@ -1,0 +1,20 @@
+{
+  "schema": "rattle-lab.preflight/1",
+  "upstream": { "repo": "https://github.com/anthropics/rattle", "revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56" },
+  "checkedAt": "2026-12-19T17:36:03Z",
+  "verdict": "not_ready",
+  "failures": 2,
+  "warnings": 1,
+  "checks": [
+    { "id": "platform", "status": "pass", "observed": "Linux x86_64", "required": "Linux x86_64", "note": "Upstream targets x86-64 Linux only." },
+    { "id": "cpu_x86_64_v3", "status": "pass", "observed": "avx2 bmi2 fma present", "required": "x86-64-v3", "note": "The threat model assumes an x86-64-v3 processor for running verified programs." },
+    { "id": "cpu_cores", "status": "pass", "observed": "12", "required": ">= 12 (upstream reference machine)", "note": "Fewer cores still work, only slower." },
+    { "id": "memory", "status": "fail", "observed": "15.5 GiB", "required": ">= 32 GiB", "note": "Below the upstream bootstrap reference; do not start a full bootstrap here." },
+    { "id": "disk_free", "status": "pass", "observed": "249 GiB free here", "required": ">= 20 GiB (lab estimate)", "note": "Lab estimate, not an upstream figure." },
+    { "id": "bash", "status": "pass", "observed": "5.2", "required": ">= 4.4", "note": "Required by bootstrap.sh." },
+    { "id": "coreutils", "status": "pass", "observed": "9.4", "required": ">= 8.31", "note": "GNU command line tools are required." },
+    { "id": "git", "status": "pass", "observed": "git version 2.43.0", "required": "any recent git", "note": "Needed to fetch the pinned upstream revision." },
+    { "id": "rustup", "status": "fail", "observed": "missing", "required": "rustup", "note": "Upstream builds AnTT with Cargo through rustup (toolchain nightly-2026-08-15)." },
+    { "id": "bazel", "status": "warn", "observed": "missing", "required": "bazel or bazelisk (upstream pins 9.3.1)", "note": "Needed to build crates; bootstrap may fetch its own. Optional for this preflight." }
+  ]
+}

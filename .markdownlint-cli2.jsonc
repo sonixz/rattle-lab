@@ -1,0 +1,34 @@
+{
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD033": {
+      "allowed_elements": [
+        "a",
+        "p",
+        "img",
+        "br",
+        "picture",
+        "source",
+        "sub",
+        "sup",
+        "details",
+        "summary",
+        "kbd",
+        "div",
+      ],
+    },
+    "MD041": false,
+    "MD024": { "siblings_only": true },
+    "MD036": false,
+  },
+  "globs": ["**/*.md"],
+  "ignores": [
+    "node_modules/**",
+    "_site/**",
+    "loops/**",
+    "LOOP.md",
+    "test-results/**",
+    "playwright-report/**",
+  ],
+}

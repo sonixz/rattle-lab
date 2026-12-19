@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
+  <title id="t">Rattle Lab</title>
+  <desc id="d">Rattle Lab banner: learn verified systems programming, one honest experiment at a time.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#f2efe6" stroke-opacity=".06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="300" rx="24" fill="#142033"/>
+  <rect width="1200" height="300" rx="24" fill="url(#grid)"/>
+  <g transform="translate(70 70)">
+    <rect width="160" height="160" rx="40" fill="#0d1422" stroke="#2a3750" stroke-width="2"/>
+    <path d="M24 120h112" stroke="#3c4a5f" stroke-width="4" stroke-dasharray="4 9"/>
+    <circle cx="56" cy="80" r="19" fill="#f2b45a"/>
+    <circle cx="56" cy="80" r="7.5" fill="#0d1422"/>
+    <path d="M86 55a35 35 0 0 1 0 50" fill="none" stroke="#f2b45a" stroke-width="9" stroke-linecap="round"/>
+    <path d="M101 40a55 55 0 0 1 0 80" fill="none" stroke="#f2b45a" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+    <path d="M116 27a73 73 0 0 1 0 106" fill="none" stroke="#5fd3c3" stroke-width="6.5" stroke-linecap="round"/>
+  </g>
+  <text x="280" y="128" fill="#f2efe6" font-family="Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif" font-size="68" font-weight="700">Rattle Lab</text>
+  <text x="282" y="178" fill="#c3cadb" font-family="system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="27">Learn verified systems programming, one honest experiment at a time.</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="600">
+    <rect x="282" y="206" width="132" height="34" rx="17" fill="#0e3532" stroke="#6fe0d0"/>
+    <text x="300" y="229" fill="#6fe0d0">● measured</text>
+    <rect x="426" y="206" width="132" height="34" rx="17" fill="#20294d" stroke="#aeb9ff"/>
+    <text x="444" y="229" fill="#aeb9ff">● outlined</text>
+    <rect x="570" y="206" width="122" height="34" rx="17" fill="#3a2e0c" stroke="#ffd27a"/>
+    <text x="588" y="229" fill="#ffd27a">◆ not_run</text>
+    <text x="712" y="229" fill="#9aa5bb">independent · educational · Apache-2.0</text>
+  </g>
+</svg>

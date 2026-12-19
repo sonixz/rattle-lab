@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Concepts &amp; glossary · Rattle Lab</title>
+    <meta
+      name="description"
+      content="The core ideas behind Rattle and AnTT, explained from scratch: contracts, proof obligations, invariants, linear types, the trusted base, and a searchable glossary."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script type="module" src="assets/js/site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html">
+          <img src="assets/img/mark.svg" alt="" width="34" height="34" />
+          Rattle Lab <small>v0.1</small>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          Menu
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="learn.html">Learn</a></li>
+            <li><a href="concepts.html" aria-current="page">Concepts</a></li>
+            <li><a href="evidence.html">Evidence</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="devlog/index.html">Devlog</a></li>
+            <li><a href="https://github.com/sonixz/rattle-lab">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-head">
+        <div class="wrap">
+          <p class="eyebrow">Concepts</p>
+          <h1>The ideas you need, in plain words</h1>
+          <p class="lede">
+            You do not need a background in type theory to follow the labs. These are the seven
+            ideas that come back in every lab, then a glossary you can search.
+          </p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <h2 id="pipeline">From source to a checked executable</h2>
+        <figure class="diagram">
+          <svg viewBox="0 0 860 250" role="img" aria-labelledby="pipe-t pipe-d">
+            <title id="pipe-t">How a Rattle program becomes a checked executable</title>
+            <desc id="pipe-d">
+              Source code with contracts is lowered by the trusted front end to MIR. Contracts
+              become proof obligations over MIR. Proofs written in AnTT are checked by AnTT.
+              Verified backends lower MIR to an x86 Linux executable, each proving it preserves the
+              program's meaning.
+            </desc>
+            <defs>
+              <marker
+                id="ah"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path class="arrowhead" d="M0 0 L10 5 L0 10 z" />
+              </marker>
+            </defs>
+            <rect class="box" x="10" y="30" width="170" height="70" rx="10" />
+            <text x="95" y="60" text-anchor="middle">Source (.rt)</text>
+            <text class="small" x="95" y="80" text-anchor="middle">code + contracts</text>
+
+            <rect class="box trusted" x="235" y="30" width="170" height="70" rx="10" />
+            <text x="320" y="60" text-anchor="middle">Front end</text>
+            <text class="small" x="320" y="80" text-anchor="middle">trusted: lowers to MIR</text>
+
+            <rect class="box" x="460" y="30" width="170" height="70" rx="10" />
+            <text x="545" y="60" text-anchor="middle">MIR</text>
+            <text class="small" x="545" y="80" text-anchor="middle">formal semantics</text>
+
+            <rect class="box checked" x="685" y="30" width="165" height="70" rx="10" />
+            <text x="767" y="60" text-anchor="middle">Verified backends</text>
+            <text class="small" x="767" y="80" text-anchor="middle">prove they preserve it</text>
+
+            <rect class="box" x="460" y="160" width="170" height="70" rx="10" />
+            <text x="545" y="190" text-anchor="middle">Proof obligations</text>
+            <text class="small" x="545" y="210" text-anchor="middle">goals over MIR</text>
+
+            <rect class="box checked" x="235" y="160" width="170" height="70" rx="10" />
+            <text x="320" y="190" text-anchor="middle">AnTT checks proofs</text>
+            <text class="small" x="320" y="210" text-anchor="middle">your proofs/ folder</text>
+
+            <rect class="box" x="685" y="160" width="165" height="70" rx="10" />
+            <text x="767" y="190" text-anchor="middle">x86-64 Linux binary</text>
+            <text class="small" x="767" y="210" text-anchor="middle">runs on the real CPU</text>
+
+            <path class="arrow" d="M180 65 H232" marker-end="url(#ah)" />
+            <path class="arrow" d="M405 65 H457" marker-end="url(#ah)" />
+            <path class="arrow" d="M630 65 H682" marker-end="url(#ah)" />
+            <path class="arrow" d="M545 100 V157" marker-end="url(#ah)" />
+            <path class="arrow" d="M460 195 H408" marker-end="url(#ah)" />
+            <path class="arrow" d="M767 100 V157" marker-end="url(#ah)" />
+          </svg>
+          <figcaption>
+            Amber boxes are trusted (no proof covers them); teal boxes are checked by proofs.
+            Simplified from upstream's README and threat model at the pinned revision; the full
+            trusted base is longer, see <a href="research.html#trust">trust assumptions</a>.
+          </figcaption>
+        </figure>
+
+        <div class="grid">
+          <article class="card" id="c-contract">
+            <p class="kicker">Concept 1</p>
+            <h3>Contract</h3>
+            <p>
+              What a function assumes (<code>requires</code>) and guarantees (<code>ensures</code>).
+              Written in AnTT, it never runs. Callers must prove the assumption; the function must
+              prove the guarantee.
+            </p>
+          </article>
+          <article class="card" id="c-obligation">
+            <p class="kicker">Concept 2</p>
+            <h3>Proof obligation</h3>
+            <p>
+              A fact the compiler needs before it accepts the code. <code>a + b</code> asks you to
+              prove it does not overflow; <code>a[i]</code> asks you to prove <code>i</code> is in
+              bounds. No run-time check is inserted.
+            </p>
+          </article>
+          <article class="card" id="c-proof">
+            <p class="kicker">Concept 3</p>
+            <h3>Proof</h3>
+            <p>
+              An AnTT term that discharges the goals. The compiler generates a record type with one
+              field per goal; your proof is a value of that type. Tactics search for parts of it.
+            </p>
+          </article>
+          <article class="card" id="c-invariant">
+            <p class="kicker">Concept 4</p>
+            <h3>Invariant</h3>
+            <p>
+              A fact that holds for every value of a type, kept in a <code>ghost</code> field that
+              exists only in proofs. Creating or changing the value means proving it again.
+            </p>
+          </article>
+          <article class="card" id="c-linear">
+            <p class="kicker">Concept 5</p>
+            <h3>Linear type</h3>
+            <p>
+              A value that must be used exactly once. In Rattle types are linear unless they
+              implement <code>Drop</code> (may be dropped) or <code>Copy</code> (may be duplicated).
+            </p>
+          </article>
+          <article class="card" id="c-trusted">
+            <p class="kicker">Concept 6</p>
+            <h3>Trusted base</h3>
+            <p>
+              Everything a guarantee depends on that no proof covers: the checker's kernel, the
+              front end, the machine model, the build. A guarantee is only as good as its trusted
+              base.
+            </p>
+          </article>
+          <article class="card" id="c-evidence">
+            <p class="kicker">Concept 7</p>
+            <h3>Evidence</h3>
+            <p>
+              In this lab, a claim needs a command, its output and the revision it ran on. Without
+              those, it is a plan. See the <a href="research.html#method">methodology</a>.
+            </p>
+          </article>
+        </div>
+
+        <section class="glossary" aria-labelledby="glossary">
+          <h2 id="glossary">Glossary</h2>
+          <div class="toolbar" role="search" aria-label="Filter the glossary">
+            <div>
+              <label for="term-search">Search terms</label>
+              <input
+                id="term-search"
+                type="search"
+                placeholder="e.g. ghost, MIR, axiom"
+                autocomplete="off"
+              />
+            </div>
+            <p id="term-count" class="count" role="status" aria-live="polite">
+              Showing all 22 terms
+            </p>
+          </div>
+          <p id="term-empty" class="empty" hidden>No term matches.</p>
+          <dl>
+            <div class="term" id="g-antt">
+              <dt>AnTT</dt>
+              <dd>
+                The proof assistant used for Rattle's contracts and proofs. It implements Cartesian
+                cubical type theory and is inspired by Agda and cooltt. A research preview, like
+                Rattle.
+              </dd>
+            </div>
+            <div class="term" id="g-axiom">
+              <dt>axiom</dt>
+              <dd>
+                A fact assumed without proof. Off by default; a crate opts in (for example to
+                excluded middle) in its Bazel file, and every dependent crate must list it too.
+                Verification prints each axiom used.
+              </dd>
+            </div>
+            <div class="term" id="g-bazel">
+              <dt>Bazel</dt>
+              <dd>
+                The build system Rattle crates use. A <code>rattle_library</code> or
+                <code>rattle_binary</code> rule builds and verifies a crate. Upstream pins version
+                9.3.1.
+              </dd>
+            </div>
+            <div class="term" id="g-bootstrap">
+              <dt>bootstrap</dt>
+              <dd>
+                Building the compiler from source with no prebuilt Rattle binary: Cargo builds AnTT,
+                AnTT runs a first compiler, which builds the real one, which rebuilds itself until
+                two builds match byte for byte.
+              </dd>
+            </div>
+            <div class="term" id="g-copy">
+              <dt>Copy</dt>
+              <dd>
+                A type whose values may go out of scope and be duplicated freely. No destructor.
+              </dd>
+            </div>
+            <div class="term" id="g-dialect">
+              <dt>Rust dialect</dt>
+              <dd>
+                Enabled by <code>#![dialect(Rust)]</code> or a <code>.rs</code> file. Overflows and
+                bad indices panic, as in Rust, so you can start without proofs.
+              </dd>
+            </div>
+            <div class="term" id="g-drop">
+              <dt>Drop</dt>
+              <dd>
+                A type whose values may go out of scope (affine), optionally running a destructor.
+                Deriving it gives Rust's usual behaviour.
+              </dd>
+            </div>
+            <div class="term" id="g-ensures">
+              <dt>ensures</dt>
+              <dd>
+                The part of a contract a function guarantees when it returns. Refers to the return
+                value as <code>result</code>.
+              </dd>
+            </div>
+            <div class="term" id="g-ghost">
+              <dt>ghost</dt>
+              <dd>
+                Exists only in proofs and contracts, never at run time. Ghost fields hold
+                invariants.
+              </dd>
+            </div>
+            <div class="term" id="g-goal">
+              <dt>goal</dt>
+              <dd>
+                One fact the compiler needs you to prove. The build prints each open goal with what
+                is known at that point.
+              </dd>
+            </div>
+            <div class="term" id="g-hole">
+              <dt>hole</dt>
+              <dd>
+                A <code>?</code> in a proof: the build prints what is needed there. A finished,
+                verified build cannot contain holes.
+              </dd>
+            </div>
+            <div class="term" id="g-linear">
+              <dt>linear</dt>
+              <dd>The default kind of type in Rattle: each value must be consumed exactly once.</dd>
+            </div>
+            <div class="term" id="g-mir">
+              <dt>MIR</dt>
+              <dd>
+                The compiler's mid-level intermediate representation. Rattle gives it formal
+                semantics; proofs are about MIR, not about source text.
+              </dd>
+            </div>
+            <div class="term" id="g-model">
+              <dt>model</dt>
+              <dd>
+                The mathematical value that stands for a program value in contracts, for example a
+                natural number for a counter struct.
+              </dd>
+            </div>
+            <div class="term" id="g-measured">
+              <dt>measured</dt>
+              <dd>
+                Lab status: it ran here, and the command and output are recorded in
+                <code>evidence/</code>.
+              </dd>
+            </div>
+            <div class="term" id="g-notrun">
+              <dt>not_run</dt>
+              <dd>
+                Lab status: a check that could not run. The reason is always stated, and it is
+                carried to the next loop.
+              </dd>
+            </div>
+            <div class="term" id="g-requires">
+              <dt>requires</dt>
+              <dd>
+                The part of a contract every verified caller must prove before calling. Nothing
+                checks it at run time.
+              </dd>
+            </div>
+            <div class="term" id="g-tactic">
+              <dt>tactic</dt>
+              <dd>
+                A procedure that searches for part of a proof, such as
+                <code>grind_qf</code> (equalities and arithmetic) or <code>omega</code> (linear
+                arithmetic).
+              </dd>
+            </div>
+            <div class="term" id="g-total">
+              <dt>total</dt>
+              <dd>
+                <code>#[total]</code>: the function does not panic and terminates if no thread is
+                starved. Total code does no IO.
+              </dd>
+            </div>
+            <div class="term" id="g-trusted">
+              <dt>trusted base</dt>
+              <dd>
+                What a guarantee relies on without proof: checker kernel, front end, machine model,
+                build tools and more.
+              </dd>
+            </div>
+            <div class="term" id="g-unconfined">
+              <dt>unconfined</dt>
+              <dd>
+                <code>#[unconfined]</code>: the function may exit and do any IO, such as printing.
+              </dd>
+            </div>
+            <div class="term" id="g-verdict">
+              <dt>verdict</dt>
+              <dd>
+                What a verified build establishes about a program. Without contracts, it says only
+                that the program is safe (no undefined behaviour), not that it is correct.
+              </dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <section>
+          <h2>Rattle Lab</h2>
+          <p>
+            Independent educational lab. Original content under the Apache License 2.0. Not
+            affiliated with Anthropic. No tracking, no cookies, no external requests.
+          </p>
+        </section>
+        <section>
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="learn.html">Learning path</a></li>
+            <li><a href="concepts.html">Concepts</a></li>
+            <li><a href="concepts.html#glossary">Glossary</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Evidence</h2>
+          <ul>
+            <li><a href="evidence.html">Evidence &amp; status</a></li>
+            <li><a href="research.html">Methodology &amp; sources</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="devlog/index.html">Devlog</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Source</h2>
+          <ul>
+            <li><a href="https://github.com/sonixz/rattle-lab">Lab repository</a></li>
+            <li><a href="https://github.com/anthropics/rattle">Upstream Rattle</a></li>
+          </ul>
+        </section>
+      </div>
+    </footer>
+  </body>
+</html>

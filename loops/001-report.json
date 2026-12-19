@@ -1,0 +1,230 @@
+{
+  "schemaVersion": "loop0.report/1",
+  "projectId": "rattle-lab",
+  "loopId": "loop-001",
+  "summary": "Educational foundation delivered for review: ten lab READMEs (00 toolchain to 09 agent experiment) with objectives, diagrams, exercises and honest statuses; a rich root README; project and research docs; a static responsive website in public/ validated in real Chromium on desktop and a phone profile with axe; a read-only host preflight with one recorded result; the upstream revision pinned at 3237c14 (Apache-2.0); CI and a manual-only GitHub Pages workflow with a runbook. The maintainer host failed the preflight (15.5 GiB RAM vs upstream's 32 GiB, rustup missing), so no Rattle bootstrap, compile or proof check was run; no proof is claimed as verified. Pages was not activated and no remote setting was changed.",
+  "delivered": [
+    "loops/001-mission.md saved exactly as rendered by loop0 (zero warnings); LOOP.md extracted verbatim from it",
+    "Root README.md with original banner, learning path table and Mermaid diagrams, quick start, prerequisites, status with evidence links, trusted-base and methodology diagrams, repository map, dev commands",
+    "labs/README.md index and ten substantive lab READMEs (118-148 lines each): status table, prerequisites, objectives, key ideas, Mermaid diagram, quoted-vs-sketch code labels, graded exercises, what verified would mean, pitfalls, pinned upstream links",
+    "docs/: concepts, glossary (22 terms), setup and reproducibility, methodology, sources, roadmap, GitHub Pages runbook, ADR 0001-0003",
+    "VISION, PRODUCT, ARCHITECTURE, INFRASTRUCTURE, DECISIONS, STATUS, BACKLOG, CHANGELOG (0.1.0), CONTRIBUTING (Conventional Commits), SECURITY, CLAUDE.md (points to LOOP.md), LICENSE (Apache-2.0, holder placeholder), NOTICE, .env.example",
+    "Static site in public/: home, learn (search and status filter, shareable ?q=), concepts with SVG diagram and searchable glossary, evidence, research (method, trust, independence, sources), roadmap, 404; light and dark; no external requests; works without JavaScript",
+    "scripts/preflight.sh: read-only host check (platform, x86-64-v3, cores, memory, disk, bash, coreutils, git, rustup, bazel) with text and JSON output",
+    "evidence/: upstream-pin.md (3237c1496bb7566637d2bacf51c67d8c984d4e56, 2026-12-17, Apache-2.0, Bazel 9.3.1, Rust nightly-2026-08-15) and the maintainer-host preflight (verdict not_ready)",
+    "Tooling: Prettier, html-validate, markdownlint-cli2, TypeScript strict checkJs, node:test unit tests (24), link and anchor checker, Mermaid checker, Playwright + axe e2e (desktop and Pixel 7)",
+    ".github/workflows/ci.yml (same checks as npm run check plus gitleaks over full history, actions pinned by SHA, contents: read) and .github/workflows/pages.yml (workflow_dispatch only, not run)",
+    "devlog/index.html and devlog/loop-001.html with six real-browser screenshots in devlog/img/"
+  ],
+  "changedFiles": [
+    ".editorconfig",
+    ".env.example",
+    ".github/workflows/ci.yml",
+    ".github/workflows/pages.yml",
+    ".gitignore",
+    ".htmlvalidate.json",
+    ".markdownlint-cli2.jsonc",
+    ".nvmrc",
+    ".prettierignore",
+    ".prettierrc.json",
+    "ARCHITECTURE.md",
+    "BACKLOG.md",
+    "CHANGELOG.md",
+    "CLAUDE.md",
+    "CONTRIBUTING.md",
+    "DECISIONS.md",
+    "INFRASTRUCTURE.md",
+    "LICENSE",
+    "LOOP.md",
+    "NOTICE",
+    "PRODUCT.md",
+    "README.md",
+    "SECURITY.md",
+    "STATUS.md",
+    "VISION.md",
+    "devlog/index.html",
+    "devlog/loop-001.html",
+    "devlog/img/loop-001-*.png (6 files)",
+    "docs/adr/0001-static-site-and-node-tooling.md",
+    "docs/adr/0002-pages-prepared-not-activated.md",
+    "docs/adr/0003-no-bootstrap-on-undersized-host.md",
+    "docs/assets/banner.svg",
+    "docs/concepts.md",
+    "docs/glossary.md",
+    "docs/methodology.md",
+    "docs/pages-runbook.md",
+    "docs/roadmap.md",
+    "docs/setup.md",
+    "docs/sources.md",
+    "evidence/README.md",
+    "evidence/upstream-pin.md",
+    "evidence/preflight/2026-12-19-maintainer-host.json",
+    "evidence/preflight/2026-12-19-maintainer-host.txt",
+    "jsconfig.json",
+    "labs/README.md",
+    "labs/00-toolchain/README.md",
+    "labs/01-hello/README.md",
+    "labs/02-types-ownership/README.md",
+    "labs/03-contracts/README.md",
+    "labs/04-proofs/README.md",
+    "labs/05-counter-invariants/README.md",
+    "labs/06-state-machine/README.md",
+    "labs/07-access-control/README.md",
+    "labs/08-rust-comparison/README.md",
+    "labs/09-agent-experiment/README.md",
+    "loops/001-mission.md",
+    "loops/001-report.json",
+    "package.json",
+    "package-lock.json",
+    "playwright.config.mjs",
+    "public/404.html",
+    "public/concepts.html",
+    "public/evidence.html",
+    "public/favicon.svg",
+    "public/index.html",
+    "public/learn.html",
+    "public/research.html",
+    "public/roadmap.html",
+    "public/assets/css/site.css",
+    "public/assets/img/mark.svg",
+    "public/assets/js/filter.js",
+    "public/assets/js/site.js",
+    "scripts/build-site.mjs",
+    "scripts/check-links.mjs",
+    "scripts/check-mermaid.mjs",
+    "scripts/lib/links.mjs",
+    "scripts/lib/mermaid.mjs",
+    "scripts/lib/paths.mjs",
+    "scripts/preflight.sh",
+    "scripts/serve.mjs",
+    "tests/e2e/site.spec.mjs",
+    "tests/unit/filter.test.mjs",
+    "tests/unit/links.test.mjs",
+    "tests/unit/mermaid.test.mjs",
+    "tests/unit/preflight.test.mjs"
+  ],
+  "decisions": [
+    "Confirmed by owner (mission): public repo sonixz/rattle-lab, rich READMEs, educational site for GitHub Pages.",
+    "Assumed (mission): English docs; Apache-2.0 with copyright holder left as placeholder; static HTML/CSS with minimal JS, no tracking or backend.",
+    "Deferred (mission): Pages activation to the next loop; workflow is workflow_dispatch only (ADR 0002).",
+    "Proposed: Node.js 22+ (24 recommended, .nvmrc) for tooling only, because html-validate 11 needs Node 22 and Node 20 is end-of-life; Bash for the preflight (ADR 0001).",
+    "Proposed: no bootstrap on the maintainer host, which has 15.5 GiB RAM vs upstream's 32 GiB (ADR 0003); a larger host is the owner's decision.",
+    "Proposed: pin upstream at 3237c1496bb7566637d2bacf51c67d8c984d4e56 and link only to that revision.",
+    "Proposed: status vocabulary measured / outlined / planned / not_run / blocked; 'verified' reserved for proofs whose checker ran and accepted them.",
+    "Proposed: labs 06 and 07 are original exercises; no dedicated upstream example was identified."
+  ],
+  "tests": [
+    {
+      "command": "npm run format:check",
+      "result": "passed",
+      "notes": "Prettier 3.10.3: all matched files use Prettier code style."
+    },
+    {
+      "command": "npm run lint",
+      "result": "passed",
+      "notes": "html-validate 11.29.0 on 7 site pages and 2 devlog pages: 0 errors (doctype-style and void-style disabled as they conflict with Prettier). markdownlint-cli2 0.25.0: 0 errors. Mermaid checker: 25 blocks, 0 problems; loop0 lint_diagrams on the 9 doc-level diagrams: ok."
+    },
+    {
+      "command": "npm run typecheck",
+      "result": "passed",
+      "notes": "TypeScript 7.1.2, strict checkJs over scripts, site JS, tests and Playwright config: 0 errors, 0 warnings."
+    },
+    {
+      "command": "npm test",
+      "result": "passed",
+      "notes": "node:test, 24 tests, 0 failures: filter functions, link helpers, Mermaid linter, and 7 tests that run the real preflight (JSON schema, verdict consistency, pin matches evidence, --out, no home path in output, exit 2 on bad option)."
+    },
+    {
+      "command": "npm run test:links",
+      "result": "passed",
+      "notes": "Every local link and anchor in _site/ and in the repository Markdown resolves (507 links checked). Before the report file existed, the only failures were the 3 links to loops/001-report.json."
+    },
+    {
+      "command": "node scripts/check-links.mjs --external",
+      "result": "passed",
+      "notes": "All 58 distinct external links returned HTTP 200 on 2026-12-19 (run before the report file existed; its 3 local links were then the only failures)."
+    },
+    {
+      "command": "npm run test:e2e",
+      "result": "passed",
+      "notes": "Playwright 1.66.1, Chromium headless shell 161, projects desktop and Pixel 7: 30 passed, 2 skipped by design (keyboard skip-link test on desktop only, menu-Escape test on mobile only). Covers every page: HTTP 200, one h1, no console errors, no horizontal overflow, no external requests, axe WCAG 2.0/2.1/2.2 A and AA tags with 0 violations; newcomer flow home -> learn -> lab -> evidence; lab search and status filter; shareable ?q= search; glossary search; skip link and visible focus; mobile menu with Escape; site without JavaScript. First run found one real axe violation (scrollable-region-focusable on evidence.html, mobile), fixed by making table wrappers focusable labelled regions."
+    },
+    {
+      "command": "real-browser use with screenshots (Playwright Chromium, 1280x800 desktop, 390x844 phone, dark mode)",
+      "result": "passed",
+      "notes": "Found and fixed a mobile overflow of the home hero (scrollWidth 409 > 390). Six screenshots in devlog/img/. The site has no forms that submit; search inputs were used as a user would."
+    },
+    {
+      "command": "bash scripts/preflight.sh (and --json --out)",
+      "result": "passed",
+      "notes": "The script ran and produced its report; the host verdict is not_ready (memory 15.5 GiB < 32 GiB fail, rustup missing fail, bazel missing warn; platform, x86-64-v3, 12 cores, 249 GiB disk, bash 5.2, coreutils 9.4, git 2.43.0 pass). Recorded in evidence/preflight/."
+    },
+    {
+      "command": "gitleaks dir --redact . (v8.30.1, release checksum verified)",
+      "result": "passed",
+      "notes": "No leaks found in the working tree. The full-history scan runs in CI on push; its first CI run had not happened at report time."
+    },
+    {
+      "command": "grep for personal paths, user names, emails and private session identifiers",
+      "result": "passed",
+      "notes": "No match outside node_modules, _site and .git."
+    },
+    {
+      "command": "npm audit",
+      "result": "passed",
+      "notes": "0 vulnerabilities in production dependencies (there are none). 4 low-severity findings in dev-only tooling remain; recorded in BACKLOG.md."
+    },
+    {
+      "command": "GitHub Actions CI run on push",
+      "result": "not_run",
+      "notes": "The workflow is defined; its first run happens when this commit reaches GitHub. Result to be checked by the owner or the next loop."
+    },
+    {
+      "command": "Rattle toolchain bootstrap (./bootstrap.sh at the pinned revision)",
+      "result": "not_run",
+      "notes": "Host below upstream's reported 32 GiB of memory and rustup absent; mission forbids an expensive bootstrap without resources and approval (ADR 0003)."
+    },
+    {
+      "command": "Compile or proof-check any lab crate",
+      "result": "not_run",
+      "notes": "No toolchain. No proof is claimed as verified."
+    },
+    {
+      "command": "Live GitHub Pages check",
+      "result": "not_run",
+      "notes": "Deployment deliberately not activated in Loop 001 (deferred decision)."
+    },
+    {
+      "command": "Independent reader runs the preflight and reads labs 00 and 03",
+      "result": "not_run",
+      "notes": "No independent reader was available in this session; carried over."
+    }
+  ],
+  "blockers": [
+    "Toolchain bootstrap needs an x86-64 Linux host with about 32 GiB of memory (maintainer host: 15.5 GiB) and the owner's approval for a 4-6 hour build.",
+    "GitHub Pages activation needs the owner's approval and a remote settings change (Pages source: GitHub Actions)."
+  ],
+  "remainingWork": [
+    "Owner review of Loop 001.",
+    "Confirm the first GitHub Actions CI run is green, including the gitleaks full-history scan.",
+    "Activate GitHub Pages per docs/pages-runbook.md and verify the live site on desktop and phone.",
+    "Make 404.html links robust on deep paths under the Pages project path.",
+    "Independent reader test of the preflight and labs 00 and 03.",
+    "Bootstrap on an adequate host; compile lab 01; move labs 01-05 from outlined to measured with recorded checker output.",
+    "Read and summarise the AnTT primer and the Verus guide (Verus only checked as reachable).",
+    "Revisit the 4 low-severity dev-only npm audit findings."
+  ],
+  "recommendedNextSteps": [
+    "Loop 002 (proposal): review fixes, confirm CI on GitHub, then activate Pages with approval and verify the live site.",
+    "Decide whether to provide or rent a 32 GiB x86-64 Linux host for Loop 003 (first real bootstrap and lab 01 verdict).",
+    "Ask one or two independent readers to try lab 00 and lab 03 and record where they got stuck."
+  ],
+  "reportedAt": "2026-12-19T18:10:00Z",
+  "submittedBy": "Claude Code (Claude Opus 5.5)",
+  "cost": {
+    "durationSeconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "usd": null
+  }
+}

@@ -1,0 +1,25 @@
+Rattle Lab
+Copyright [yyyy] [name of copyright owner]
+
+This repository contains original educational material, licensed under the
+Apache License, Version 2.0 (see LICENSE). The copyright holder above is a
+placeholder for the project owner to fill in.
+
+Rattle Lab is an independent project. It is not affiliated with, endorsed by
+or maintained by Anthropic PBC or the authors of Rattle and AnTT.
+
+Third-party material
+--------------------
+This repository does not vendor or redistribute Rattle, AnTT or the x86 model.
+It links to them at a pinned revision:
+
+  https://github.com/anthropics/rattle
+  revision 3237c1496bb7566637d2bacf51c67d8c984d4e56
+  Copyright 2026 Anthropic PBC, Apache License 2.0
+
+Short excerpts of upstream documentation are quoted for teaching, each marked
+as a quotation with its source. They remain under upstream's copyright and
+license, including upstream's NOTICE file.
+
+Development tools installed by npm (see package.json) are not distributed
+with the site; each keeps its own license.

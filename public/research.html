@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Research: methodology, trust &amp; sources · Rattle Lab</title>
+    <meta
+      name="description"
+      content="How Rattle Lab decides what to claim: evidence rules, status labels, trust assumptions taken from upstream's threat model, and every source the lab relies on."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script type="module" src="assets/js/site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html">
+          <img src="assets/img/mark.svg" alt="" width="34" height="34" />
+          Rattle Lab <small>v0.1</small>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          Menu
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="learn.html">Learn</a></li>
+            <li><a href="concepts.html">Concepts</a></li>
+            <li><a href="evidence.html">Evidence</a></li>
+            <li><a href="research.html" aria-current="page">Research</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="devlog/index.html">Devlog</a></li>
+            <li><a href="https://github.com/sonixz/rattle-lab">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-head">
+        <div class="wrap">
+          <p class="eyebrow">Research</p>
+          <h1>Methodology, trust and sources</h1>
+          <p class="lede">
+            A lab about proofs should not make claims it cannot back. This page says how we decide
+            what to write, what we take on trust, and where every fact comes from.
+          </p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <h2 id="method">Evidence rules</h2>
+        <ol>
+          <li>
+            <strong>A claim needs a command, its output and a revision.</strong> If one is missing,
+            the claim is a plan and is labelled as one.
+          </li>
+          <li>
+            <strong>"Verified" is reserved.</strong> A proof is called verified only when its
+            checker ran, accepted it, and the run is recorded. Loop 001 claims no verified proof.
+          </li>
+          <li>
+            <strong>Upstream figures stay upstream's.</strong> Build times, memory needs and
+            benchmarks reported by upstream are quoted as such, never as our measurement.
+          </li>
+          <li>
+            <strong>Not run is a result.</strong> A check that could not run is reported as
+            <code>not_run</code> with its reason, and carried to the next loop.
+          </li>
+          <li>
+            <strong>Pin everything.</strong> Links to upstream point at a fixed commit, so lessons
+            do not change under the reader.
+          </li>
+          <li>
+            <strong>Separate the four kinds of claim.</strong> Tests (ran and passed), proofs
+            (checker accepted), trusted assumptions (no proof covers them) and plans.
+          </li>
+        </ol>
+
+        <h2 id="loop">How the lab works: loops</h2>
+        <p>
+          Work happens in numbered loops using the open <em>loop0</em> method: each loop saves its
+          mission before building, then discovers, plans, builds, validates, documents and reports.
+          Each loop ends with a machine-checked report (<code>loops/NNN-report.json</code>) and a
+          human devlog page. Only the owner accepts a loop. Read the
+          <a href="devlog/index.html">devlog</a>.
+        </p>
+
+        <h2 id="trust">Trust assumptions</h2>
+        <p>
+          Summarised from upstream's threat model at the pinned revision. A verified Rattle build is
+          designed so you can trust a program without reading its proofs, <em>if</em> the trusted
+          base is correct. That base includes:
+        </p>
+        <section
+          class="table-wrap"
+          tabindex="0"
+          aria-label="Trusted components according to upstream (scrolls sideways)"
+        >
+          <table>
+            <caption class="visually-hidden">
+              Trusted components according to upstream
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Trusted part</th>
+                <th scope="col">What could go wrong if it is wrong</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>AnTT kernel, elaborator and cache</td>
+                <td>
+                  A false statement could be accepted. Upstream notes the kernel is new and has not
+                  been read line by line by a person.
+                </td>
+              </tr>
+              <tr>
+                <td>The front end (source to MIR)</td>
+                <td>
+                  The proof would be about a different program or statement than the one you wrote.
+                </td>
+              </tr>
+              <tr>
+                <td>The definitions (MIR semantics, program logic, library contracts)</td>
+                <td>The theorem could say less than you think.</td>
+              </tr>
+              <tr>
+                <td>The x86 and Linux models</td>
+                <td>
+                  Tested, not proved, to match real machines. Assumes no debugger, no writes through
+                  <code>/proc</code>, no kernel or CPU bugs.
+                </td>
+              </tr>
+              <tr>
+                <td>The <code>rattle</code> executable and its bootstrap</td>
+                <td>The backend's source is verified; the binary you run is not.</td>
+              </tr>
+              <tr>
+                <td>Bazel, build rules, caches, SHA-256</td>
+                <td>
+                  A hostile build file or forged cache defeats the check. Do not share caches with
+                  untrusted parties.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <p>
+          You must still review contracts and specifications yourself. Upstream makes no claim about
+          time, memory use or side channels, and none for programs built without proofs.
+        </p>
+
+        <h2 id="independence">Independence</h2>
+        <p>
+          Rattle Lab is an independent educational project. It is not affiliated with, endorsed by
+          or maintained by Anthropic or the Rattle authors. It does not redistribute upstream code;
+          it links to it at a pinned revision and quotes short excerpts with attribution for
+          teaching. Upstream is Copyright 2026 Anthropic PBC, under the Apache License 2.0.
+        </p>
+
+        <h2 id="sources">Sources</h2>
+        <p>
+          Every upstream source below was read at the stated revision. The Verus link was only
+          checked as reachable; no content on this site is drawn from it yet.
+        </p>
+        <ul>
+          <li>
+            <a
+              href="https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56"
+              >Rattle repository</a
+            >, revision <code>3237c14</code> (2026-12-17). README, NOTICE, LICENSE.
+          </li>
+          <li>
+            <a
+              href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md"
+              >Rattle README</a
+            >: building from source, bootstrapping.
+          </li>
+          <li>
+            <a
+              href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md"
+              >A guide to Rattle</a
+            >: crates, contracts, proofs, the language, what is missing.
+          </li>
+          <li>
+            <a
+              href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md"
+              >Threat model</a
+            >: guarantees, trusted base, the machine.
+          </li>
+          <li>
+            <a
+              href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/README.md"
+              >AnTT README</a
+            >: features and trusted base.
+          </li>
+          <li>
+            <a
+              href="https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt"
+              >AnTT folder</a
+            >
+            and its
+            <a
+              href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/primer.md"
+              >primer</a
+            >.
+          </li>
+          <li>
+            <a href="https://verus-lang.github.io/verus/guide/verus_macro_intro.html"
+              >Verus guide: the verus! macro</a
+            >
+            — a related, independent project for verified Rust, listed for later comparison
+            (reachable, HTTP 200, on 2026-12-19; not yet read for this site).
+          </li>
+        </ul>
+        <p>
+          The full source list with what each one supports is in
+          <a href="https://github.com/sonixz/rattle-lab/blob/main/docs/sources.md"
+            ><code>docs/sources.md</code></a
+          >. Found a claim without a source? Please open an issue.
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <section>
+          <h2>Rattle Lab</h2>
+          <p>
+            Independent educational lab. Original content under the Apache License 2.0. Not
+            affiliated with Anthropic. No tracking, no cookies, no external requests.
+          </p>
+        </section>
+        <section>
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="learn.html">Learning path</a></li>
+            <li><a href="concepts.html">Concepts</a></li>
+            <li><a href="concepts.html#glossary">Glossary</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Evidence</h2>
+          <ul>
+            <li><a href="evidence.html">Evidence &amp; status</a></li>
+            <li><a href="research.html">Methodology &amp; sources</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="devlog/index.html">Devlog</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Source</h2>
+          <ul>
+            <li><a href="https://github.com/sonixz/rattle-lab">Lab repository</a></li>
+            <li><a href="https://github.com/anthropics/rattle">Upstream Rattle</a></li>
+          </ul>
+        </section>
+      </div>
+    </footer>
+  </body>
+</html>

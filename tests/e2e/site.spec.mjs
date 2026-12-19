@@ -1,0 +1,160 @@
+// End-to-end smoke test of the assembled site, through a real browser.
+// SPDX-License-Identifier: Apache-2.0
+import { test, expect } from "@playwright/test";
+import { AxeBuilder } from "@axe-core/playwright";
+
+const PAGES = [
+  "index.html",
+  "learn.html",
+  "concepts.html",
+  "evidence.html",
+  "research.html",
+  "roadmap.html",
+  "devlog/index.html",
+  "devlog/loop-001.html",
+  "404.html",
+];
+
+for (const url of PAGES) {
+  test(`${url} loads cleanly, fits the screen and passes axe`, async ({ page }) => {
+    /** @type {string[]} */
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+    /** @type {string[]} */
+    const outside = [];
+    page.on("request", (r) => {
+      if (!r.url().startsWith("http://127.0.0.1:4173/")) outside.push(r.url());
+    });
+
+    const res = await page.goto(url);
+    expect(res?.status()).toBe(200);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page).toHaveTitle(/Rattle Lab/);
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow, "no horizontal scrolling").toBeLessThanOrEqual(1);
+
+    const axe = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(axe.violations.map((v) => `${v.id}: ${v.nodes.length} node(s)`)).toEqual([]);
+
+    expect(errors).toEqual([]);
+    expect(outside, "no external requests").toEqual([]);
+  });
+}
+
+test("a newcomer goes from the home page to a lab's objectives", async ({ page, isMobile }) => {
+  await page.goto("index.html");
+  await page.getByRole("link", { name: "Start the learning path" }).click();
+  await expect(page).toHaveURL(/learn\.html$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Ten labs/);
+  await expect(page.locator("#lab-00")).toContainText("You will learn");
+
+  // The path from the home page links straight to a lab.
+  await page.goto("index.html");
+  await page.locator('.path a[href="learn.html#lab-05"]').click();
+  await expect(page.locator("#lab-05")).toBeInViewport();
+
+  // Measured and planned are told apart.
+  await expect(page.locator("#lab-00 .status.measured")).toBeVisible();
+  await expect(page.locator("#lab-05 .status.not-run")).toBeVisible();
+
+  if (isMobile) {
+    const toggle = page.getByRole("button", { name: "Menu" });
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await page.getByRole("link", { name: "Evidence", exact: true }).first().click();
+    await expect(page).toHaveURL(/evidence\.html$/);
+  } else {
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: "Evidence" })
+      .click();
+    await expect(page).toHaveURL(/evidence\.html$/);
+  }
+  await expect(page.locator("#preflight")).toBeVisible();
+});
+
+test("the lab filter narrows by words and by status", async ({ page }) => {
+  await page.goto("learn.html");
+  const count = page.locator("#lab-count");
+  await expect(count).toHaveText("Showing all 10 labs");
+
+  await page.getByLabel("Search the labs").fill("ghost");
+  await expect(count).toHaveText(/Showing [1-9] of 10 labs/);
+  await expect(page.locator("#lab-05")).toBeVisible();
+  await expect(page.locator("#lab-00")).toBeHidden();
+
+  await page.getByLabel("Search the labs").fill("");
+  await page.getByLabel("Status").selectOption("measured");
+  await expect(count).toHaveText("Showing 1 of 10 labs");
+  await expect(page.locator("#lab-00")).toBeVisible();
+
+  await page.getByLabel("Status").selectOption("all");
+  await page.getByLabel("Search the labs").fill("zzzz-no-such-lab");
+  await expect(page.locator("#lab-empty")).toBeVisible();
+  await expect(count).toHaveText("Showing 0 of 10 labs");
+});
+
+test("a search can be shared as a link", async ({ page }) => {
+  await page.goto("learn.html?q=axiom");
+  await expect(page.getByLabel("Search the labs")).toHaveValue("axiom");
+  await expect(page.locator("#lab-04")).toBeVisible();
+});
+
+test("the glossary search finds a term", async ({ page }) => {
+  await page.goto("concepts.html#glossary");
+  await page.getByLabel("Search terms").fill("ghost");
+  await expect(page.locator("#g-ghost")).toBeVisible();
+  await expect(page.locator("#g-bazel")).toBeHidden();
+  await expect(page.locator("#term-count")).toHaveText(/Showing \d+ of 22 terms/);
+});
+
+test("keyboard: skip link first, then visible focus in the navigation", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "keyboard flow is checked on desktop");
+  await page.goto("index.html");
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: "Skip to content" });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#main$/);
+
+  await page.goto("index.html");
+  await page.keyboard.press("Tab"); // skip link
+  await page.keyboard.press("Tab"); // brand
+  await page.keyboard.press("Tab"); // first nav link
+  const focused = page.locator(":focus");
+  await expect(focused).toHaveText("Home");
+  const outline = await focused.evaluate((el) => getComputedStyle(el).outlineStyle);
+  expect(outline).not.toBe("none");
+});
+
+test("keyboard: the mobile menu opens and closes with Escape", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "menu button only shows on small screens");
+  await page.goto("index.html");
+  const toggle = page.getByRole("button", { name: "Menu" });
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#site-nav")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#site-nav")).toBeHidden();
+  await expect(toggle).toBeFocused();
+});
+
+test("the site still works without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("http://127.0.0.1:4173/learn.html");
+  await expect(page.locator(".lab")).toHaveCount(10);
+  await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible();
+  await context.close();
+});

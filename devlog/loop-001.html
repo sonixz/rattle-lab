@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loop 001 — Educational foundation and toolchain feasibility · Rattle Lab</title>
+    <meta
+      name="description"
+      content="Rattle Lab Loop 001: ten labs, a tested learning website, a read-only host preflight and the pinned upstream revision."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f4ec;
+        --fg: #142033;
+        --muted: #5b6678;
+        --accent: #a3410b;
+        --card: #ffffff;
+        --line: #d8d1bf;
+        --ok: #0d6b63;
+        --okbg: #d5f1ec;
+        --nr: #8a4b00;
+        --nrbg: #fff1c9;
+        --focus: #1d5fd1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1422;
+          --fg: #ebeef5;
+          --muted: #9aa5bb;
+          --accent: #ffb35c;
+          --card: #152036;
+          --line: #2a3750;
+          --ok: #6fe0d0;
+          --okbg: #0e3532;
+          --nr: #ffd27a;
+          --nrbg: #3a2e0c;
+          --focus: #8fb6ff;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          17px/1.65 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 36px 18px 80px;
+      }
+      h1,
+      h2 {
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 40px);
+        margin: 0 0 6px;
+      }
+      h2 {
+        font-size: 23px;
+        margin: 38px 0 10px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 6px;
+      }
+      a {
+        color: var(--fg);
+        text-decoration-color: var(--accent);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .lead {
+        color: var(--muted);
+        margin-top: 0;
+      }
+      .eyebrow {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 8px;
+      }
+      blockquote {
+        margin: 12px 0;
+        padding: 10px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--card);
+        border-radius: 0 8px 8px 0;
+      }
+      code {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 14px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 0 4px;
+        overflow-wrap: anywhere;
+      }
+      figure {
+        margin: 20px 0;
+      }
+      figure img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        display: block;
+      }
+      figure.phone img {
+        max-width: 300px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      figcaption {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 6px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+      }
+      td,
+      th {
+        border-bottom: 1px solid var(--line);
+        padding: 7px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .ok,
+      .nr {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 1px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .ok {
+        color: var(--ok);
+        background: var(--okbg);
+      }
+      .nr {
+        color: var(--nr);
+        background: var(--nrbg);
+      }
+      .nav {
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .entry {
+        display: block;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin: 16px 0;
+        color: inherit;
+        text-decoration: none;
+      }
+      .entry:hover {
+        border-color: var(--accent);
+      }
+      .entry small {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="nav"><a href="index.html">← Devlog</a> · <a href="../index.html">Rattle Lab</a></p>
+      <p class="eyebrow">Loop 001 · 2026-12-19</p>
+      <h1>Educational foundation and toolchain feasibility</h1>
+      <p class="lead">
+        The lab now has a learning path of ten labs, a website you can browse on a phone, and a
+        one-second check that tells you whether your machine can build Rattle. Ours cannot, yet.
+      </p>
+
+      <h2>Why</h2>
+      <p>The owner's words that started the project, quoted as said:</p>
+      <blockquote lang="fr">
+        Dépôt public Readme riche, je veux un repo très riche. Puis on structure ça là, je veux des
+        README, des vraiment beaux README. Je veux un site public aussi qu'on va héberger sur la
+        GitHub page. Bref, structure-moi bien tout ça là. Faut que ça soit éducationnel un peu là.
+      </blockquote>
+      <p>
+        Rattle, a Rust-like language whose programs carry machine-checked proofs, is a research
+        preview from Anthropic; its "Initial release" commit is dated 2026-12-17. Its ideas are new
+        and its toolchain is heavy to build. This loop lays the foundation: an honest learning path,
+        before anyone compiles anything.
+      </p>
+
+      <h2>What changed</h2>
+      <ul>
+        <li>
+          <strong>Ten labs</strong>, from <em>00 Toolchain</em> to <em>09 Agent experiment</em>,
+          each with objectives, key ideas, a diagram, exercises, what "verified" would mean, and
+          upstream links pinned to one revision.
+        </li>
+        <li>
+          <strong>A website</strong> in <code>public/</code>: home, a searchable learning path,
+          concepts and glossary, evidence, research and roadmap. Plain HTML and CSS, light and dark,
+          no external requests, works without JavaScript.
+        </li>
+        <li>
+          <strong>A read-only preflight</strong>, <code>scripts/preflight.sh</code>, that compares a
+          host with upstream's build requirements. On the maintainer host it says
+          <code>not_ready</code>: 15.5 GiB of memory against upstream's 32 GiB, and no rustup. So no
+          bootstrap was attempted, by design.
+        </li>
+        <li>
+          <strong>The upstream pin</strong>: <code>3237c14</code>, 2026-12-17, Apache-2.0, read from
+          a shallow clone outside the repository. Nothing upstream was copied in.
+        </li>
+        <li>
+          <strong>The project's memory</strong>: README, VISION, PRODUCT, ARCHITECTURE,
+          INFRASTRUCTURE, DECISIONS, STATUS, BACKLOG, CHANGELOG, CONTRIBUTING, SECURITY, three ADRs,
+          a methodology, sources and a Pages runbook.
+        </li>
+        <li>
+          <strong>Checks</strong>: formatting, HTML and Markdown lint, Mermaid checks, strict type
+          checking, unit tests, a link checker, and Playwright browser tests with axe, on desktop
+          and a phone profile. CI runs them all plus a secret scan.
+        </li>
+        <li>
+          <strong>GitHub Pages</strong>: workflow and runbook prepared, not activated. No remote
+          setting was changed.
+        </li>
+      </ul>
+
+      <figure>
+        <img
+          src="img/loop-001-home-desktop.png"
+          alt="Rattle Lab home page on a desktop browser: headline, status summary card with 1 measurement and 0 proofs checked, and the start buttons."
+          width="1280"
+          height="800"
+        />
+        <figcaption>
+          Home page, Chromium 1280 × 800. The status card counts only recorded evidence.
+        </figcaption>
+      </figure>
+      <figure>
+        <img
+          src="img/loop-001-learn-search.png"
+          alt="The Learn page with the search box containing 'invariant' and the count reading 'Showing 2 of 10 labs'."
+          width="1280"
+          height="800"
+        />
+        <figcaption>Searching the labs for "invariant" narrows ten labs to two.</figcaption>
+      </figure>
+      <div class="pair">
+        <figure class="phone">
+          <img
+            src="img/loop-001-home-mobile.png"
+            alt="Home page on a 390 pixel wide phone screen, text fitting the width."
+            width="390"
+            height="844"
+          />
+          <figcaption>Phone, 390 × 844.</figcaption>
+        </figure>
+        <figure class="phone">
+          <img
+            src="img/loop-001-menu-mobile.png"
+            alt="The mobile menu open, listing Home, Learn, Concepts, Evidence, Research, Roadmap, Devlog and GitHub."
+            width="390"
+            height="844"
+          />
+          <figcaption>The menu button opens the navigation.</figcaption>
+        </figure>
+      </div>
+      <figure>
+        <img
+          src="img/loop-001-evidence.png"
+          alt="Evidence page showing the preflight table: memory 15.5 GiB marked fail, rustup missing marked fail."
+          width="1280"
+          height="800"
+        />
+        <figcaption>The recorded preflight, as published on the evidence page.</figcaption>
+      </figure>
+      <figure>
+        <img
+          src="img/loop-001-concepts-dark.png"
+          alt="Concepts page in dark mode with the diagram from source code to a checked executable, trusted parts in amber."
+          width="1280"
+          height="800"
+        />
+        <figcaption>
+          Dark mode. Amber boxes are trusted; teal boxes are checked by proofs.
+        </figcaption>
+      </figure>
+
+      <h2>Checks</h2>
+      <p>
+        Run on the maintainer host (Ubuntu 24.04 under WSL2, Node.js 24.22.3, Chromium headless
+        shell 161).
+      </p>
+      <section
+        class="table-wrap"
+        tabindex="0"
+        aria-label="Checks run in Loop 001 (scrolls sideways)"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Command</th>
+              <th scope="col">Result</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>npm run format:check</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>Prettier 3.10.3: all matched files use Prettier code style.</td>
+            </tr>
+            <tr>
+              <td><code>npm run lint</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>
+                html-validate 11.29.0 on 7 site pages and 2 devlog pages: 0 errors (doctype-style
+                and void-style disabled as they conflict with Prettier). markdownlint-cli2 0.25.0: 0
+                errors. Mermaid checker: 25 blocks, 0 problems; loop0 lint_diagrams on the 9
+                doc-level diagrams: ok.
+              </td>
+            </tr>
+            <tr>
+              <td><code>npm run typecheck</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>
+                TypeScript 7.1.2, strict checkJs over scripts, site JS, tests and Playwright config:
+                0 errors, 0 warnings.
+              </td>
+            </tr>
+            <tr>
+              <td><code>npm test</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>
+                node:test, 24 tests, 0 failures: filter functions, link helpers, Mermaid linter, and
+                7 tests that run the real preflight (JSON schema, verdict consistency, pin matches
+                evidence, --out, no home path in output, exit 2 on bad option).
+              </td>
+            </tr>
+            <tr>
+              <td><code>npm run test:links</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>
+                Every local link and anchor in _site/ and in the repository Markdown resolves (507
+                links checked). Before the report file existed, the only failures were the 3 links
+                to loops/001-report.json.
+              </td>
+            </tr>
+            <tr>
+              <td><code>node scripts/check-links.mjs --external</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>
+                All 58 distinct external links returned HTTP 200 on 2026-12-19 (run before the
+                report file existed; its 3 local links were then the only failures).
+              </td>
+            </tr>
+            <tr>
+              <td><code>npm run test:e2e</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>
+                Playwright 1.66.1, Chromium headless shell 161, projects desktop and Pixel 7: 30
+                passed, 2 skipped by design (keyboard skip-link test on desktop only, menu-Escape
+                test on mobile only). Covers every page: HTTP 200, one h1, no console errors, no
+                horizontal overflow, no external requests, axe WCAG 2.0/2.1/2.2 A and AA tags with 0
+                violations; newcomer flow home -&gt; learn -&gt; lab -&gt; evidence; lab search and
+                status filter; shareable ?q= search; glossary search; skip link and visible focus;
+                mobile menu with Escape; site without JavaScript. First run found one real axe
+                violation (scrollable-region-focusable on evidence.html, mobile), fixed by making
+                table wrappers focusable labelled regions.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code
+                  >real-browser use with screenshots (Playwright Chromium, 1280x800 desktop, 390x844
+                  phone, dark mode)</code
+                >
+              </td>
+              <td><span class="ok">passed</span></td>
+              <td>
+                Found and fixed a mobile overflow of the home hero (scrollWidth 409 &gt; 390). Six
+                screenshots in devlog/img/. The site has no forms that submit; search inputs were
+                used as a user would.
+              </td>
+            </tr>
+            <tr>
+              <td><code>bash scripts/preflight.sh (and --json --out)</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>
+                The script ran and produced its report; the host verdict is not_ready (memory 15.5
+                GiB &lt; 32 GiB fail, rustup missing fail, bazel missing warn; platform, x86-64-v3,
+                12 cores, 249 GiB disk, bash 5.2, coreutils 9.4, git 2.43.0 pass). Recorded in
+                evidence/preflight/.
+              </td>
+            </tr>
+            <tr>
+              <td><code>gitleaks dir --redact . (v8.30.1, release checksum verified)</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>
+                No leaks found in the working tree. The full-history scan runs in CI on push; its
+                first CI run had not happened at report time.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code
+                  >grep for personal paths, user names, emails and private session identifiers</code
+                >
+              </td>
+              <td><span class="ok">passed</span></td>
+              <td>No match outside node_modules, _site and .git.</td>
+            </tr>
+            <tr>
+              <td><code>npm audit</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>
+                0 vulnerabilities in production dependencies (there are none). 4 low-severity
+                findings in dev-only tooling remain; recorded in BACKLOG.md.
+              </td>
+            </tr>
+            <tr>
+              <td><code>GitHub Actions CI run on push</code></td>
+              <td><span class="nr">not_run</span></td>
+              <td>
+                The workflow is defined; its first run happens when this commit reaches GitHub.
+                Result to be checked by the owner or the next loop.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code>Rattle toolchain bootstrap (./bootstrap.sh at the pinned revision)</code>
+              </td>
+              <td><span class="nr">not_run</span></td>
+              <td>
+                Host below upstream&#x27;s reported 32 GiB of memory and rustup absent; mission
+                forbids an expensive bootstrap without resources and approval (ADR 0003).
+              </td>
+            </tr>
+            <tr>
+              <td><code>Compile or proof-check any lab crate</code></td>
+              <td><span class="nr">not_run</span></td>
+              <td>No toolchain. No proof is claimed as verified.</td>
+            </tr>
+            <tr>
+              <td><code>Live GitHub Pages check</code></td>
+              <td><span class="nr">not_run</span></td>
+              <td>Deployment deliberately not activated in Loop 001 (deferred decision).</td>
+            </tr>
+            <tr>
+              <td><code>Independent reader runs the preflight and reads labs 00 and 03</code></td>
+              <td><span class="nr">not_run</span></td>
+              <td>No independent reader was available in this session; carried over.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <h2>What is left</h2>
+      <ul>
+        <li>The owner reviews and accepts, or sends back, this loop.</li>
+        <li>Activate GitHub Pages and check the live site (proposed Loop 002, needs approval).</li>
+        <li>
+          Bootstrap the toolchain on a host with 32 GiB of memory (blocked: needs a host and
+          approval).
+        </li>
+        <li>
+          An independent reader tries the preflight and labs 00 and 03 (<span class="nr"
+            >not_run</span
+          >).
+        </li>
+        <li>Every lab build and proof check (<span class="nr">not_run</span>, no toolchain).</li>
+      </ul>
+
+      <p class="nav">
+        Mission: <code>loops/001-mission.md</code> · Report: <code>loops/001-report.json</code>
+      </p>
+    </main>
+  </body>
+</html>
