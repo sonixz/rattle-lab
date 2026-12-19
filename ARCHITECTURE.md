@@ -97,7 +97,7 @@ _Scope: lab 00's main action. Last reviewed: 2026-12-19._ The script only reads,
 | Lab content in READMEs and summarised on the site | GitHub readers and site readers both served            | Two places to update; README is the source of truth | ADR 0001                                                     |
 | Bash preflight                                    | Runs before anything is installed                      | Linux and GNU tools only                            | ADR 0001                                                     |
 | No bootstrap on this host                         | 15.5 GiB < 32 GiB                                      | No measured lab beyond 00                           | [ADR 0003](docs/adr/0003-no-bootstrap-on-undersized-host.md) |
-| Pages workflow manual only                        | Mission defers activation                              | No public URL yet                                   | [ADR 0002](docs/adr/0002-pages-prepared-not-activated.md)    |
+| Pages deploys on push to `main`                   | Live site always equals `main`                         | `main` must stay green; integration is the gate     | [ADR 0004](docs/adr/0004-pages-live-deploy-on-push.md)       |
 
 ## Where things live
 

@@ -1,0 +1,153 @@
+{
+  "schemaVersion": "loop0.report/1",
+  "projectId": "rattle-lab",
+  "loopId": "loop-002",
+  "summary": "The Rattle Lab website is live at https://sonixz.github.io/rattle-lab/. GitHub Pages was enabled with the existing gh login (admin on the public repository; no new token, key or scope); Pages run 50540543093 deployed commit d08c551, and the site was checked live: every page 200, an unknown deep path serves the styled 404, live link crawl 19/19, Playwright desktop + mobile with axe 32 passed and 2 skipped by design. The 404 page now works at any depth. docs/build-options.md compares the ways to build Rattle with sources: the host fails even below 32 GiB (one step needs about 17 GB), standard GitHub runners are too small and capped at 6 h, larger runners and rented VMs are paid and wait for the owner, upstream publishes no prebuilt artifacts; nothing was provisioned or built. docs/integration.md sets ownership (studio/design, studio/editorial, studio/media), merge order and checks for the parallel branches; none is pushed or ready, so nothing was merged and no other branch was touched.",
+  "delivered": [
+    "loops/002-mission.md saved exactly as rendered by loop0 (one warning, a false positive: holding back videos does not touch the 'no upstream affiliation' promise)",
+    "GitHub Pages enabled (build_type workflow, HTTPS enforced, github-pages environment limited to main), recorded in evidence/live/pages-activation.md",
+    "Pages workflow deploys on push to main and by hand, builds with the base path from configure-pages (ADR 0004)",
+    "404.html links and assets absolute under SITE_BASE at build time (scripts/lib/site-base.mjs, unit tests, e2e test for a mistyped deep link)",
+    "scripts/check-live.mjs and PLAYWRIGHT_BASE_URL support to check any deployed copy",
+    "Live check evidence in evidence/live/2026-12-19-live-check.md and four screenshots of the live site in devlog/img/",
+    "docs/build-options.md: prerequisites with file:line or URL sources, gap against the maintainer host, options A-F with cost class, recommended order, go/no-go checklist, open questions",
+    "docs/integration.md: area ownership, shared files, merge order with diagram, checks before a merge, hard stops, loop id proposal, conflict rules, branch state",
+    "README, STATUS, INFRASTRUCTURE, ARCHITECTURE, DECISIONS (D11-D14), BACKLOG, CHANGELOG, roadmap, runbook, site evidence and roadmap pages updated; ADR 0002 marked superseded",
+    "devlog/loop-002.html linked from devlog/index.html"
+  ],
+  "changedFiles": [
+    ".github/workflows/pages.yml",
+    "ARCHITECTURE.md",
+    "BACKLOG.md",
+    "CHANGELOG.md",
+    "DECISIONS.md",
+    "INFRASTRUCTURE.md",
+    "README.md",
+    "STATUS.md",
+    "devlog/img/loop-002-live-404-phone.png",
+    "devlog/img/loop-002-live-evidence-desktop.png",
+    "devlog/img/loop-002-live-home-desktop.png",
+    "devlog/img/loop-002-live-home-phone.png",
+    "devlog/index.html",
+    "devlog/loop-002.html",
+    "docs/adr/0002-pages-prepared-not-activated.md",
+    "docs/adr/0004-pages-live-deploy-on-push.md",
+    "docs/build-options.md",
+    "docs/integration.md",
+    "docs/pages-runbook.md",
+    "docs/roadmap.md",
+    "evidence/live/2026-12-19-live-check.md",
+    "evidence/live/pages-activation.md",
+    "loops/002-mission.md",
+    "loops/002-report.json",
+    "playwright.config.mjs",
+    "public/evidence.html",
+    "public/roadmap.html",
+    "scripts/build-site.mjs",
+    "scripts/check-live.mjs",
+    "scripts/lib/site-base.mjs",
+    "tests/e2e/site.spec.mjs",
+    "tests/unit/site-base.test.mjs"
+  ],
+  "decisions": [
+    "Confirmed by owner: enable Pages with existing credentials only, no credential escalation (D11).",
+    "Confirmed by owner: build research only; any paid infrastructure needs the owner's approval for spending (D14).",
+    "Assumed: Pages deploys on every push to main plus manual runs, after lint, unit and link checks (D12, ADR 0004); revert by removing the push trigger.",
+    "Assumed: areas own studio/design, studio/editorial, studio/media; one integrator merges with --no-ff in contract order editorial, design, media (D13, docs/integration.md).",
+    "Proposed: area loop ids take a letter (loop-002m, loop-002d, loop-002e) because the media branch also numbered its mission loop-002."
+  ],
+  "tests": [
+    {
+      "command": "npm run check",
+      "result": "passed",
+      "notes": "Local, Node 24.22.3: Prettier clean; html-validate, markdownlint 0 issues; 26 Mermaid blocks 0 problems; tsc 0 errors; node:test 28/28; 546 links resolve; Playwright 34 passed, 2 skipped by design (desktop-only keyboard test on mobile, mobile-only menu test on desktop)."
+    },
+    {
+      "command": "gh api -X POST repos/sonixz/rattle-lab/pages -f build_type=workflow",
+      "result": "passed",
+      "notes": "Response: build_type workflow, https_enforced true, html_url https://sonixz.github.io/rattle-lab/. evidence/live/pages-activation.md"
+    },
+    {
+      "command": "Pages workflow run 50540543093 on d08c551",
+      "result": "passed",
+      "notes": "build: success, deploy: success. https://github.com/sonixz/rattle-lab/actions/runs/50540543093"
+    },
+    {
+      "command": "CI workflow run 50540543214 on d08c551",
+      "result": "passed",
+      "notes": "All steps including gitleaks full-history scan. https://github.com/sonixz/rattle-lab/actions/runs/50540543214"
+    },
+    {
+      "command": "curl -s -o /dev/null -w '%{http_code}' for 15 live pages and assets plus one unknown deep path",
+      "result": "passed",
+      "notes": "15 x 200; /rattle-lab/labs/no-such-lab/deeper/page 404 with /rattle-lab/assets/css/site.css linked. evidence/live/2026-12-19-live-check.md"
+    },
+    {
+      "command": "npm run build && node scripts/check-live.mjs https://sonixz.github.io/rattle-lab/",
+      "result": "passed",
+      "notes": "19 live URLs (pages, CSS, JS, SVG, 6 devlog PNGs), all 200, exit 0."
+    },
+    {
+      "command": "PLAYWRIGHT_BASE_URL=https://sonixz.github.io/rattle-lab/ npx playwright test",
+      "result": "passed",
+      "notes": "Live site, Chromium desktop and Pixel 7 profiles with axe WCAG 2.2 AA tags: 32 passed, 2 skipped by design, exit 0 (run before devlog/loop-002.html existed; it is covered locally)."
+    },
+    {
+      "command": "Live phone above-the-fold check (Playwright, Pixel 7, 412x839)",
+      "result": "passed",
+      "notes": "h1 bottom 340 px, 'Start the learning path' bottom 746 px, both within the viewport. Screenshot devlog/img/loop-002-live-home-phone.png"
+    },
+    {
+      "command": "gitleaks dir . (v8.30.1)",
+      "result": "passed",
+      "notes": "No leaks found, before commit."
+    },
+    {
+      "command": "grep for personal paths, emails, user names and session data in tracked files",
+      "result": "passed",
+      "notes": "No personal data; the only hits were a generic WSL mount path (reworded) and the owner's quoted request in the mission naming the tools."
+    },
+    {
+      "command": "Independent reader test of preflight and labs 00 and 03",
+      "result": "not_run",
+      "notes": "No independent reader available in this session; carried over."
+    },
+    {
+      "command": "Rattle bootstrap",
+      "result": "not_run",
+      "notes": "Out of scope by the owner's instruction (research only); maintainer host below upstream's memory figure."
+    },
+    {
+      "command": "Area test suites of studio/design, studio/editorial, studio/media",
+      "result": "not_run",
+      "notes": "No branch is pushed or marked ready; nothing merged."
+    }
+  ],
+  "blockers": [
+    "Toolchain bootstrap: needs an x86-64 Linux host with about 32 GiB (one step alone about 17 GB; maintainer WSL2 VM 15.5 GiB) and the owner's approval; free options (another own machine, larger WSL2 limits) need the owner's answer; paid options need approval for spending.",
+    "Studio branches: none pushed or marked ready, so integration has not started."
+  ],
+  "remainingWork": [
+    "Owner review and acceptance of Loops 001 and 002.",
+    "Confirm or change the assumed decisions D12 (deploy on push) and D13 (integration rules), and the area loop id proposal.",
+    "Merge studio branches when each is pushed, green and marked ready; add each area's tests to CI at merge.",
+    "Independent reader test of the preflight and labs 00 and 03.",
+    "Owner answers to the build-option questions (second machine, WSL2 limits, AnTT-only step).",
+    "Read and summarise the AnTT primer and the Verus guide.",
+    "Revisit the 4 low-severity dev-only npm audit findings.",
+    "Confirm English and Apache-2.0; fill the copyright holder in LICENSE and NOTICE."
+  ],
+  "recommendedNextSteps": [
+    "Owner reviews the live site on their own phone and accepts or sends back Loops 001 and 002.",
+    "Studio agents merge origin/main into their branches, push, and write studio/<area>/HANDOFF.md when ready; the integrator merges in order editorial, design, media.",
+    "For the toolchain: ask whether another Linux machine with 32 GiB or more exists; otherwise consider raising the WSL2 limits, or building AnTT alone (about 9 GiB, 15 min) as a smaller approved step."
+  ],
+  "reportedAt": "2026-12-19T21:21:00Z",
+  "submittedBy": "Claude Code (Claude Opus 5.5)",
+  "cost": {
+    "durationSeconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "usd": null
+  }
+}

@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://sonixz.github.io/rattle-lab/">Website</a> ·
   <a href="#the-learning-path">Learning path</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#where-things-stand">Status</a> ·
@@ -125,17 +126,18 @@ The Rattle requirements are upstream's figures at the [pinned revision](evidence
 
 ## Where things stand
 
-As of **Loop 001, 2026-12-19**. The full verified state is in [STATUS.md](STATUS.md).
+As of **Loop 002, 2026-12-19**. The full verified state is in [STATUS.md](STATUS.md).
 
-| Item                                   | Status                | Evidence                                                                                                        |
-| -------------------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Upstream revision pinned (`3237c14`)   | measured              | [evidence/upstream-pin.md](evidence/upstream-pin.md)                                                            |
-| Upstream license read (Apache-2.0)     | measured              | same file                                                                                                       |
-| Preflight on the maintainer host       | measured              | [verdict `not_ready`](evidence/preflight/2026-12-19-maintainer-host.txt): 15.5 GiB RAM < 32 GiB, rustup missing |
-| Rattle toolchain bootstrap             | `not_run`             | Host below upstream's memory figure; needs a bigger host and approval                                           |
-| Any Rattle program compiled or checked | `not_run`             | No toolchain yet                                                                                                |
-| Proofs verified by this lab            | **none**              | None is claimed                                                                                                 |
-| Website                                | built, tested locally | [Loop 001 report](loops/001-report.json); not deployed yet                                                      |
+| Item                                   | Status             | Evidence                                                                                                        |
+| -------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Upstream revision pinned (`3237c14`)   | measured           | [evidence/upstream-pin.md](evidence/upstream-pin.md)                                                            |
+| Upstream license read (Apache-2.0)     | measured           | same file                                                                                                       |
+| Preflight on the maintainer host       | measured           | [verdict `not_ready`](evidence/preflight/2026-12-19-maintainer-host.txt): 15.5 GiB RAM < 32 GiB, rustup missing |
+| Rattle toolchain bootstrap             | `not_run`          | Host below upstream's memory figure; needs a bigger host and approval                                           |
+| Any Rattle program compiled or checked | `not_run`          | No toolchain yet                                                                                                |
+| Proofs verified by this lab            | **none**           | None is claimed                                                                                                 |
+| Website                                | live, checked live | <https://sonixz.github.io/rattle-lab/>; [live check](evidence/live/2026-12-19-live-check.md)                    |
+| Ways to build the toolchain            | researched         | [docs/build-options.md](docs/build-options.md): nothing provisioned; paid options need owner approval           |
 
 ## How a Rattle program is checked
 
@@ -183,13 +185,15 @@ _Scope: the status of any lab or check. Last reviewed: 2026-12-19._ A claim only
 rattle-lab/
 ├── README.md            you are here
 ├── labs/                ten labs, one README each (00 → 09) and an index
-├── docs/                concepts, glossary, setup, methodology, sources, roadmap, Pages runbook, ADRs
-├── evidence/            recorded outputs: upstream pin, preflight results
+├── docs/                concepts, glossary, setup, methodology, sources, roadmap, build options,
+│                        integration rules, Pages runbook, ADRs
+├── evidence/            recorded outputs: upstream pin, preflight results, live site checks
 ├── scripts/             preflight.sh, site build, local server, link and diagram checks
 ├── public/              the static website (HTML, CSS, a little JS)
 ├── tests/               unit tests (node:test) and browser tests (Playwright + axe)
 ├── devlog/              one HTML page per loop, for humans
 ├── loops/               mission and machine-checked report of each loop
+├── studio/              parallel work areas (design, editorial, media), merged when ready
 └── PRODUCT · ARCHITECTURE · INFRASTRUCTURE · DECISIONS · STATUS · BACKLOG · VISION
 ```
 
@@ -206,13 +210,17 @@ npm test                   # unit tests, including a real run of the preflight
 npm run test:links         # every local link and anchor in the site and the Markdown
 npm run test:e2e           # Chromium desktop + mobile: smoke flow, keyboard, axe, no overflow
 npm run check              # all of the above, in the same order as CI
+
+# the live site
+npm run build && node scripts/check-live.mjs https://sonixz.github.io/rattle-lab/
+PLAYWRIGHT_BASE_URL=https://sonixz.github.io/rattle-lab/ npx playwright test
 ```
 
 `npm run preflight` runs the host check; `npm run serve` builds `_site/` and serves it on `127.0.0.1:4173`. The full guide, including how to reproduce the recorded evidence, is in [docs/setup.md](docs/setup.md).
 
 ## The website
 
-The site in [`public/`](public/) is plain HTML and CSS with a small, optional script for search. It makes no external requests, sets no cookies and has no backend. It is built for GitHub Pages; **deployment is prepared but not switched on** in Loop 001. See the [Pages runbook](docs/pages-runbook.md) and [INFRASTRUCTURE.md](INFRASTRUCTURE.md).
+The site in [`public/`](public/) is plain HTML and CSS with a small, optional script for search. It makes no external requests, sets no cookies and has no backend. It is **live at <https://sonixz.github.io/rattle-lab/>** and redeploys from `main` on every push, after the checks (Loop 002). See the [Pages runbook](docs/pages-runbook.md), [INFRASTRUCTURE.md](INFRASTRUCTURE.md) and, for parallel contributors, [the integration rules](docs/integration.md).
 
 ## Contributing, security, license
 

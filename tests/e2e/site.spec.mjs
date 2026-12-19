@@ -15,6 +15,7 @@ const PAGES = [
   "roadmap.html",
   "devlog/index.html",
   "devlog/loop-001.html",
+  "devlog/loop-002.html",
   "404.html",
 ];
 

@@ -4,6 +4,23 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- Loop 002: GitHub Pages enabled (source GitHub Actions); the site is live at <https://sonixz.github.io/rattle-lab/> and was checked live on desktop and phone.
+- `scripts/check-live.mjs`: crawls every local link of the built site against the live copy.
+- `PLAYWRIGHT_BASE_URL` runs the browser tests against any deployed copy.
+- `docs/build-options.md`: sourced prerequisites for building Rattle, and the free and paid ways to do it.
+- `docs/integration.md`: area ownership, merge order and checks for parallel branches.
+- ADR 0004, decisions D11–D14, live evidence in `evidence/live/`, devlog page for Loop 002.
+
+### Changed
+
+- The Pages workflow deploys on every push to `main`, building with the Pages base path.
+
+### Fixed
+
+- `404.html` links and assets work at any depth under `/rattle-lab/`.
+
 ## [0.1.0] - 2026-12-19
 
 ### Added

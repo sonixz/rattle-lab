@@ -91,11 +91,26 @@
                 <td><code>evidence/preflight/2026-12-19-maintainer-host.json</code></td>
               </tr>
               <tr>
+                <td>This website is live and passes its checks live</td>
+                <td><span class="status measured">measured</span></td>
+                <td>
+                  2026-12-19: every page answers 200, the link crawl and the browser tests (desktop,
+                  phone, axe) pass against the deployed copy.
+                  <a
+                    href="https://github.com/sonixz/rattle-lab/blob/main/evidence/live/2026-12-19-live-check.md"
+                    >Live check record</a
+                  >.
+                </td>
+              </tr>
+              <tr>
                 <td>Toolchain bootstrap</td>
                 <td><span class="status not-run">not_run</span></td>
                 <td>
-                  Host has 15.5 GiB memory; upstream reports 32 GiB. Needs a bigger host and owner
-                  approval.
+                  Host has 15.5 GiB memory; upstream reports 32 GiB, and one step alone takes about
+                  17 GB. Needs a bigger host and owner approval. The ways to get one are compared in
+                  <a href="https://github.com/sonixz/rattle-lab/blob/main/docs/build-options.md"
+                    >build options</a
+                  >; nothing was provisioned.
                 </td>
               </tr>
               <tr>

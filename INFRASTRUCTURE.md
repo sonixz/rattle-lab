@@ -4,11 +4,11 @@
 
 ## Environments
 
-| Environment | Where                          | Purpose                                                  | URL                                                                               |
-| ----------- | ------------------------------ | -------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| local       | contributor's machine          | development and preview                                  | `http://127.0.0.1:4173/` via `npm run serve`                                      |
-| CI          | GitHub Actions, `ubuntu-24.04` | the same checks as local, on every push and pull request | Actions tab of the repository                                                     |
-| production  | GitHub Pages                   | public site                                              | `https://sonixz.github.io/rattle-lab/` — **not activated** (planned for Loop 002) |
+| Environment | Where                          | Purpose                                                  | URL                                                                      |
+| ----------- | ------------------------------ | -------------------------------------------------------- | ------------------------------------------------------------------------ |
+| local       | contributor's machine          | development and preview                                  | `http://127.0.0.1:4173/` via `npm run serve`                             |
+| CI          | GitHub Actions, `ubuntu-24.04` | the same checks as local, on every push and pull request | Actions tab of the repository                                            |
+| production  | GitHub Pages                   | public site                                              | <https://sonixz.github.io/rattle-lab/>, live since 2026-12-19 (Loop 002) |
 
 ## Deployment
 
@@ -19,13 +19,13 @@ title: Deployment — from a commit to Pages
 flowchart LR
   dev["Contributor"] -->|"git push"| repo[("GitHub repository")]
   repo -->|"push or PR"| ci["CI workflow: format, lint, types, tests, links, e2e, secrets scan"]
-  repo -->|"manual run only"| pages["Pages workflow: same checks, build _site"]
-  pages -->|"artifact"| host["GitHub Pages, not activated yet"]
+  repo -->|"push to main, or by hand"| pages["Pages workflow: lint, unit, links, build _site"]
+  pages -->|"artifact"| host["GitHub Pages, live"]
   users(["Readers"]) -->|"HTTPS"| host
   pages -.->|"GITHUB_TOKEN only"| tok[("GitHub-provided token")]
 ```
 
-_Scope: from a commit to the public site. Last reviewed: 2026-12-19._ CI runs on every push and pull request and must be green before merging. The Pages workflow has no automatic trigger; the first deployment needs the owner to set the Pages source to GitHub Actions and run it ([runbook](docs/pages-runbook.md)). Rollback is a revert and a re-run.
+_Scope: from a commit to the public site. Last reviewed: 2026-12-19._ CI runs on every push and pull request and must be green before merging. Each push to `main` deploys, after the checks ([ADR 0004](docs/adr/0004-pages-live-deploy-on-push.md)). The `github-pages` environment accepts only `main`. Only `public/` and `devlog/` are published; `studio/` never is. Parallel branches reach `main` through [the integration rules](docs/integration.md). Rollback: revert and push ([runbook](docs/pages-runbook.md)).
 
 ## CI
 
@@ -41,19 +41,20 @@ These are the same commands as `npm run check` locally, plus the secret scan. Al
 
 ## Secrets
 
-| Name           | Used by                  | Where it is stored                           |
-| -------------- | ------------------------ | -------------------------------------------- |
-| `GITHUB_TOKEN` | Pages deploy job (later) | Provided by GitHub per run; no stored secret |
+| Name           | Used by          | Where it is stored                           |
+| -------------- | ---------------- | -------------------------------------------- |
+| `GITHUB_TOKEN` | Pages deploy job | Provided by GitHub per run; no stored secret |
 
 No other secret exists. `.env` files are ignored; [`.env.example`](.env.example) documents that no variable is needed.
 
 ## Operations
 
-- **Deploy:** not activated. See [docs/pages-runbook.md](docs/pages-runbook.md).
-- **Roll back:** revert on `main` and re-run the Pages workflow; or unpublish in Settings → Pages.
+- **Deploy:** automatic on push to `main`. See [docs/pages-runbook.md](docs/pages-runbook.md).
+- **Roll back:** revert on `main` and push; or unpublish in Settings → Pages.
+- **Live check:** `node scripts/check-live.mjs <url>` and Playwright with `PLAYWRIGHT_BASE_URL` ([evidence](evidence/live/2026-12-19-live-check.md)).
 - **Logs and health:** GitHub Actions run logs. The site is static; there is nothing to monitor at run time.
 - **Backups:** the Git repository is the backup. Evidence files are versioned like code.
-- **Costs:** none expected: public repository, Actions minutes and Pages are free for public repositories under GitHub's standard terms (not verified against this account's plan). A future Rattle bootstrap would need a 32 GiB host, which may cost money: owner's decision.
+- **Costs:** none expected: public repository, Actions minutes and Pages are free for public repositories under GitHub's standard terms (not verified against this account's plan). A future Rattle bootstrap needs a 32 GiB host. The free and paid options are compared in [docs/build-options.md](docs/build-options.md); any spending is the owner's decision.
 
 ## Toolchain host (for later loops)
 

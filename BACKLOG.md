@@ -1,17 +1,17 @@
 # BACKLOG · Rattle Lab
 
-> What is left, in order. Proposals until the owner decides. Last updated: 2026-12-19 · after Loop 001
+> What is left, in order. Proposals until the owner decides. Last updated: 2026-12-19 · after Loop 002
 
-## Next (Loop 002, proposed)
+## Next (Loop 003 candidates, proposed)
 
-1. Owner reviews Loop 001; fixes from that review.
-2. Activate GitHub Pages per [the runbook](docs/pages-runbook.md), with approval; verify the live site on desktop and phone; record the run.
-3. Make `404.html` robust on deep paths under Pages (it uses relative links, which break on nested missing URLs).
-4. Ask one or two independent readers to run the preflight and read labs 00 and 03; record what confused them.
+1. Owner reviews Loops 001 and 002; fixes from that review.
+2. Integrate the studio branches as they become ready (editorial → design → media), per [the integration rules](docs/integration.md); settle the area loop ids.
+3. Ask one or two independent readers to run the preflight and read labs 00 and 03; record what confused them.
+4. Owner answers the open questions in [build options](docs/build-options.md): another Linux machine with 32 GiB or more? Raise the WSL2 limits? Build AnTT alone as a smaller step?
 
-## Then (Loop 003, blocked)
+## Then (toolchain loop, blocked)
 
-1. Find a host that passes the preflight (32 GiB RAM, x86-64 Linux); owner approves the time and any cost.
+1. Find a host that passes the preflight (32 GiB RAM, x86-64 Linux), following the order in [build options](docs/build-options.md); owner approves the time and any cost.
 2. Bootstrap the toolchain at the pinned revision outside the repository; record commands, durations and output.
 3. Compile lab 01's program; record the verdict exactly.
 

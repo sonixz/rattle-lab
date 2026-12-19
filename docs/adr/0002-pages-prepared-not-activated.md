@@ -2,6 +2,7 @@
 
 - **Date:** 2026-12-19
 - **Status:** deferred by the owner's mission brief (Loop 001 prepares, the next loop activates after local validation)
+- **Superseded by:** [ADR 0004](0004-pages-live-deploy-on-push.md) (Loop 002, Pages enabled).
 - **Loop:** 001
 
 ## Context

@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loop 002 — The site goes live · Rattle Lab</title>
+    <meta
+      name="description"
+      content="Rattle Lab Loop 002: the website is live on GitHub Pages and checked live, the ways to build Rattle are compared, and parallel work gets its rules."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f4ec;
+        --fg: #142033;
+        --muted: #5b6678;
+        --accent: #a3410b;
+        --card: #ffffff;
+        --line: #d8d1bf;
+        --ok: #0d6b63;
+        --okbg: #d5f1ec;
+        --nr: #8a4b00;
+        --nrbg: #fff1c9;
+        --focus: #1d5fd1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1422;
+          --fg: #ebeef5;
+          --muted: #9aa5bb;
+          --accent: #ffb35c;
+          --card: #152036;
+          --line: #2a3750;
+          --ok: #6fe0d0;
+          --okbg: #0e3532;
+          --nr: #ffd27a;
+          --nrbg: #3a2e0c;
+          --focus: #8fb6ff;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          17px/1.65 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 36px 18px 80px;
+      }
+      h1,
+      h2 {
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 40px);
+        margin: 0 0 6px;
+      }
+      h2 {
+        font-size: 23px;
+        margin: 38px 0 10px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 6px;
+      }
+      a {
+        color: var(--fg);
+        text-decoration-color: var(--accent);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .lead {
+        color: var(--muted);
+        margin-top: 0;
+      }
+      .eyebrow {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 8px;
+      }
+      blockquote {
+        margin: 12px 0;
+        padding: 10px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--card);
+        border-radius: 0 8px 8px 0;
+      }
+      code {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 14px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 0 4px;
+        overflow-wrap: anywhere;
+      }
+      figure {
+        margin: 20px 0;
+      }
+      figure img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        display: block;
+      }
+      figure.phone img {
+        max-width: 300px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      figcaption {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 6px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+      }
+      td,
+      th {
+        border-bottom: 1px solid var(--line);
+        padding: 7px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .ok,
+      .nr {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 1px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .ok {
+        color: var(--ok);
+        background: var(--okbg);
+      }
+      .nr {
+        color: var(--nr);
+        background: var(--nrbg);
+      }
+      .nav {
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .entry {
+        display: block;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin: 16px 0;
+        color: inherit;
+        text-decoration: none;
+      }
+      .entry:hover {
+        border-color: var(--accent);
+      }
+      .entry small {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="nav"><a href="index.html">← Devlog</a> · <a href="../index.html">Rattle Lab</a></p>
+      <p class="eyebrow">Loop 002 · 2026-12-19</p>
+      <h1>The site goes live</h1>
+      <p class="lead">
+        Rattle Lab is now on the public web at
+        <a href="https://sonixz.github.io/rattle-lab/">sonixz.github.io/rattle-lab</a>, checked in a
+        real browser on desktop and phone. We also worked out what building Rattle would really
+        take, and wrote the rules that let three other agents work beside us without stepping on
+        each other.
+      </p>
+
+      <h2>Why</h2>
+      <p>The owner's words that started this loop, quoted as said:</p>
+      <blockquote>
+        Owner now authorizes parallel work and asks to advance the roadmap. Coordinate integration
+        on main; proceed with Loop 002 Pages activation and live verification if authorized by
+        existing credentials, no credential escalation. Also research Rattle build prerequisites and
+        options without provisioning paid infrastructure or starting heavy build. […] stop at
+        external spending or publication of videos.
+      </blockquote>
+
+      <h2>What changed</h2>
+      <ul>
+        <li>
+          <strong>GitHub Pages is on.</strong> It was enabled with the login that already existed,
+          with no new token or key. The site now redeploys from <code>main</code> on every push,
+          after the checks. Only <code>public/</code> and <code>devlog/</code> are published, never
+          the studio folders.
+        </li>
+        <li>
+          <strong>The 404 page works at any depth.</strong> Pages answers a missing address such as
+          <code>/rattle-lab/labs/nope/deeper</code> with <code>404.html</code>, which broke its
+          relative links. The build now makes that page's links absolute under the site's base path.
+          A browser test guards it.
+        </li>
+        <li>
+          <strong>Live checks you can rerun.</strong> <code>scripts/check-live.mjs</code> fetches
+          every page and asset of the deployed site, and <code>PLAYWRIGHT_BASE_URL</code> points the
+          whole browser test suite at it.
+        </li>
+        <li>
+          <strong>Build options, sourced.</strong> Upstream says a bootstrap takes 4 to 6 hours with
+          32 GiB. Reading the scripts, one step alone takes about 17 GB, so this host (15.5 GiB)
+          fails even below that figure. Standard GitHub runners are too small and stop after 6
+          hours. Larger runners and rented machines cost money and wait for the owner. Upstream
+          publishes no prebuilt toolchain. The cheapest first steps are another machine the owner
+          already has, or more memory for WSL2.
+        </li>
+        <li>
+          <strong>Integration rules.</strong> Design, editorial and media each own a folder under
+          <code>studio/</code>. Shared files go through the integrator, and branches merge in the
+          order of their contract: editorial, then design, then media. Publishing a video or
+          spending money is a hard stop.
+        </li>
+      </ul>
+
+      <h2>Pictures from the live site</h2>
+      <figure class="phone">
+        <img
+          src="img/loop-002-live-home-phone.png"
+          alt="The live home page on a phone: the title and the Start the learning path button are visible without scrolling."
+          width="412"
+          height="839"
+        />
+        <figcaption>The live home page on a phone, as first seen.</figcaption>
+      </figure>
+      <figure class="phone">
+        <img
+          src="img/loop-002-live-404-phone.png"
+          alt="The styled 404 page served for a mistyped deep address, with buttons to the home page and the learning path."
+          width="412"
+          height="839"
+        />
+        <figcaption>A mistyped deep address now gets a styled 404 with working buttons.</figcaption>
+      </figure>
+      <figure>
+        <img
+          src="img/loop-002-live-evidence-desktop.png"
+          alt="The live evidence page on a desktop, with the status board."
+          width="1366"
+          height="900"
+        />
+        <figcaption>The evidence page, live, on a desktop.</figcaption>
+      </figure>
+
+      <h2>Checks</h2>
+      <p>
+        Run on the maintainer host (Node.js 24.22.3, Playwright 1.66.1, Chromium headless shell
+        1260) and on GitHub Actions.
+      </p>
+      <section
+        class="table-wrap"
+        tabindex="0"
+        aria-label="Checks run in Loop 002 (scrolls sideways)"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Command</th>
+              <th scope="col">Result</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>npm run check (local)</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>
+                Format, lint (HTML, Markdown, 26 Mermaid blocks), types, 28 unit tests, links,
+                browser tests on desktop and mobile with axe.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code>gh api -X POST repos/sonixz/rattle-lab/pages -f build_type=workflow</code>
+              </td>
+              <td><span class="ok">passed</span></td>
+              <td>
+                Pages enabled with the existing login; HTTPS enforced; the github-pages environment
+                accepts main only.
+              </td>
+            </tr>
+            <tr>
+              <td><code>Pages workflow, run 50540543093 (d08c551)</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>Build and deploy jobs succeeded.</td>
+            </tr>
+            <tr>
+              <td><code>CI, run 50540543214 (d08c551)</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>Every step, including the gitleaks full-history scan.</td>
+            </tr>
+            <tr>
+              <td><code>curl of every live page</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>
+                15 pages and assets answer 200; an unknown deep path answers 404 with the styled
+                page.
+              </td>
+            </tr>
+            <tr>
+              <td><code>node scripts/check-live.mjs https://sonixz.github.io/rattle-lab/</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>19 live URLs, all 200 (pages, CSS, JS, images).</td>
+            </tr>
+            <tr>
+              <td><code>PLAYWRIGHT_BASE_URL=… npx playwright test (live)</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>32 passed, 2 skipped by design (one desktop-only, one mobile-only test).</td>
+            </tr>
+            <tr>
+              <td><code>Phone above the fold (live, Pixel 7)</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>The title and the learning-path button show without scrolling.</td>
+            </tr>
+            <tr>
+              <td><code>Independent reader test</code></td>
+              <td><span class="nr">not_run</span></td>
+              <td>No independent reader was available; carried over.</td>
+            </tr>
+            <tr>
+              <td><code>Rattle bootstrap</code></td>
+              <td><span class="nr">not_run</span></td>
+              <td>Out of scope: research only. The host is below upstream's memory figure.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <h2>What is left</h2>
+      <ul>
+        <li>The owner reviews Loops 001 and 002 and accepts them, or sends them back.</li>
+        <li>
+          Merge the studio branches when each is pushed, green and marked ready (none is yet).
+        </li>
+        <li>
+          The owner answers the build questions: another Linux machine? More memory for WSL2? Build
+          AnTT alone first?
+        </li>
+        <li>
+          An independent reader tries the preflight and labs 00 and 03 (<span class="nr"
+            >not_run</span
+          >).
+        </li>
+      </ul>
+
+      <p class="nav">
+        Mission: <code>loops/002-mission.md</code> · Report: <code>loops/002-report.json</code>
+      </p>
+    </main>
+  </body>
+</html>
