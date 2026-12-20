@@ -1,6 +1,6 @@
 # DECISIONS · Rattle Lab
 
-> Significant choices, with their status. Detailed records live in [docs/adr/](docs/adr/) (ADR standard). Nothing is marked confirmed unless the owner confirmed it. Last reviewed: 2026-12-19 · Loop: loop-005
+> Significant choices, with their status. Detailed records live in [docs/adr/](docs/adr/) (ADR standard). Nothing is marked confirmed unless the owner confirmed it. Last reviewed: 2026-12-19 · Loop: loop-006
 
 | #   | Date       | Decision                                                                                                                                                                             | Status                                               | Who                     | Record                                                       |
 | --- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- | ----------------------- | ------------------------------------------------------------ |
@@ -27,10 +27,13 @@
 | D21 | 2026-12-19 | Episode 1 expands to 10–12 minutes, about 30 compositions, English documentary, 1,400–1,600 words                                                                                    | **confirmed** by the owner                           | owner                   | [docs/ep01-long.md](docs/ep01-long.md)                       |
 | D22 | 2026-12-19 | The Fable cinematic deck lives in `studio/design/episodes/ep01-cinematic/`, reuses the design system without editing it, reads editorial's files directly; the 16-scene deck is kept | proposed                                             | agent                   | [docs/ep01-long.md](docs/ep01-long.md)                       |
 | D23 | 2026-12-19 | Studio area tests join CI when the branches merge; `scripts/integration-dry-run.sh` gates every merge                                                                                | proposed                                             | agent                   | [docs/integration.md](docs/integration.md)                   |
-| D24 | 2026-12-19 | Studio branches stay local (not pushed) until the owner approves each push; the repository is public                                                                                 | proposed                                             | agent                   | [docs/integration.md](docs/integration.md)                   |
+| D24 | 2026-12-19 | Studio branches stay local (not pushed) until the owner approves each push; the repository is public                                                                                 | **confirmed** by the owner                           | owner                   | [docs/integration.md](docs/integration.md)                   |
+| D25 | 2026-12-19 | Episode 1 voice: Daniel on `eleven_v4`; hard cap 20,000 credits including retakes; only media spends                                                                                 | **confirmed** by the owner                           | owner                   | [docs/ep01-long.md](docs/ep01-long.md)                       |
+| D26 | 2026-12-19 | Take records and `timing.json` committed in `studio/media/narration/<episode>/`; takes outside the repository (`STUDIO_TAKES_DIR`)                                                   | proposed                                             | media, integrator       | [docs/ep01-long.md](docs/ep01-long.md)                       |
 
 ## Context for the proposed items
 
+- **D26:** media writes only in `studio/media/`, and `studio/narration/` (named in D20) has no owner in `docs/integration.md`. Alternative: give `studio/narration/` to media.
 - **D20:** character times give measured scene timing at no extra cost (expert, measured once); audio stays out of a public repository because its right to publish depends on the plan on the day it was made. Alternative: commit takes with Git LFS once rights are known.
 
 - **D5:** Playwright and axe give a real-browser smoke test and an accessibility check in one ecosystem. Alternatives (Python, a site generator) are in ADR 0001.

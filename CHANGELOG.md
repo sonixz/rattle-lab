@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Loop 006
+
+- Added `evidence/integration/2026-12-20-dry-run-loop-006.md`: the four live studio branches (editorial draft 3, design, media, corrected Fable) merged and tested locally.
+- Changed `docs/ep01-long.md` to the owner's production decisions (Daniel on `eleven_v4`, cap 20,000 credits spent by media only, D25), draft 3's 34 scenes, the corrected Fable session, a production order and the blockers; decisions D24 confirmed, D26 proposed.
+- Changed `.prettierignore`: local trial and audio folders under `studio/` are skipped, at media's request.
+
 ### Loop 005
 
 - Added `scripts/integration-dry-run.sh`: merges the studio branches in a temporary worktree from `main`, runs the root check, each area's tests, a drift check, gitleaks and a privacy scan, and changes no branch.

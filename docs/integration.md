@@ -72,22 +72,23 @@ The first joint work of the three areas is a pilot of 5 episodes, described in [
 - **In a shared file**, both sides are kept, and the integrator writes down what was combined in the merge commit message.
 - If a branch edited a shared file without asking, the integrator does not merge it. They report it in the branch's handoff note and in the loop report.
 
-## Where things stand (2026-12-19, evening)
+## Where things stand (2026-12-20, loop 006)
 
-| Branch                                  | Session    | Head                 | Ahead / behind `main` | Pushed | Handoff              | Ready                                                              |
-| --------------------------------------- | ---------- | -------------------- | --------------------- | ------ | -------------------- | ------------------------------------------------------------------ |
-| `am/rattle-lab-editorial-education`     | `1293ec9a` | `3074375`            | 3 / 2                 | no     | "Not ready to merge" | no: words not approved; long script in progress                    |
-| `am/rattle-lab-studio-design`           | `fd0d2d32` | `a2c3623`            | 2 / 7                 | no     | none                 | no: copies of editorial's files are stale (regenerate `cues.json`) |
-| `am/rattle-lab-media-engineering`       | `499b552f` | `f23a12c`            | 4 / 7                 | no     | none                 | no handoff yet                                                     |
-| `am/rattle-ep01-fable-cinematic-design` | `f11a19f1` | `2ac807f` (= `main`) | 0 / 0                 | no     | none                 | not started: the session's model is refused                        |
+| Branch                                  | Session                    | Head                 | Ahead / behind `main` | Pushed | Handoff              | Ready                                                         |
+| --------------------------------------- | -------------------------- | -------------------- | --------------------- | ------ | -------------------- | ------------------------------------------------------------- |
+| `am/rattle-lab-editorial-education`     | `1293ec9a`                 | `890d36a` (draft 3)  | 5 / 0                 | no     | "Not ready to merge" | no: fact check of draft 3 in progress; words not approved     |
+| `am/rattle-lab-studio-design`           | `fd0d2d32`                 | `a2c3623`            | 2 / 9                 | no     | none                 | no: its 16-scene pilot copies draft 1 (see ep01-long.md)      |
+| `am/rattle-lab-media-engineering`       | `499b552f`                 | `ac783d6`            | 6 / 0                 | no     | "Not ready to merge" | no: generating Daniel takes under the 20,000-credit cap (D25) |
+| `am/rattle-ep01-fable-corrected`        | `69a57453`                 | `988b36a` (= `main`) | 0 / 0                 | no     | none                 | started on `claude-fable-5-2`; no commit yet                  |
+| `am/rattle-ep01-fable-cinematic-design` | `f11a19f1` (model refused) | `2ac807f`            | 0 / 2                 | no     | none                 | replaced by `69a57453`; never started                         |
 
-The [dry-run](../evidence/integration/2026-12-20-dry-run.md) merges the first three into `main` with no conflict, and every check passes except the stale copies. The long episode 1 has its own contract: [ep01-long.md](ep01-long.md).
+The [loop 006 dry-run](../evidence/integration/2026-12-20-dry-run-loop-006.md) merges the four live branches into `main` with no conflict, and every test passes. The 3 drift checks still fail, on design's draft-1 copies. The long episode 1 has its own contract, production order and blocker list: [ep01-long.md](ep01-long.md).
 
 ### Push and merge blockers
 
-- **Push:** the repository is public, so pushing a studio branch publishes its drafts, including unapproved narration. Each push needs the owner's go. Keeping branches local until the words are approved is recommended. Local merges between branches need no push.
+- **Push:** the owner said on 2026-12-19: no push of drafts yet (D24, confirmed). Local merges between branches need no push.
 - **Merge:** each area must write its `HANDOFF.md` saying ready, then the owner gives the go. CI must also learn the area tests (proposed D23).
-- **Fable session:** the owner restarts it with the model `claude-fable-5-2`. Its brief forbids running on another model.
+- **Production:** see the production order in [ep01-long.md](ep01-long.md#production-order-owners-go-2026-12-19).
 
 ## Narration contract
 
