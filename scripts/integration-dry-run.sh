@@ -8,6 +8,8 @@
 #   default branches: am/rattle-lab-editorial-education am/rattle-lab-studio-design
 #                     am/rattle-lab-media-engineering
 #   --keep            keep the temporary worktree and its logs (path printed)
+#   --frozen DIR      a folder under studio/ whose copies of editorial's files are a frozen test
+#                     fixture (repeatable): its drift is reported as "frozen", not as a failure
 #   GITLEAKS=path     gitleaks binary (otherwise looked up in PATH; the scan is not_run without it)
 #   PRIVACY_PATTERN   extended regex for private strings (default: home paths and e-mail addresses)
 # SPDX-License-Identifier: Apache-2.0
@@ -16,11 +18,13 @@ set -euo pipefail
 OUT=""
 KEEP=0
 BRANCHES=()
+FROZEN=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --out) OUT="$2"; shift 2 ;;
     --keep) KEEP=1; shift ;;
-    -h | --help) sed -n 2,14p "$0"; exit 0 ;;
+    --frozen) FROZEN+=("${2%/}"); shift 2 ;;
+    -h | --help) sed -n "2,/^# SPDX/p" "$0"; exit 0 ;;
     *) BRANCHES+=("$1"); shift ;;
   esac
 done
@@ -88,6 +92,15 @@ if [ -f "$WT/studio/media/package.json" ]; then
   run "media typecheck and tests" media.log -- sh -c 'cd studio/media && npx tsc -p jsconfig.json && node --test "tests/*.test.mjs"'
 fi
 [ -f "$WT/studio/design/playwright.config.mjs" ] && run "design deck tests (1080p)" design.log -- npx playwright test -c studio/design/playwright.config.mjs
+# Episode decks with their own test suite (the cinematic deck of episode 1, for one).
+for cfg in "$WT"/studio/design/episodes/*/playwright.config.mjs; do
+  [ -f "$cfg" ] || continue
+  d="$(basename "$(dirname "$cfg")")"
+  if [ -f "$WT/studio/design/episodes/$d/jsconfig.json" ]; then
+    run "deck $d typecheck" "deck-$d-tsc.log" -- npx tsc -p "studio/design/episodes/$d/jsconfig.json"
+  fi
+  run "deck $d tests" "deck-$d.log" -- npx playwright test -c "studio/design/episodes/$d/playwright.config.mjs"
+done
 
 # 4. Drift: copies of editorial's files kept by another area must match the originals.
 for copy in "$WT"/studio/design/episodes/*/inputs/*; do
@@ -96,8 +109,11 @@ for copy in "$WT"/studio/design/episodes/*/inputs/*; do
   f="$(basename "$copy")"
   orig="$WT/studio/editorial/episodes/$ep/$f"
   [ -f "$orig" ] || continue
-  if cmp -s "$copy" "$orig"; then row "copy studio/design/episodes/$ep/inputs/$f" passed "same as editorial"; else
-    row "copy studio/design/episodes/$ep/inputs/$f" failed "differs from studio/editorial/episodes/$ep/$f"; fi
+  frozen=0
+  for z in "${FROZEN[@]+"${FROZEN[@]}"}"; do [ "studio/design/episodes/$ep" = "$z" ] && frozen=1; done
+  if cmp -s "$copy" "$orig"; then row "copy studio/design/episodes/$ep/inputs/$f" passed "same as editorial"
+  elif [ "$frozen" = 1 ]; then row "copy studio/design/episodes/$ep/inputs/$f" frozen "frozen fixture (--frozen); differs from studio/editorial/episodes/$ep/$f"
+  else row "copy studio/design/episodes/$ep/inputs/$f" failed "differs from studio/editorial/episodes/$ep/$f"; fi
 done
 
 # 5. What the merge would add: no media files, no secrets, no private strings.

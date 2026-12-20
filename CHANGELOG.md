@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Loop 006a
+
+- Changed `scripts/integration-dry-run.sh`: runs each episode deck's own test suite and type check, and takes `--frozen DIR` for a folder whose copies are a frozen test fixture.
+- Added `evidence/integration/2026-12-20-dry-run-loop-006a.md`: editorial `ca95bdb`, design, media `b4621fe` and Fable `9041f48` merged and tested locally; the deck's on-screen words checked against the fact-check fixes and the upstream pin.
+- Changed `docs/ep01-long.md` (state, merge order, factual and merge blockers), the integration table, decision D27 (proposed).
+
 ### Loop 006
 
 - Added `evidence/integration/2026-12-20-dry-run-loop-006.md`: the four live studio branches (editorial draft 3, design, media, corrected Fable) merged and tested locally.

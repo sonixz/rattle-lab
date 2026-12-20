@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loop 006a — A film, three corrections behind · Rattle Lab</title>
+    <meta
+      name="description"
+      content="Rattle Lab Loop 006a: the narration and a cinematic deck exist; the four studio branches merged and tested again on one machine; what still blocks a merge."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f4ec;
+        --fg: #142033;
+        --muted: #5b6678;
+        --accent: #a3410b;
+        --card: #ffffff;
+        --line: #d8d1bf;
+        --ok: #0d6b63;
+        --okbg: #d5f1ec;
+        --nr: #8a4b00;
+        --nrbg: #fff1c9;
+        --focus: #1d5fd1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1422;
+          --fg: #ebeef5;
+          --muted: #9aa5bb;
+          --accent: #ffb35c;
+          --card: #152036;
+          --line: #2a3750;
+          --ok: #6fe0d0;
+          --okbg: #0e3532;
+          --nr: #ffd27a;
+          --nrbg: #3a2e0c;
+          --focus: #8fb6ff;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          17px/1.65 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 36px 18px 80px;
+      }
+      h1,
+      h2 {
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 40px);
+        margin: 0 0 6px;
+      }
+      h2 {
+        font-size: 23px;
+        margin: 38px 0 10px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 6px;
+      }
+      a {
+        color: var(--fg);
+        text-decoration-color: var(--accent);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .lead {
+        color: var(--muted);
+        margin-top: 0;
+      }
+      .eyebrow {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 8px;
+      }
+      blockquote {
+        margin: 12px 0;
+        padding: 10px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--card);
+        border-radius: 0 8px 8px 0;
+      }
+      code {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 14px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 0 4px;
+        overflow-wrap: anywhere;
+      }
+      figure {
+        margin: 20px 0;
+      }
+      figure img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        display: block;
+      }
+      figure.phone img {
+        max-width: 300px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      figcaption {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 6px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+      }
+      td,
+      th {
+        border-bottom: 1px solid var(--line);
+        padding: 7px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .ok,
+      .bad,
+      .nr {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 1px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .ok {
+        color: var(--ok);
+        background: var(--okbg);
+      }
+      .bad {
+        color: #8a1c1c;
+        background: #fbe7e7;
+      }
+      .nr {
+        color: var(--nr);
+        background: var(--nrbg);
+      }
+      .nav {
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .entry {
+        display: block;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin: 16px 0;
+        color: inherit;
+        text-decoration: none;
+      }
+      .entry:hover {
+        border-color: var(--accent);
+      }
+      .entry small {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="nav"><a href="index.html">← Devlog</a> · <a href="../index.html">Rattle Lab</a></p>
+      <p class="eyebrow">Loop 006a · 2026-12-20</p>
+      <h1>A film, three corrections behind</h1>
+      <p class="lead">
+        Episode 1 has a voice and a picture: 33 takes by Daniel and a 34-scene cinematic deck,
+        rendered once into a local preview. Editorial's fact check then changed three lines. This
+        loop merged everything again on this machine and listed what still separates the film from a
+        merge.
+      </p>
+
+      <h2>Why</h2>
+      <p>The owner's words that started this loop, quoted as said:</p>
+      <blockquote>
+        Fable preview exists, media narration done 3919 credits, editorial corrected v05,v26,v27.
+        Media and Fable instructed to coordinate corrections. Rerun local integration when ready,
+        freeze old 16-scene deck as test fixture proposal, no public push. Report remaining factual
+        and merge blockers.
+      </blockquote>
+
+      <h2>What we did</h2>
+      <ul>
+        <li>
+          Taught the dry-run two things: run each episode deck's own tests, and accept a frozen test
+          fixture. The old 16-scene deck is now reported as frozen, not as a failure.
+        </li>
+        <li>
+          Merged the four branches into a temporary copy of <code>main</code> and ran every suite.
+          No branch moved, nothing was pushed.
+        </li>
+        <li>
+          Read the deck's on-screen words against the three corrected lines, and recounted one
+          figure at the pinned upstream commit.
+        </li>
+      </ul>
+
+      <h2>The dry-run, as run</h2>
+      <section
+        class="table-wrap"
+        tabindex="0"
+        aria-label="Checks run in Loop 006a (scrolls sideways)"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Check</th>
+              <th scope="col">Result</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>merge editorial, design, media, Fable (temporary)</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>No conflict; each branch changes only its own folder.</td>
+            </tr>
+            <tr>
+              <td><code>npm run check on the merged tree</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>28 unit tests, 42 diagrams, 964 links, 52 browser tests passed, 2 skipped.</td>
+            </tr>
+            <tr>
+              <td><code>editorial, media, pilot deck</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>36 of 36, 43 of 43, 58 of 58.</td>
+            </tr>
+            <tr>
+              <td><code>cinematic deck tests</code></td>
+              <td><span class="bad">failed</span></td>
+              <td>
+                56 of 58: two new captions are missing and the cue file predates the corrected
+                words. The deck's own guards caught it.
+              </td>
+            </tr>
+            <tr>
+              <td><code>pilot deck copies</code></td>
+              <td><span class="nr">frozen</span></td>
+              <td>Draft 1 kept on purpose, as proposed (D27).</td>
+            </tr>
+            <tr>
+              <td><code>gitleaks, privacy scan, audio and video files</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>No leaks, no private strings, no media files.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <h2>What still blocks a merge</h2>
+      <ul>
+        <li>Three takes say the old words; media is making the retakes.</li>
+        <li>
+          Two captions contradict the corrections: "Not proved? The build fails." drops "by
+          default", and the trusted base reads as a complete list.
+        </li>
+        <li>Ten sentences written by design wait for editorial's review.</li>
+        <li>Nobody has listened to the voice or watched the film with sound yet.</li>
+        <li>No area says it is ready to merge, and nothing is pushed, by the owner's rule.</li>
+      </ul>
+
+      <p class="nav">
+        Mission: <code>loops/006a-mission.md</code> · Report: <code>loops/006a-report.json</code>
+      </p>
+    </main>
+  </body>
+</html>

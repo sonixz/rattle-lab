@@ -99,14 +99,40 @@ The owner gave the go for production. To spend the credits once, on the right wo
 3. **Media writes `timing.json` and the alignments**, then editorial marks the scene timing `measured`, and Fable design fits the deck to the measured times.
 4. **The integrator re-runs** `bash scripts/integration-dry-run.sh` on the four branches. The owner watches and listens. Nothing is uploaded.
 
-## Blockers (loop 006, 2026-12-20)
+## State after loop 006a (2026-12-20)
 
-| Blocker                                                                                                                                             | Who unblocks                                                                                                                                                                               |
-| --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Editorial's fact check flags v05 and v26 in draft 3; the fixes are not committed yet                                                                | Editorial proposes the words, the owner approves them; media voices those two lines last                                                                                                   |
-| Design's 16-scene pilot deck holds copies of draft 1; draft 3 has 34 scenes, so those copies can no longer match. The dry-run's 3 drift checks fail | Design and the owner: either the pilot deck is frozen as a draft-1 test bed (its copies renamed as fixtures, and the drift check told so), or it is retired once the cinematic deck exists |
-| No branch is pushed, by the owner's rule (D24). Each push makes drafts public                                                                       | Owner, per branch, once the words and the film are approved                                                                                                                                |
-| No area's `HANDOFF.md` says ready to merge. Fable design has no commit yet                                                                          | Area sessions, then the owner's go to merge, in the order editorial → design → Fable → media                                                                                               |
-| `studio/narration/` (D20) has no owner; media proposes `studio/media/narration/<episode>/` (D26)                                                    | Owner                                                                                                                                                                                      |
-| CI does not run the studio tests yet (D23); media's tests need FFmpeg on the runner                                                                 | Integrator, in the merge loop                                                                                                                                                              |
-| The old Fable session `f11a19f1` is still open, idle, on a branch with no commit                                                                    | Owner may close it; `69a57453` replaces it                                                                                                                                                 |
+| Step                   | State                                                                                                                                                                                                                                               | Source                                                              |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Words                  | **Approved by the owner**: draft 3 with three fact-check fixes (v05, v26, v27); 8,205 spoken characters, 1,468 words                                                                                                                                | editorial `ca95bdb`                                                 |
+| Narration              | 33 takes, Daniel, `eleven_v4`, 680.6 s, **3,673 credits** (3,919 with the trials, cap 20,000). Made from draft 3 **before** the fixes, so v05, v26 and v27 need retakes (at most 1,016 characters). Media started them on 2026-12-20, not committed | media `b4621fe`, `narration/ep01/credit-ledger.json`                |
+| Cinematic deck         | 34 scenes, timed on media's takes; captured twice with identical frames; a preview film passes media's 12 checks; built on draft 3 before the fixes                                                                                                 | Fable `d51408c`, `9041f48`                                          |
+| Pilot deck (16 scenes) | Proposed as a frozen draft-1 test fixture (D27); the dry-run reports its copies as `frozen` with `--frozen studio/design/episodes/ep01`                                                                                                             | owner, 2026-12-20                                                   |
+| Dry-run                | 4 merges clean; every suite passes except 2 of 58 cinematic deck tests, which catch the stale deck                                                                                                                                                  | [evidence](../evidence/integration/2026-12-20-dry-run-loop-006a.md) |
+
+**Merge order.** The Fable branch already contains editorial, design and media (merged locally to read them). The order that works is **editorial → design → media → Fable**, so the Fable merge brings only its own folder.
+
+## Blockers (loop 006a, 2026-12-20)
+
+### Factual
+
+| #   | Blocker                                                                                                                                                      | Who unblocks                                           |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| F1  | Takes v05, v26, v27 say draft 3's old words                                                                                                                  | Media: retakes (in progress), then `timing.json` again |
+| F2  | s09 caption "Not proved? The build fails." drops v05's "by default"                                                                                          | Fable rewords; editorial checks                        |
+| F3  | s28 caption lists the trusted base as complete ("its kernel, the Rust toolchain, a few libraries"); v27 now says "includes"                                  | Fable rewords; editorial checks                        |
+| F4  | Editorial's two new captions are missing: s24 "cgroup peak, file cache included", s27 "'proved': the kernel's rules, not all its code · proof not published" | Fable                                                  |
+| F5  | Ten sentences written by design carry claims of their own (s09, s12, s14, s16, s20, s22, s28, s30, s31, s32; list in Fable's handoff)                        | Editorial reviews, the owner decides                   |
+| F6  | Nobody has heard the takes or watched the film with sound; pronunciation of AnTT, Loop Zero, gibibytes, Russell unheard                                      | Owner                                                  |
+
+The s28 fixture count (1,116 to accept, 1,177 to reject) was checked at the pin: right for `.antt` files (the accept folder also holds 93 `.nf` files).
+
+### Merge and push
+
+| #   | Blocker                                                                                                                                      | Who unblocks             |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| M1  | No `HANDOFF.md` says ready to merge (editorial, media: "Not ready"; Fable: "ready for the owner to watch, not ready to merge"; design: none) | Area sessions            |
+| M2  | After F1–F4: media commits the retakes and timing, Fable rebuilds `cues.json`, then the dry-run is run again and must exit 0                 | Media, Fable, integrator |
+| M3  | D27 (frozen pilot deck) and D26 (records in `studio/media/narration/<episode>/`, which editorial agrees with) wait for the owner             | Owner                    |
+| M4  | CI runs only the root checks; the area suites (editorial, media with FFmpeg, both decks) join it in the merge loop (D23)                     | Integrator               |
+| M5  | No push, by the owner's rule (D24). The Fable branch adds four PNG files (1.3 MB) that would become public on push                           | Owner, per branch        |
+| M6  | The old Fable session `f11a19f1` and its empty branch are still open                                                                         | Owner may close them     |
