@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "loop0.report/1",
+  "projectId": "rattle-lab",
+  "loopId": "loop-006",
+  "summary": "The owner gave the go for production: Daniel on eleven_v4, a hard cap of 20,000 credits for episode 1 spent by media only, and a corrected Fable design session (69a57453, claude-fable-5-2). This loop integrated the four live studio branches locally and updated the shared contract on main. scripts/integration-dry-run.sh merged editorial draft 3 (890d36a), design (a2c3623), media (ac783d6) and the corrected Fable branch (no commit yet) into a temporary worktree from main: no conflict, each in its own folder; root npm run check (28 unit tests, 41 diagrams, 901 links, 50 browser tests passed, 2 skipped), editorial 34/34 and validator OK on 34 scenes, media 41/41, design 58/58; no audio or video, no secret, no private string. The 3 drift checks fail: design's 16-scene pilot copies draft 1 and cannot follow a 34-scene episode. docs/ep01-long.md now carries draft 3's timing (8,079 characters, 9.8 min of voice at 13.8 characters a second), the voice, a credit table (16,158 characters ceiling, about 7,370 credits measured rate) and a production order: editorial's fact check (it flags v05 and v26) lands before media voices those lines. Nothing pushed from studio branches, nothing published, no paid call by the integrator.",
+  "delivered": [
+    "loops/006-mission.md saved as rendered (warnings: no experience criteria, no carried-over items listed)",
+    "evidence/integration/2026-12-20-dry-run-loop-006.md",
+    "docs/ep01-long.md: draft 3, Daniel, cap and owner, corrected Fable branch, production order, loop 006 blockers",
+    "docs/integration.md standing table for five branches; narration-production.md loop 006 note; D24 confirmed, D25 confirmed, D26 proposed",
+    ".prettierignore skips studio/*/trials/ and studio/**/audio/ (media's request)",
+    "STATUS, CHANGELOG, roadmap (repo and site), devlog/loop-006.html linked from the index"
+  ],
+  "changedFiles": [
+    ".prettierignore",
+    "CHANGELOG.md",
+    "DECISIONS.md",
+    "STATUS.md",
+    "devlog/index.html",
+    "devlog/loop-006.html",
+    "docs/ep01-long.md",
+    "docs/integration.md",
+    "docs/narration-production.md",
+    "docs/roadmap.md",
+    "evidence/integration/2026-12-20-dry-run-loop-006.md",
+    "loops/006-mission.md",
+    "loops/006-report.json",
+    "public/roadmap.html",
+    "tests/e2e/site.spec.mjs"
+  ],
+  "decisions": [
+    "Confirmed by owner: Daniel on eleven_v4, hard cap 20,000 credits for episode 1 including retakes, spent by media only (D25).",
+    "Confirmed by owner: no push of drafts; studio branches stay local until each push is approved (D24).",
+    "Proposed: take records and timing.json in studio/media/narration/<episode>/, takes outside the repository (D26).",
+    "Proposed: production order: editorial's fact check first, flagged lines voiced last."
+  ],
+  "tests": [
+    {
+      "command": "bash scripts/integration-dry-run.sh --keep on editorial, design, media, Fable-corrected into main 988b36a",
+      "result": "failed",
+      "notes": "Exit 1 by design of the gate: 4 merges, root check, editorial 34/34 and validator, media 41/41, design 58/58, no media files, gitleaks, privacy passed; 3 drift checks failed (design's draft-1 copies). evidence/integration/2026-12-20-dry-run-loop-006.md"
+    },
+    {
+      "command": "branch heads before and after the dry-run; git worktree list after removal",
+      "result": "passed",
+      "notes": "Heads unchanged; temporary worktree removed and pruned."
+    },
+    {
+      "command": "Agent Manager list_sessions and read_screen for 1293ec9a, 499b552f, 69a57453",
+      "result": "passed",
+      "notes": "Read only. 69a57453 confirmed on claude-fable-5-2; editorial writing a fact check; media adding a credit ledger and cap."
+    },
+    {
+      "command": "npm run check (main)",
+      "result": "passed",
+      "notes": "29 Mermaid blocks, node:test 28/28, 669 links, Playwright 52 passed, 2 skipped by design."
+    },
+    {
+      "command": "gitleaks dir . and privacy grep (main)",
+      "result": "passed",
+      "notes": "No leaks; the only grep hit is the dry-run script's own generic pattern."
+    },
+    {
+      "command": "CI run 50570415707 and Pages run 50570415711 on d3b2367; node scripts/check-live.mjs https://sonixz.github.io/rattle-lab/; curl of devlog/loop-006.html and roadmap.html",
+      "result": "passed",
+      "notes": "Both green; 34 live URLs, all 200; the new devlog heading and roadmap item are served live."
+    },
+    {
+      "command": "Cinematic deck tests, takes, timing and render of episode 1",
+      "result": "not_run",
+      "notes": "Fable branch has no commit yet; takes are media's and live outside the repository."
+    },
+    {
+      "command": "CI for studio area tests",
+      "result": "not_run",
+      "notes": "Root checks only until the areas merge (D23)."
+    }
+  ],
+  "blockers": [
+    "Editorial's fact check flags v05 and v26 of draft 3; fixes not committed; the owner approves the words before media voices those lines.",
+    "Design's 16-scene pilot copies draft 1 and cannot follow draft 3's 34 scenes: freeze as a test bed or retire (owner and design).",
+    "No branch pushed (owner's rule D24); no area HANDOFF says ready; the Fable branch has no commit.",
+    "Owner to decide D26 (where take records and timing.json live)."
+  ],
+  "remainingWork": [
+    "Re-run the dry-run once the Fable deck, the fact-check fixes and media's timing.json are committed.",
+    "Add studio tests (and FFmpeg) to CI at merge time (D23).",
+    "Count actual credits spent from media's ledger when it reports."
+  ],
+  "recommendedNextSteps": [
+    "Owner: approve or amend editorial's v05 and v26 fixes once committed.",
+    "Owner and design: decide the fate of the 16-scene pilot deck.",
+    "Owner: close the idle f11a19f1 session if it is no longer needed."
+  ],
+  "reportedAt": "2026-12-20T02:45:00Z",
+  "submittedBy": "Claude Code (Claude Opus 5.5)",
+  "cost": {
+    "durationSeconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "usd": null
+  }
+}
