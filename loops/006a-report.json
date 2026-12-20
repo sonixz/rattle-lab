@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "loop0.report/1",
+  "projectId": "rattle-lab",
+  "loopId": "loop-006a",
+  "summary": "Reran the local integration after media's narration (b4621fe: 33 Daniel takes, 3,673 credits, 3,919 with trials, cap 20,000), the Fable cinematic deck (9041f48) and editorial's approved words with fixes to v05, v26, v27 (ca95bdb). The dry-run now runs each episode deck's own suite and accepts --frozen for the 16-scene pilot deck, proposed as a frozen draft-1 fixture (D27). All four branches merge cleanly in the order editorial, design, media, Fable; root check, editorial 36/36, media 43/43, pilot deck 58/58 pass; the cinematic deck passes 56/58: its own guards catch two missing captions and a cue file older than the corrected words. A read-only cross-check found two deck captions that contradict the fixes (s09 drops 'by default'; s28 lists the trusted base as complete) and confirmed the s28 fixture count at the pin (1,116 .antt to accept, 1,177 to reject). Media had started the three retakes, uncommitted. No push of studio branches, no paid call by the integrator, nothing published.",
+  "delivered": [
+    "loops/006a-mission.md saved as rendered",
+    "scripts/integration-dry-run.sh: episode deck suites and type checks; --frozen DIR",
+    "evidence/integration/2026-12-20-dry-run-loop-006a.md with the deck cross-check",
+    "docs/ep01-long.md: state after 006a, merge order, factual (F1-F6) and merge (M1-M6) blockers",
+    "docs/integration.md table; D27 proposed; STATUS, CHANGELOG, roadmap, CLAUDE.md command",
+    "devlog/loop-006a.html linked from devlog/index.html"
+  ],
+  "changedFiles": [
+    "CHANGELOG.md",
+    "CLAUDE.md",
+    "DECISIONS.md",
+    "STATUS.md",
+    "devlog/index.html",
+    "devlog/loop-006a.html",
+    "docs/ep01-long.md",
+    "docs/integration.md",
+    "docs/roadmap.md",
+    "evidence/integration/2026-12-20-dry-run-loop-006.md",
+    "evidence/integration/2026-12-20-dry-run-loop-006a.md",
+    "loops/006a-mission.md",
+    "loops/006a-report.json",
+    "scripts/integration-dry-run.sh",
+    "tests/e2e/site.spec.mjs"
+  ],
+  "decisions": [
+    "Proposed: the 16-scene pilot deck is a frozen draft-1 test fixture; the dry-run reports it as frozen (D27).",
+    "Recorded: merge order editorial, design, media, Fable, because the Fable branch contains the other three."
+  ],
+  "tests": [
+    {
+      "command": "bash scripts/integration-dry-run.sh --keep --frozen studio/design/episodes/ep01 on editorial ca95bdb, design a2c3623, media b4621fe, Fable 9041f48 into main aec358e",
+      "result": "failed",
+      "notes": "Exit 1: cinematic deck 56/58 (two onScreenText captions missing; cues.json stale against the corrected spoken copy). Everything else passed: 4 merges, root check, editorial 36/36, validator OK, media 43/43, pilot deck 58/58, deck typecheck, no media files, gitleaks, privacy; pilot copies frozen. evidence/integration/2026-12-20-dry-run-loop-006a.md"
+    },
+    {
+      "command": "git rev-parse of the four branch heads before and after, diff",
+      "result": "passed",
+      "notes": "No difference; temporary worktree removed and pruned."
+    },
+    {
+      "command": "gh api git/trees at 3237c14 for antt/fixtures/accept and reject",
+      "result": "passed",
+      "notes": "Not truncated: accept 1,116 .antt + 93 .nf; reject 1,177 .antt. Deck figure correct for .antt files."
+    },
+    {
+      "command": "git show of the deck and narration; grep of the corrected wording",
+      "result": "failed",
+      "notes": "s09 'Not proved? The build fails.' and s28 trusted-base caption contradict the v05 and v27 fixes."
+    },
+    {
+      "command": "bash scripts/integration-dry-run.sh -h; bash -n",
+      "result": "passed",
+      "notes": "Help shows --frozen; syntax OK."
+    },
+    {
+      "command": "npm run check (main)",
+      "result": "passed",
+      "notes": "29 Mermaid blocks, node:test 28/28, 673 links, Playwright 54 passed, 2 skipped by design."
+    },
+    {
+      "command": "gitleaks dir . and privacy grep (main)",
+      "result": "passed",
+      "notes": "No leaks; only the script's own generic pattern matches."
+    },
+    {
+      "command": "CI 50627464395 and Pages 50627464376 on 08c2442; node scripts/check-live.mjs; curl devlog/loop-006a.html",
+      "result": "passed",
+      "notes": "Both green; 35 live URLs, all 200; new devlog heading served."
+    },
+    {
+      "command": "Listening to the takes and watching the preview film",
+      "result": "not_run",
+      "notes": "The owner's to do; the integrator has neither the audio nor the film."
+    },
+    {
+      "command": "CI for studio area tests",
+      "result": "not_run",
+      "notes": "Root checks only until the areas merge (D23)."
+    }
+  ],
+  "blockers": [
+    "F1: takes v05, v26, v27 say the old words; media retakes in progress, uncommitted.",
+    "F2/F3: deck captions s09 and s28 contradict the v05 and v27 fixes; Fable to reword, editorial to check.",
+    "F4: editorial's new captions for s24 and s27 missing from the deck.",
+    "F5: ten design-written sentences with claims wait for editorial's review and the owner.",
+    "F6: nobody has heard the takes or watched the film with sound.",
+    "M1: no HANDOFF says ready to merge.",
+    "M3: D26 and D27 wait for the owner.",
+    "M5: no push, by the owner's rule (D24)."
+  ],
+  "remainingWork": [
+    "Rerun the dry-run after media commits the retakes and timing and Fable rebuilds cues.json; it must exit 0.",
+    "Add studio suites (and FFmpeg) to CI in the merge loop (D23).",
+    "Record the final credit total from media's ledger after the retakes."
+  ],
+  "recommendedNextSteps": [
+    "Owner: listen to the preview and the retakes, and decide on the ten design-written sentences with editorial.",
+    "Owner: confirm or reject D27 and D26.",
+    "Owner: close f11a19f1 and its empty branch."
+  ],
+  "reportedAt": "2026-12-20T13:10:00Z",
+  "submittedBy": "Claude Code (Claude Opus 5.5)",
+  "cost": {
+    "durationSeconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "usd": null
+  }
+}
