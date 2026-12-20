@@ -70,6 +70,11 @@
       "notes": "No leaks; no private paths or names."
     },
     {
+      "command": "CI run 50559741561 and Pages run 50559741643 on 3207645; node scripts/check-live.mjs https://sonixz.github.io/rattle-lab/",
+      "result": "passed",
+      "notes": "Both green; 33 live URLs, all 200."
+    },
+    {
       "command": "CI for studio area tests",
       "result": "not_run",
       "notes": "CI runs only root checks until the areas merge (D23)."
