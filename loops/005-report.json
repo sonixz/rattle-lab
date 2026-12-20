@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "loop0.report/1",
+  "projectId": "rattle-lab",
+  "loopId": "loop-005",
+  "summary": "Episode 1 is now a 10-12 minute documentary built by three parallel sessions; this loop reconciled their branches into one contract on main and proved, without moving any branch, that they fit together. A new read-only script, scripts/integration-dry-run.sh, merges editorial, design and media into a temporary worktree from main and runs everything: all three merge with no conflict and change only their own folders; root npm run check, editorial 31/31, media 36/36 and design 58/58 pass; no audio or video, no secret, no private string. Its only failure is real drift: design tests run on copies of editorial's draft 1, and on draft 2 one test fails (the cue file must be regenerated). docs/ep01-long.md gives every exchanged file an owner and a path, places the Fable cinematic deck beside the existing 16-scene deck instead of over it, sizes 1,400-1,600 words at 10.1-11.5 minutes, and estimates the voice at about 19,000 credits ceiling (about 8,600 at the 0.456 credit per character the media session measured on the Pro account). Blockers: the Fable design session cannot start (model fable-5-2 refused; the ID is claude-fable-5-2); no branch pushed and pushing publishes drafts in a public repository; no area handoff says ready; the voice, words and budget wait for the owner. No paid call, no push of a studio branch, nothing published.",
+  "delivered": [
+    "loops/005-mission.md saved as rendered (one warning: no experience criteria, as this loop has no user-facing journey beyond the docs)",
+    "scripts/integration-dry-run.sh, read-only merge gate",
+    "evidence/integration/2026-12-20-dry-run.md",
+    "docs/ep01-long.md: contract, Fable deck placement, timing, voice, estimate, checks, blockers",
+    "Integration rules (dry-run gate, Fable area, push and merge blockers), narration facts from the account, pilot plan, D21-D24, status, changelog, roadmap (repo and site), Watch note, CLAUDE.md command",
+    "devlog/loop-005.html linked from devlog/index.html"
+  ],
+  "changedFiles": [
+    "CHANGELOG.md",
+    "CLAUDE.md",
+    "DECISIONS.md",
+    "STATUS.md",
+    "devlog/index.html",
+    "devlog/loop-005.html",
+    "docs/ep01-long.md",
+    "docs/episodes-pilot.md",
+    "docs/integration.md",
+    "docs/narration-production.md",
+    "docs/roadmap.md",
+    "evidence/integration/2026-12-20-dry-run.md",
+    "loops/005-mission.md",
+    "loops/005-report.json",
+    "public/roadmap.html",
+    "public/watch.html",
+    "scripts/integration-dry-run.sh",
+    "tests/e2e/site.spec.mjs"
+  ],
+  "decisions": [
+    "Confirmed by owner: episode 1 at 10-12 minutes, about 30 compositions (D21).",
+    "Proposed: Fable cinematic deck in studio/design/episodes/ep01-cinematic/, reading editorial's files directly; the 16-scene deck kept (D22).",
+    "Proposed: studio tests join CI on merge; the dry-run gates every merge (D23).",
+    "Proposed: studio branches stay local until the owner approves each push (D24).",
+    "Proposed: budget cap of 20,000 credits for the long episode's voice."
+  ],
+  "tests": [
+    {
+      "command": "bash scripts/integration-dry-run.sh (editorial, design, media into main 2ac807f)",
+      "result": "failed",
+      "notes": "Exit 1 by design of the gate: 11 checks passed (3 merges, root check, editorial tests and validator, media, design 58/58, no media files, gitleaks, privacy); 3 failed: design's copies of editorial's episode 1 files differ from editorial's (draft 1 vs draft 2). evidence/integration/2026-12-20-dry-run.md"
+    },
+    {
+      "command": "npx playwright test -c studio/design/playwright.config.mjs with editorial draft 2 copied over design's inputs (scratch worktree)",
+      "result": "failed",
+      "notes": "57 passed, 1 failed: the generated cue file is out of date; fix is regenerating cues.json in design."
+    },
+    {
+      "command": "branch heads and main worktree status before and after the dry-run",
+      "result": "passed",
+      "notes": "Identical: no branch moved, main's worktree unchanged by the script."
+    },
+    {
+      "command": "Agent Manager session_status and read_screen for 1293ec9a, f11a19f1, 499b552f",
+      "result": "passed",
+      "notes": "Read only. f11a19f1 shows: There's an issue with the selected model (fable-5-2)."
+    },
+    {
+      "command": "npm run check (main)",
+      "result": "passed",
+      "notes": "Prettier, html-validate, markdownlint, 29 Mermaid blocks, tsc clean; node:test 28/28; 661 links resolve; Playwright 50 passed, 2 skipped by design."
+    },
+    {
+      "command": "gitleaks dir . and privacy grep (main)",
+      "result": "passed",
+      "notes": "No leaks; no private paths or names."
+    },
+    {
+      "command": "CI for studio area tests",
+      "result": "not_run",
+      "notes": "CI runs only root checks until the areas merge (D23)."
+    },
+    {
+      "command": "Render of the long episode 1",
+      "result": "not_run",
+      "notes": "No approved words, no voice chosen; render time unmeasured."
+    },
+    {
+      "command": "shellcheck scripts/integration-dry-run.sh",
+      "result": "not_run",
+      "notes": "shellcheck not installed; bash -n passed and the script ran end to end."
+    }
+  ],
+  "blockers": [
+    "Fable design session f11a19f1 cannot start: model fable-5-2 refused; the owner restarts it with claude-fable-5-2.",
+    "Pushes: pushing any studio branch publishes drafts in a public repository; each needs the owner's go.",
+    "Merges: no area HANDOFF.md says ready; design's copies are stale; editorial's long script is uncommitted.",
+    "Voice, words and budget: the owner chooses from three trials, approves the words, sets a cap."
+  ],
+  "remainingWork": [
+    "Owner review of Loops 001 to 005.",
+    "Design regenerates cues.json; each area writes HANDOFF.md.",
+    "Fable session merges am/rattle-lab-studio-design locally and builds ep01-cinematic.",
+    "Add studio tests to CI on merge.",
+    "Measure render time on one scene."
+  ],
+  "recommendedNextSteps": [
+    "Owner restarts f11a19f1 with claude-fable-5-2.",
+    "Owner picks a voice from media's three trials and sets a cap (proposed 20,000 credits).",
+    "Owner keeps branches local until the long words are approved, then approves pushes or a merge in the order editorial, design, media."
+  ],
+  "reportedAt": "2026-12-20T01:00:00Z",
+  "submittedBy": "Claude Code (Claude Opus 5.5)",
+  "cost": {
+    "durationSeconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "usd": null
+  }
+}

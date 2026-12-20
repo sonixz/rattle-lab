@@ -1,6 +1,8 @@
 # Narration production · ElevenLabs v4 · pilot contract
 
 > Loop 004 · 2026-12-19 · Status: **planned**. No paid call has been made, and no audio exists. Every figure below is either read from a named official page on 2026-12-19, measured by the Loop0 `elevenlabs` expert (0.4.0, 2026-11-17 to 2026-11-19) on another project, or computed here from the editorial branch's files. Facts that only the account can settle are marked **account**.
+>
+> **Update, Loop 005 (2026-12-19):** the media session reached the account with a key (`am/rattle-lab-media-engineering`, commit `f23a12c`). It settled the **account** rows below: `eleven_v4` is listed for English text to speech, without alpha access, at 100,000 characters a request and a cost multiplier of 1. The plan is **Pro**, active, with about 995,000 credits. Three premade voices were tried on one 180-character line, at 82 credits each (0.456 credit a character, 246 in all, under the owner's 1,000 cap). Settings used: stability 0.40, similarity 0.75. The long episode's estimate is in [ep01-long.md](ep01-long.md#credit-estimate-for-the-long-narration).
 
 The owner decided on 2026-12-19 that the pilot uses no placeholder narration, and that it targets ElevenLabs v4 with no silent substitution of model. This document gathers what must be true before the first paid take. It also sets the contract that the editorial, narration and media work follow.
 

@@ -24,6 +24,7 @@ npm run check                     # everything above, as in CI
 node scripts/measure-perf.mjs URL --out evidence/perf/FILE.json   # load and scroll timings, desktop + throttled mobile
 node scripts/check-live.mjs URL   # every page and asset of a deployed copy
 bash scripts/preflight.sh [--json] [--out FILE]
+bash scripts/integration-dry-run.sh [--out FILE]   # merge studio branches in a temp worktree and run every check; changes no branch
 ```
 
 ## Conventions

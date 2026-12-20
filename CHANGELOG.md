@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Loop 005
+
+- Added `scripts/integration-dry-run.sh`: merges the studio branches in a temporary worktree from `main`, runs the root check, each area's tests, a drift check, gitleaks and a privacy scan, and changes no branch.
+- Added `docs/ep01-long.md`, the contract for the 10–12 minute episode 1, and `evidence/integration/2026-12-20-dry-run.md`.
+- Changed integration rules (dry-run gate, Fable area, push and merge blockers), narration facts measured on the account by media, decisions D21–D24.
+
 ### Loop 004
 
 - Added `docs/narration-production.md`: ElevenLabs v4 facts verified against official pages, credential status by presence only, voice audition procedure, v4 settings, episode 1 timing table, credit estimate, shared narration contract and gates (no paid call made).

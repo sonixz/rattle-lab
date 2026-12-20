@@ -10,12 +10,13 @@ flowchart LR
   l1["Loop 001: foundation, delivered for review"] --> l2["Loop 002: site live, build options, integration"]
   l2 --> l2b["Loop 003: short site, AnTT built, episode pilot plan"]
   l2b --> l2c["Loop 004: pilot narration plan, ElevenLabs v4, no spending"]
-  l2c --> l3["Next: first Rattle build, needs 32 GiB host"]
+  l2c --> l2d["Loop 005: studio contract and merge dry-run, long episode 1"]
+  l2d --> l3["Next: first Rattle build, needs 32 GiB host"]
   l3 --> l4["Later loops: labs 01 to 05 checked"]
   l4 --> l5["Later: labs 06 to 09"]
 ```
 
-_Scope: the next loops as proposed after Loop 002. Last reviewed: 2026-12-19._ Loops 001 to 004 are delivered and wait for the owner's acceptance. Studio work (design, editorial, media) runs in parallel on its own branches; see [integration](integration.md). Loop 003 is blocked until a host passes the preflight and the owner approves a multi-hour bootstrap. Order after Loop 003 may change with what the first build teaches.
+_Scope: the next loops as proposed after Loop 002. Last reviewed: 2026-12-19._ Loops 001 to 005 are delivered and wait for the owner's acceptance. Studio work (design, editorial, media) runs in parallel on its own branches; see [integration](integration.md). Loop 003 is blocked until a host passes the preflight and the owner approves a multi-hour bootstrap. Order after Loop 003 may change with what the first build teaches.
 
 | Loop  | Goal                                                                                    | Status                     | Depends on                                   |
 | ----- | --------------------------------------------------------------------------------------- | -------------------------- | -------------------------------------------- |
@@ -23,6 +24,7 @@ _Scope: the next loops as proposed after Loop 002. Last reviewed: 2026-12-19._ L
 | 002   | GitHub Pages live and checked; build options researched; integration rules              | delivered, awaiting review | — ([runbook](pages-runbook.md))              |
 | 003   | Short public site; AnTT-only build and first checks; 5-episode pilot plan               | delivered, awaiting review | —                                            |
 | 004   | Pilot narration readiness: ElevenLabs v4 verified, contract, estimate; no paid call     | delivered, awaiting review | —                                            |
+| 005   | Studio contract for a 10–12 minute episode 1; merge dry-run and evidence; no spending   | delivered, awaiting review | —                                            |
 | next  | Bootstrap the Rattle compiler on an adequate host; compile lab 01; record the verdict   | blocked                    | a host per [build options](build-options.md) |
 | next  | Episodes pilot: episode 1 through the three owner gates; nothing published              | planned                    | [narration gates](narration-production.md)   |
 | later | Labs 01–05 as working crates, each build accepted by the checker and recorded           | planned                    | the Rattle build                             |

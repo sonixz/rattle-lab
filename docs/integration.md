@@ -12,12 +12,13 @@ How parallel work lands on `main` without anyone's work being overwritten. Writt
 
 ## Who owns what
 
-| Area                                                     | Branch                              | Owns (writes freely)         | Its loops                 |
-| -------------------------------------------------------- | ----------------------------------- | ---------------------------- | ------------------------- |
-| Core lab: labs, docs, site, CI, project documents        | `main` (the integrator's session)   | everything outside `studio/` | `loops/NNN-*`             |
-| Studio design: tokens, slide and scene templates         | `am/rattle-lab-studio-design`       | `studio/design/`             | `studio/design/loops/`    |
-| Editorial and education: episodes, scene manifest schema | `am/rattle-lab-editorial-education` | `studio/editorial/`          | `studio/editorial/loops/` |
-| Media engineering: HTML-to-video pipeline                | `am/rattle-lab-media-engineering`   | `studio/media/`              | `studio/media/loops/`     |
+| Area                                                     | Branch                                  | Owns (writes freely)                                                                                  | Its loops                 |
+| -------------------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------- |
+| Core lab: labs, docs, site, CI, project documents        | `main` (the integrator's session)       | everything outside `studio/`                                                                          | `loops/NNN-*`             |
+| Studio design: tokens, slide and scene templates         | `am/rattle-lab-studio-design`           | `studio/design/`                                                                                      | `studio/design/loops/`    |
+| Editorial and education: episodes, scene manifest schema | `am/rattle-lab-editorial-education`     | `studio/editorial/`                                                                                   | `studio/editorial/loops/` |
+| Media engineering: HTML-to-video pipeline                | `am/rattle-lab-media-engineering`       | `studio/media/`                                                                                       | `studio/media/loops/`     |
+| Fable cinematic design: episode 1 long-format deck       | `am/rattle-ep01-fable-cinematic-design` | `studio/design/episodes/ep01-cinematic/` only; reuses the rest of `studio/design/` without editing it | its own folder's `loops/` |
 
 **Shared files** are changed only by the integrator, on request: `README.md`, `CHANGELOG.md`, `STATUS.md`, the project documents at the root, `package.json` and `package-lock.json`, `.github/`, lint and format configs, `public/`, `devlog/`, `loops/`. This is what keeps merges free of conflicts: when areas don't overlap, any merge order works.
 
@@ -39,6 +40,7 @@ The order only matters where one area uses another's output: a schema change in 
 
 The integrator runs these on the merge result, before pushing `main`:
 
+- [ ] `bash scripts/integration-dry-run.sh` passes from `main`: it merges the branches in order in a temporary worktree, runs the root check, each area's tests, a drift check of copied inputs, gitleaks and a privacy scan, and changes no branch ([last run](../evidence/integration/2026-12-20-dry-run.md)).
 - [ ] The branch's last CI run is green, and the handoff note gives the commit it describes.
 - [ ] The branch changes only its own folder: `git diff --name-only origin/main...BRANCH` lists nothing outside it, unless the handoff asked for it.
 - [ ] `npm run check` passes on the merge result. Prettier, markdownlint, the Mermaid checker and the link checker already cover `studio/**/*.md`.
@@ -70,15 +72,22 @@ The first joint work of the three areas is a pilot of 5 episodes, described in [
 - **In a shared file**, both sides are kept, and the integrator writes down what was combined in the merge commit message.
 - If a branch edited a shared file without asking, the integrator does not merge it. They report it in the branch's handoff note and in the loop report.
 
-## Where things stand (2026-12-19)
+## Where things stand (2026-12-19, evening)
 
-| Branch                              | Commits ahead of `main` | Pushed | Ready |
-| ----------------------------------- | ----------------------- | ------ | ----- |
-| `am/rattle-lab-studio-design`       | 0 (work not committed)  | no     | no    |
-| `am/rattle-lab-editorial-education` | 0 (work not committed)  | no     | no    |
-| `am/rattle-lab-media-engineering`   | 1 (its mission)         | no     | no    |
+| Branch                                  | Session    | Head                 | Ahead / behind `main` | Pushed | Handoff              | Ready                                                              |
+| --------------------------------------- | ---------- | -------------------- | --------------------- | ------ | -------------------- | ------------------------------------------------------------------ |
+| `am/rattle-lab-editorial-education`     | `1293ec9a` | `3074375`            | 3 / 2                 | no     | "Not ready to merge" | no: words not approved; long script in progress                    |
+| `am/rattle-lab-studio-design`           | `fd0d2d32` | `a2c3623`            | 2 / 7                 | no     | none                 | no: copies of editorial's files are stale (regenerate `cues.json`) |
+| `am/rattle-lab-media-engineering`       | `499b552f` | `f23a12c`            | 4 / 7                 | no     | none                 | no handoff yet                                                     |
+| `am/rattle-ep01-fable-cinematic-design` | `f11a19f1` | `2ac807f` (= `main`) | 0 / 0                 | no     | none                 | not started: the session's model is refused                        |
 
-Nothing has been merged yet. All three branches start from `cc566da`; `main` has moved ahead with Loop 002, and since the areas don't overlap, merging `origin/main` into each branch should be conflict-free.
+The [dry-run](../evidence/integration/2026-12-20-dry-run.md) merges the first three into `main` with no conflict, and every check passes except the stale copies. The long episode 1 has its own contract: [ep01-long.md](ep01-long.md).
+
+### Push and merge blockers
+
+- **Push:** the repository is public, so pushing a studio branch publishes its drafts, including unapproved narration. Each push needs the owner's go. Keeping branches local until the words are approved is recommended. Local merges between branches need no push.
+- **Merge:** each area must write its `HANDOFF.md` saying ready, then the owner gives the go. CI must also learn the area tests (proposed D23).
+- **Fable session:** the owner restarts it with the model `claude-fable-5-2`. Its brief forbids running on another model.
 
 ## Narration contract
 

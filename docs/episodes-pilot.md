@@ -40,6 +40,8 @@ _Scope: one pilot episode, from script to approved cut. Last reviewed: 2026-12-1
 | Media      | `am/rattle-lab-media-engineering`, `studio/media/`       | Captured frames, narration track, subtitles, the rendered file, checks      |
 | Core lab   | `main`                                                   | The evidence the episode cites, this plan, integration                      |
 
+Episode 1 is now a **10–12 minute** documentary of about 30 compositions (owner, 2026-12-19). Its contract between editorial, Fable design and media is [ep01-long.md](ep01-long.md).
+
 ## Rules for the pilot
 
 - **Every claim cites a source** in the claims table: an upstream file at the pinned commit, or a record in `evidence/`. If a claim has no source, it is cut.

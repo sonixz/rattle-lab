@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loop 005 — One studio, one longer first episode · Rattle Lab</title>
+    <meta
+      name="description"
+      content="Rattle Lab Loop 005: three studio branches share one contract for a 10 to 12 minute episode 1; a dry-run proves they merge and pass every test; push and merge blockers for the owner."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f4ec;
+        --fg: #142033;
+        --muted: #5b6678;
+        --accent: #a3410b;
+        --card: #ffffff;
+        --line: #d8d1bf;
+        --ok: #0d6b63;
+        --okbg: #d5f1ec;
+        --nr: #8a4b00;
+        --nrbg: #fff1c9;
+        --focus: #1d5fd1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1422;
+          --fg: #ebeef5;
+          --muted: #9aa5bb;
+          --accent: #ffb35c;
+          --card: #152036;
+          --line: #2a3750;
+          --ok: #6fe0d0;
+          --okbg: #0e3532;
+          --nr: #ffd27a;
+          --nrbg: #3a2e0c;
+          --focus: #8fb6ff;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          17px/1.65 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 36px 18px 80px;
+      }
+      h1,
+      h2 {
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 40px);
+        margin: 0 0 6px;
+      }
+      h2 {
+        font-size: 23px;
+        margin: 38px 0 10px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 6px;
+      }
+      a {
+        color: var(--fg);
+        text-decoration-color: var(--accent);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .lead {
+        color: var(--muted);
+        margin-top: 0;
+      }
+      .eyebrow {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 8px;
+      }
+      blockquote {
+        margin: 12px 0;
+        padding: 10px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--card);
+        border-radius: 0 8px 8px 0;
+      }
+      code {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 14px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 0 4px;
+        overflow-wrap: anywhere;
+      }
+      figure {
+        margin: 20px 0;
+      }
+      figure img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        display: block;
+      }
+      figure.phone img {
+        max-width: 300px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      figcaption {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 6px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+      }
+      td,
+      th {
+        border-bottom: 1px solid var(--line);
+        padding: 7px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .ok,
+      .bad,
+      .nr {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 1px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .ok {
+        color: var(--ok);
+        background: var(--okbg);
+      }
+      .bad {
+        color: #8a1c1c;
+        background: #fbe7e7;
+      }
+      .nr {
+        color: var(--nr);
+        background: var(--nrbg);
+      }
+      .nav {
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .entry {
+        display: block;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin: 16px 0;
+        color: inherit;
+        text-decoration: none;
+      }
+      .entry:hover {
+        border-color: var(--accent);
+      }
+      .entry small {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="nav"><a href="index.html">← Devlog</a> · <a href="../index.html">Rattle Lab</a></p>
+      <p class="eyebrow">Loop 005 · 2026-12-19</p>
+      <h1>One studio, one longer first episode</h1>
+      <p class="lead">
+        Episode 1 grows to a documentary of 10 to 12 minutes. Three sessions build it in parallel,
+        on three branches. This loop gave them one contract and proved, without touching any branch,
+        that their work fits together.
+      </p>
+
+      <h2>Why</h2>
+      <p>The owner's words that started this loop, quoted as said:</p>
+      <blockquote>
+        Coordinate expanded 10–12 minute episode with editorial 1293ec9a, Fable design f11a19f1 and
+        media 499b552f. Reconcile existing studio branches and contracts, prepare integration checks
+        and evidence; do not publish video or spend. Report any branch push approval or merge
+        blockers.
+      </blockquote>
+
+      <h2>What we did</h2>
+      <ul>
+        <li>
+          Read each session's state without writing to it. Editorial is writing the long script.
+          Media checked the ElevenLabs account and made three short voice trials (246 credits, under
+          the owner's cap). The Fable design session could not start: its model name is refused.
+        </li>
+        <li>
+          Wrote a dry-run script. It merges the studio branches into a temporary copy of
+          <code>main</code>, runs every test of every area, and removes the copy. No branch moves.
+        </li>
+        <li>
+          Wrote one contract for the long episode: who writes which file, how the new cinematic deck
+          lives beside the existing one without overwriting it, the timing, the voice and the
+          budget.
+        </li>
+        <li>
+          Estimated the voice: 1,400 to 1,600 words run 10.1 to 11.5 minutes; about 19,000 credits
+          at most with a retake of every scene, about 8,600 at the rate the account was charged.
+        </li>
+      </ul>
+
+      <h2>The dry-run, as run</h2>
+      <p>
+        <code>bash scripts/integration-dry-run.sh</code>, from <code>main</code> at
+        <code>2ac807f</code>:
+      </p>
+      <section
+        class="table-wrap"
+        tabindex="0"
+        aria-label="Checks run in Loop 005 (scrolls sideways)"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Check</th>
+              <th scope="col">Result</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>merge editorial, design, media into main (temporary worktree)</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>No conflict; every branch changes only its own folder.</td>
+            </tr>
+            <tr>
+              <td><code>npm run check on the merged tree</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>28 unit tests, 857 links, 48 browser tests passed, 2 skipped by design.</td>
+            </tr>
+            <tr>
+              <td><code>editorial tests and validator</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>31 of 31; episode 1 manifest valid.</td>
+            </tr>
+            <tr>
+              <td><code>media typecheck and tests</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>36 of 36.</td>
+            </tr>
+            <tr>
+              <td><code>design deck tests at 1920x1080</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>58 of 58, on design's own copies.</td>
+            </tr>
+            <tr>
+              <td><code>drift of design's copies of editorial's files</code></td>
+              <td><span class="bad">failed</span></td>
+              <td>
+                Three copies are draft 1, editorial is on draft 2; on draft 2 only the cue file is
+                stale (57 of 58).
+              </td>
+            </tr>
+            <tr>
+              <td><code>gitleaks, privacy scan, audio and video files</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>No leaks, no private strings, no media files.</td>
+            </tr>
+            <tr>
+              <td><code>CI for studio tests</code></td>
+              <td><span class="nr">not_run</span></td>
+              <td>CI runs only the root checks until the areas merge.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <h2>What blocks a push or a merge</h2>
+      <ul>
+        <li>
+          The repository is public, so pushing a studio branch publishes its drafts. Each push waits
+          for the owner.
+        </li>
+        <li>No area has written a handoff note saying it is ready to merge.</li>
+        <li>
+          The Fable design session needs a restart with the model <code>claude-fable-5-2</code>.
+        </li>
+        <li>The owner chooses the voice, approves the words and sets the budget.</li>
+      </ul>
+
+      <p class="nav">
+        Mission: <code>loops/005-mission.md</code> · Report: <code>loops/005-report.json</code>
+      </p>
+    </main>
+  </body>
+</html>

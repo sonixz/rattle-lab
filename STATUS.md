@@ -1,6 +1,6 @@
 # STATUS · Rattle Lab
 
-> Where the project stands, verified. Last updated: 2026-12-19 · Loop 004 delivered for review (Loops 001 to 003 still awaiting the owner's acceptance)
+> Where the project stands, verified. Last updated: 2026-12-19 · Loop 005 delivered for review (Loops 001 to 004 still awaiting the owner's acceptance)
 
 ## Summary
 
@@ -8,21 +8,22 @@ The educational foundation is in place: ten lab READMEs, docs, a static website 
 
 ## Verified state
 
-| Area                        | State                                                                                                                         | Evidence                                                                 |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Upstream pin                | `3237c1496bb7…`, 2026-12-17, Apache-2.0                                                                                       | [evidence/upstream-pin.md](evidence/upstream-pin.md)                     |
-| Preflight (maintainer host) | `not_ready`: memory 15.5 GiB (< 32), rustup missing, bazel missing (warn)                                                     | [evidence/preflight/](evidence/preflight/2026-12-19-maintainer-host.txt) |
-| Labs 00–09                  | written; lab 00 preflight measured; all builds and proof checks `not_run`                                                     | [labs/](labs/README.md)                                                  |
-| Website                     | 10 pages + devlog; short landing, 3 entry points; html-validate, links, Playwright desktop + mobile, axe                      | [loops/003-report.json](loops/003-report.json)                           |
-| Site performance            | load already fast before (about 11 KB, 0.7 s throttled phone); landing 621 → 244 words; timings unchanged                     | [evidence/perf/](evidence/perf/README.md)                                |
-| AnTT (checker) build        | built from source: about 22 min, 6.1 GiB peak under a 10 GiB cap; Russell fixture pair as expected                            | [evidence/antt/](evidence/antt/README.md)                                |
-| Episodes                    | 5-episode pilot planned; none produced or published                                                                           | [docs/episodes-pilot.md](docs/episodes-pilot.md)                         |
-| Narration                   | ElevenLabs `eleven_v4` decided; contract and estimate ready; blocked on a key, budget, voice and approved words; no take made | [docs/narration-production.md](docs/narration-production.md)             |
-| CI                          | first run green on GitHub (run 50520373505, commit 980736c), incl. gitleaks full-history scan                                 | `.github/workflows/ci.yml`                                               |
-| Pages                       | live at <https://sonixz.github.io/rattle-lab/>; deploys on push to `main`; live check passed 2026-12-19                       | [evidence/live/](evidence/live/2026-12-19-live-check.md)                 |
-| Build options               | sourced research; standard runners too small; paid options need owner approval; nothing provisioned                           | [docs/build-options.md](docs/build-options.md)                           |
-| Parallel work               | 3 branches (design, editorial, media) in `studio/`; none merged yet; rules proposed                                           | [docs/integration.md](docs/integration.md)                               |
-| Dev dependencies            | `npm audit`: 4 low-severity findings in dev-only tooling, none in anything shipped                                            | loop report                                                              |
+| Area                        | State                                                                                                                                     | Evidence                                                                 |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Upstream pin                | `3237c1496bb7…`, 2026-12-17, Apache-2.0                                                                                                   | [evidence/upstream-pin.md](evidence/upstream-pin.md)                     |
+| Preflight (maintainer host) | `not_ready`: memory 15.5 GiB (< 32), rustup missing, bazel missing (warn)                                                                 | [evidence/preflight/](evidence/preflight/2026-12-19-maintainer-host.txt) |
+| Labs 00–09                  | written; lab 00 preflight measured; all builds and proof checks `not_run`                                                                 | [labs/](labs/README.md)                                                  |
+| Website                     | 10 pages + devlog; short landing, 3 entry points; html-validate, links, Playwright desktop + mobile, axe                                  | [loops/003-report.json](loops/003-report.json)                           |
+| Site performance            | load already fast before (about 11 KB, 0.7 s throttled phone); landing 621 → 244 words; timings unchanged                                 | [evidence/perf/](evidence/perf/README.md)                                |
+| AnTT (checker) build        | built from source: about 22 min, 6.1 GiB peak under a 10 GiB cap; Russell fixture pair as expected                                        | [evidence/antt/](evidence/antt/README.md)                                |
+| Episodes                    | 5-episode pilot planned; episode 1 now 10–12 min; none produced or published                                                              | [docs/episodes-pilot.md](docs/episodes-pilot.md)                         |
+| Narration                   | `eleven_v4` confirmed on the account (Pro) by media; 3 voice trials made (246 credits); voice, words and budget wait for the owner        | [docs/narration-production.md](docs/narration-production.md)             |
+| Studio integration          | 3 branches merge cleanly with all tests passing in a dry-run; none pushed or handed off; Fable design session not started (model refused) | [evidence/integration/](evidence/integration/2026-12-20-dry-run.md)      |
+| CI                          | first run green on GitHub (run 50520373505, commit 980736c), incl. gitleaks full-history scan                                             | `.github/workflows/ci.yml`                                               |
+| Pages                       | live at <https://sonixz.github.io/rattle-lab/>; deploys on push to `main`; live check passed 2026-12-19                                   | [evidence/live/](evidence/live/2026-12-19-live-check.md)                 |
+| Build options               | sourced research; standard runners too small; paid options need owner approval; nothing provisioned                                       | [docs/build-options.md](docs/build-options.md)                           |
+| Parallel work               | 3 branches (design, editorial, media) in `studio/`; none merged yet; rules proposed                                                       | [docs/integration.md](docs/integration.md)                               |
+| Dev dependencies            | `npm audit`: 4 low-severity findings in dev-only tooling, none in anything shipped                                                        | loop report                                                              |
 
 ## Not done, and why
 
