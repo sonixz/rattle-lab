@@ -141,9 +141,9 @@
       "notes": "No leaks; only the dry-run script's own generic pattern."
     },
     {
-      "command": "CI on GitHub with the new experiment step",
-      "result": "not_run",
-      "notes": "Runs after the push; recorded in the follow-up commit."
+      "command": "GitHub Actions on dba46f6: CI run 50835965998 (with the EP02 experiment step), Pages run 50835965687; node scripts/check-live.mjs https://sonixz.github.io/rattle-lab/",
+      "result": "passed",
+      "notes": "CI success; on the runner, Python 3.12.3 and stable rustc 1.100.1 (not the host's nightly) gave identical outputs and all three mutations killed on the same cases. Pages success; 39 live URLs, 0 not 200; the lab note is served."
     }
   ],
   "blockers": [
