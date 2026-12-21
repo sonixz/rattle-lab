@@ -1,0 +1,17 @@
+diff --git a/labs/ep03-mcp/server/ep03_mcp_server.py b/labs/ep03-mcp/server/ep03_mcp_server.py
+index c920ce1..36ff9b8 100644
+--- a/labs/ep03-mcp/server/ep03_mcp_server.py
++++ b/labs/ep03-mcp/server/ep03_mcp_server.py
+@@ -239,6 +239,12 @@ REASON_WORDS = {
+         "(it must start with '/', with no empty, '.' or '..' segment and no backslash)"
+     ),
+     "invalid-action": "the action is not read, write or delete",
++    # Reasons the EP04 adapter gives when it, not the engine, decides (always deny).
++    "request-invalid": "the EP04 adapter refused the request before asking the engine",
++    "engine-unavailable": "no decision engine could be started, so nothing is allowed",
++    "engine-timeout": "the decision engine did not answer in time, so nothing is allowed",
++    "engine-crashed": "the decision engine failed, so nothing is allowed",
++    "engine-invalid-output": "the decision engine's answer broke the contract, so nothing is allowed",
+     "unauthenticated": (
+         "the server has no known identity for this caller "
+         f"({TOKEN_VARIABLE} is missing or matches no principal)"

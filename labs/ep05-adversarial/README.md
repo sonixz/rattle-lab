@@ -4,15 +4,15 @@
 
 Episode 5 asks where a guarantee stops. This lab answers for the code that exists: an attacker who controls the request, an engine that misbehaves or lies, and a caller whose storage does not compare paths the way the rule does. Each attack has an expected outcome; the suite is checked against weakened copies of the adapter, so it is known to catch what it claims to.
 
-| Check                                                                                               | Status                                                                                                           |
-| --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| 48 hostile engine behaviours, each denied with its reason, within the timeout                       | **measured**, [evidence](../../evidence/ep05/2026-12-21-run.md)                                                  |
-| No inherited environment, working directory `/`, no process left after timeout                      | **measured**, same evidence                                                                                      |
-| 42 hostile requests through adapter and reference engine                                            | **measured**, same evidence                                                                                      |
-| 4,000 seeded mutations of an engine answer: none forges an allow                                    | **measured**, same evidence                                                                                      |
-| 12 weakened adapters (mutants): 11 make the suite fail; A12 is equivalent and survives, as recorded | **measured**, same evidence, [record](../../evidence/ep05/2026-12-21-adapter-mutations.json)                     |
-| 26 attacks on EP03's MCP server                                                                     | `not_run`: prepared in [`vectors/ep03-mcp-calls.json`](vectors/ep03-mcp-calls.json); the server is not on `main` |
-| Any attack on a Rattle engine                                                                       | `not_run`: none exists                                                                                           |
+| Check                                                                                               | Status                                                                                                                                                                                                                   |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 48 hostile engine behaviours, each denied with its reason, within the timeout                       | **measured**, [evidence](../../evidence/ep05/2026-12-21-run.md)                                                                                                                                                          |
+| No inherited environment, working directory `/`, no process left after timeout                      | **measured**, same evidence                                                                                                                                                                                              |
+| 42 hostile requests through adapter and reference engine                                            | **measured**, same evidence                                                                                                                                                                                              |
+| 4,000 seeded mutations of an engine answer: none forges an allow                                    | **measured**, same evidence                                                                                                                                                                                              |
+| 12 weakened adapters (mutants): 11 make the suite fail; A12 is equivalent and survives, as recorded | **measured**, same evidence, [record](../../evidence/ep05/2026-12-21-adapter-mutations.json)                                                                                                                             |
+| 27 attacks on EP03's committed MCP server (`7c1e3de`), read only from git                           | **measured**, [results](../../evidence/ep05/2026-12-21-ep03-attacks.md): 26 of 27 hold on a case-sensitive disk, 25 of 27 on `/mnt/c` (m08 = F1, m27 = F3); 27 of 27 with [proposals](proposals/ep03/README.md) P1 to P3 |
+| Any attack on a Rattle engine                                                                       | `not_run`: none exists                                                                                                                                                                                                   |
 
 ## Threat model
 
@@ -35,7 +35,9 @@ Established by a test that passes today. None is a bug in the adapter; each is a
 | F2  | The rule decides on the literal string. `/public/%2e%2e/projects/alpha/secrets/key` is allowed by rule 1; a caller that percent-decodes after deciding reads a path the rule refuses.                                                                                                                           | `test_f2_…`, vectors r41, r42   |
 | F3  | EP02's engine on its own accepts control characters inside a segment (`/public/a\nb` is allowed by rule 1). The adapter refuses them before any engine runs, so through EP04 it is denied.                                                                                                                      | `test_f3_…`, vector r08         |
 
-Question for EP03 (Q1): listing `/projects` as `bob` is allowed and shows the name `alpha`, a folder he may not read. Is a name a leak? Prepared as call m15.
+Question Q1 (listing `/projects` as `bob` shows `alpha`?) is answered by EP03's design: its `list_dir` hides entries the caller may not read; call m15 shows `beta` only.
+
+On EP03's committed server, F1 is not hypothetical: on `/mnt/c`, `bob` read the content of `/projects/alpha/plan.md` through `/projects/ALPHA/plan.md` (call m08). F3 lets a writer create a file name holding a newline (m27). Fixes are proposed, not applied: [proposals/ep03](proposals/ep03/README.md).
 
 ## Run
 
@@ -51,7 +53,12 @@ From the repository root: `node scripts/check-episode-labs.mjs --run --only ep05
 
 ### For EP03
 
-[`vectors/ep03-mcp-calls.json`](vectors/ep03-mcp-calls.json) holds 26 tool calls for EP03's server (`list_dir`, `read_file`, `write_file`, `delete_file`, test tokens `ep03-test-token-<principal>`): identity, traversal, symbolic links, a check-then-use race, listing, limits, types, a hostile or missing engine behind EP04, and logs. They are written against the tool names in fd0d2d32's working tree on 2026-12-21 and have **not been run**. EP03 owns its tests; these are offered, not imposed.
+[`vectors/ep03-mcp-calls.json`](vectors/ep03-mcp-calls.json) holds 27 tool calls for EP03's server (`list_dir`, `read_file`, `write_file`, `delete_file`, test tokens `ep03-test-token-<principal>`): identity, traversal, symbolic links, a check-then-use race, listing, limits, types, a hostile or missing engine behind EP04, and logs. [`tools/run_ep03_attacks.py`](tools/run_ep03_attacks.py) runs them against EP03's **committed** server, read only: it takes the server from git (`git archive`), copies the sandbox fixture for each call under `--sandbox-parent`, and can apply a proposed patch to the scratch copy (`--patch`). Calls m24 and m25 put the EP04 adapter in front of the server's engine with [`tools/ep03_with_adapter.py`](tools/ep03_with_adapter.py), which imports the server and rebinds `authz.decide` in its own process. EP03 is not on `main`, so this runner is not part of the lab's `test` command.
+
+```sh
+python3 -I tools/run_ep03_attacks.py --out OUT.json                           # temporary folder (case-sensitive here)
+python3 -I tools/run_ep03_attacks.py --sandbox-parent /mnt/c/FOLDER --out OUT.json   # case-insensitive disk
+```
 
 ## Limits
 

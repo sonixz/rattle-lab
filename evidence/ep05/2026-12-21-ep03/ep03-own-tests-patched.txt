@@ -1,0 +1,7 @@
+$ git archive 7c1e3de labs/ep03-mcp experiments/ep02-file-authz | tar -x -C SCRATCH
+$ cd SCRATCH && git apply ep03-p1-exact-names.diff ep03-p2-control-characters.diff ep03-p3-adapter-reasons.diff
+$ cd labs/ep03-mcp && python3 -m unittest discover -s tests
+Ran 30 tests in 3.306s
+
+OK
+exit 0

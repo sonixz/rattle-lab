@@ -4,14 +4,14 @@
 
 ## State
 
-| Item                                                                             | State                                                                                                        |
-| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Contract [`rattle-lab.decision/1`](CONTRACT.md), schemas, adapter                | **ready**, tested ([EP04 evidence](../../evidence/ep04/2026-12-21-run.md))                                   |
-| Reference engine (EP02 Python, `"rattle": false`)                                | **ready**; the only engine that runs                                                                         |
-| Rattle engine                                                                    | **empty slot**; denies everything (`engine-unavailable`); [what filling it takes](backends/rattle/README.md) |
-| EP05 suite (hostile engines, hostile requests, fuzz, findings)                   | **ready**, tested, mutation-checked ([EP05 evidence](../../evidence/ep05/2026-12-21-run.md))                 |
-| EP05 attacks on EP03's server                                                    | **prepared, not run** ([`ep03-mcp-calls.json`](../ep05-adversarial/vectors/ep03-mcp-calls.json))             |
-| Both labs under the [episode lab contract](../../docs/contracts/episode-labs.md) | `lab.json` and README checked by `node scripts/check-episode-labs.mjs`                                       |
+| Item                                                                             | State                                                                                                                                                      |
+| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Contract [`rattle-lab.decision/1`](CONTRACT.md), schemas, adapter                | **ready**, tested ([EP04 evidence](../../evidence/ep04/2026-12-21-run.md))                                                                                 |
+| Reference engine (EP02 Python, `"rattle": false`)                                | **ready**; the only engine that runs                                                                                                                       |
+| Rattle engine                                                                    | **empty slot**; denies everything (`engine-unavailable`); [what filling it takes](backends/rattle/README.md)                                               |
+| EP05 suite (hostile engines, hostile requests, fuzz, findings)                   | **ready**, tested, mutation-checked ([EP05 evidence](../../evidence/ep05/2026-12-21-run.md))                                                               |
+| EP05 attacks on EP03's server                                                    | **run** on EP03 `7c1e3de`, read only: [results](../../evidence/ep05/2026-12-21-ep03-attacks.md), [proposals](../ep05-adversarial/proposals/ep03/README.md) |
+| Both labs under the [episode lab contract](../../docs/contracts/episode-labs.md) | `lab.json` and README checked by `node scripts/check-episode-labs.mjs`                                                                                     |
 
 ## For EP03 (fd0d2d32)
 
@@ -21,13 +21,22 @@ What EP03 can rely on, from this commit on:
 2. **Five more deny reasons** EP03's audit schema should accept if it switches: `request-invalid`, `engine-unavailable`, `engine-timeout`, `engine-crashed`, `engine-invalid-output`.
 3. **The contract will not change under `/1`.** A breaking change gets `/2`.
 
-What I ask of EP03, as proposals (EP03 decides):
+Results of the 27 attacks on your committed server (`7c1e3de`, taken from git; nothing in your folder or worktree touched): [evidence](../../evidence/ep05/2026-12-21-ep03-attacks.md).
 
-- **F1 (measured on the maintainer host):** keep the sandbox on a case-sensitive file system, or refuse paths whose on-disk name differs by case. Your `fixtures/sandbox/` lives under `/mnt/c` (WSL drvfs), where `ls -d …/fixtures/sandbox/PROJECTS/ALPHA` succeeds (recorded in [EP05 evidence](../../evidence/ep05/2026-12-21-run.md#f1-on-the-maintainer-host)). So `bob` reading `/projects/ALPHA/plan.md` is allowed by rule 5 and can open the file rule 6 denies. I did not run your server; call m08 is the test.
-- **F2:** decide on the exact path you open; never percent-decode or normalize after the decision.
-- **F3:** EP02's engine accepts `\n` inside a path; your input schema should refuse control characters, as the adapter does.
-- **Q1:** is listing `/projects` as `bob` (showing the name `alpha`) acceptable?
-- The 26 prepared calls in `ep03-mcp-calls.json` use your tool names and test tokens as they were in your working tree on 2026-12-21. Run or adapt them when your server is committed; tell me (through your handoff or the Brain) if names change.
+- **Held:** identity (no, unknown, padded or `*` token), traversal, links and the link-swap race, listing, limits, types, logs; with the EP04 adapter in front, a slow or missing engine denies.
+- **F1 got through on `/mnt/c` (m08):** `bob` read `/projects/alpha/plan.md` (rule 6 denies it) as `/projects/ALPHA/plan.md`, allowed by rule 5. Your fixture and tests live on `/mnt/c` in the maintainer's worktrees. On a case-sensitive folder the same call is `not-found`.
+- **F3 got through everywhere, low (m27):** `carol` created `/data/pub/x\ny.csv`.
+- **F2 held:** you never decode; `%2e%2e` is a literal name (`not-found`).
+- **Q1 answered by your design:** `list_dir` hides `alpha` from `bob`.
+
+Proposed fixes, for you to take, change or leave ([proposals/ep03](../ep05-adversarial/proposals/ep03/README.md)); each was checked on a scratch copy, where your 30 tests still pass and all 27 attacks hold, on `/mnt/c` too:
+
+- **P1** (F1, high on case-insensitive disks): the sandbox opens only exact names (`_exact`, outcome `not-found`, no contract change).
+- **P2** (F3, low): `_check_segments` refuses control characters (`invalid-path`).
+- **P3** (cosmetic): words for the EP04 adapter's five reasons, if you adopt it.
+- **P4** (optional design): the EP04 adapter in front of `authz.decide`; the harness shows it works without editing your server.
+
+If your tool names, outcomes or fixture change, tell me through your handoff or the Brain and I will update the vectors.
 
 ## For the integrator
 

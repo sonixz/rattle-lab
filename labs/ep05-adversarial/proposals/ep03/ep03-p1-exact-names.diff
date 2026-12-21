@@ -1,0 +1,63 @@
+diff --git a/labs/ep03-mcp/server/sandbox.py b/labs/ep03-mcp/server/sandbox.py
+index 05b496c..3fde3cb 100644
+--- a/labs/ep03-mcp/server/sandbox.py
++++ b/labs/ep03-mcp/server/sandbox.py
+@@ -56,6 +56,26 @@ def _is_link(dir_fd, name):
+         return False
+ 
+ 
++def _exact(dir_fd, name, path):
++    """Refuse a name that the file system resolves but does not hold byte for byte.
++
++    On a case-insensitive file system (a Windows drive under WSL, macOS by default),
++    /projects/ALPHA opens /projects/alpha, which the policy may deny: the policy compares
++    exact strings, so the sandbox opens only exact names (EP05 finding F1).
++    """
++    try:
++        names = os.listdir(dir_fd)
++    except OSError as error:
++        raise _from_oserror(error, path) from None
++    if name in names:
++        return
++    try:
++        os.stat(name, dir_fd=dir_fd, follow_symlinks=False)
++    except OSError:
++        return  # really absent: the caller reports not-found, or creates it
++    raise SandboxError("not-found", f"{path} does not exist under that exact name")
++
++
+ def _sha256(data):
+     return hashlib.sha256(data).hexdigest()
+ 
+@@ -96,6 +116,7 @@ class Sandbox:
+         fd = os.open(self.root, _DIR_FLAGS)
+         try:
+             for segment in segments:
++                _exact(fd, segment, path)
+                 try:
+                     child = os.open(segment, _DIR_FLAGS, dir_fd=fd)
+                 except OSError as error:
+@@ -144,6 +165,7 @@ class Sandbox:
+         self._check_segments(segments, path)
+         parent = self._open_dir(segments[:-1], path)
+         try:
++            _exact(parent, segments[-1], path)
+             try:
+                 fd = os.open(segments[-1], _FILE_FLAGS, dir_fd=parent)
+             except OSError as error:
+@@ -192,6 +214,7 @@ class Sandbox:
+             raise
+         name = segments[-1]
+         try:
++            _exact(parent, name, path)
+             created = True
+             try:
+                 info = os.stat(name, dir_fd=parent, follow_symlinks=False)
+@@ -234,6 +257,7 @@ class Sandbox:
+         self._check_segments(segments, path)
+         parent = self._open_dir(segments[:-1], path)
+         try:
++            _exact(parent, segments[-1], path)
+             info = self._lstat(parent, segments[-1], path)
+             if stat.S_ISLNK(info.st_mode):
+                 raise SandboxError("symlink-refused", f"{path} is a symbolic link")
