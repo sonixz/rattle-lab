@@ -28,11 +28,9 @@
         </button>
         <nav id="site-nav" class="site-nav" aria-label="Main">
           <ul>
-            <li><a href="experiments.html">Experiments</a></li>
-            <li><a href="watch.html">Watch</a></li>
-            <li><a href="learn.html">Learn</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="https://github.com/sonixz/rattle-lab">GitHub</a></li>
+            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li><a href="episodes.html">Episodes</a></li>
+            <li><a href="blog/index.html">Blog</a></li>
           </ul>
         </nav>
       </div>
@@ -54,24 +52,22 @@
 
       <div class="wrap">
         <nav class="doors" aria-label="Start here">
-          <a class="door" href="experiments.html">
+          <a class="door" href="episodes.html">
             <span class="door-kicker">01</span>
-            <span class="door-title">Experiments</span>
-            <span class="door-text">What we ran, with the raw output. Failures included.</span>
+            <span class="door-title">Episodes</span>
+            <span class="door-text"
+              >Five short films, one question. What each covers, and where it stands.</span
+            >
           </a>
-          <a class="door" href="watch.html">
+          <a class="door" href="blog/index.html">
             <span class="door-kicker">02</span>
-            <span class="door-title">Watch</span>
-            <span class="door-text"
-              >Short episodes about the lab. In production, none published yet.</span
-            >
+            <span class="door-title">Blog</span>
+            <span class="door-text">Experiments we ran, written up with their raw output.</span>
           </a>
-          <a class="door" href="learn.html">
+          <a class="door" href="https://github.com/sonixz/rattle-lab">
             <span class="door-kicker">03</span>
-            <span class="door-title">Learn</span>
-            <span class="door-text"
-              >Ten labs, from the toolchain to proofs and an agent experiment.</span
-            >
+            <span class="door-title">Code</span>
+            <span class="door-text">Every experiment in the repository, ready to run again.</span>
           </a>
         </nav>
 
@@ -83,10 +79,10 @@
             checker, not a reviewer's patience, decides what is correct.
           </p>
           <p>
-            That is the promise of tools like <strong>Rattle</strong>, a Rust-like language whose
-            programs carry machine-checked proofs, and <strong>AnTT</strong>, the proof assistant
-            behind it. Whether it holds today, on ordinary hardware, is what we test here, in the
-            open. <a href="about.html">More about the lab</a>
+            That is the promise of <strong>Rattle</strong>, a Rust-like language whose programs
+            carry machine-checked proofs, and <strong>AnTT</strong>, the proof checker behind it.
+            Whether it holds today, on ordinary hardware, is what we test, in the open, for software
+            architects and the people who orchestrate AI agents.
           </p>
         </section>
 
@@ -94,23 +90,15 @@
           <h2 id="ledger">Proven so far, and not yet</h2>
           <div class="ledger">
             <div>
-              <h3>Recorded</h3>
+              <h3>Measured</h3>
               <ul>
                 <li>
-                  <span class="status measured">measured</span> Upstream pinned at
-                  <code>3237c14</code>, licence read
+                  <span class="status measured">measured</span> One access rule in Python and Rust:
+                  same answers, same bugs caught by the same tests
                 </li>
                 <li>
-                  <span class="status measured">measured</span> Our machine checked: too small for
-                  the full build
-                </li>
-                <li>
-                  <span class="status measured">measured</span> The AnTT proof checker built on our
-                  machine; it accepts a sound proof and refuses a paradox
-                </li>
-                <li>
-                  <span class="status measured">measured</span> This site tested live on desktop and
-                  phone
+                  <span class="status measured">measured</span> AnTT proves a model of that rule and
+                  refuses the broken one
                 </li>
               </ul>
             </div>
@@ -118,10 +106,9 @@
               <h3>Not yet</h3>
               <ul>
                 <li>
-                  <span class="status blocked">blocked</span> The Rattle compiler build (needs 32
-                  GiB)
+                  <span class="status blocked">blocked</span> Any Rattle program: the compiler build
+                  needs 32 GiB
                 </li>
-                <li><span class="status not-run">not_run</span> Any Rattle program checked here</li>
                 <li>
                   <span class="status planned">planned</span> An agent writing proofs, judged by the
                   checker
@@ -129,7 +116,6 @@
               </ul>
             </div>
           </div>
-          <p><a href="evidence.html">Every claim and its evidence</a></p>
         </section>
       </div>
     </main>
@@ -144,22 +130,19 @@
           </p>
         </section>
         <section>
-          <h2>Start here</h2>
+          <h2>Site</h2>
           <ul>
-            <li><a href="experiments.html">Experiments</a></li>
-            <li><a href="watch.html">Watch</a></li>
-            <li><a href="learn.html">Learn</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="episodes.html">Episodes</a></li>
+            <li><a href="blog/index.html">Blog</a></li>
           </ul>
         </section>
         <section>
-          <h2>Go deeper</h2>
+          <h2>Reference</h2>
           <ul>
+            <li><a href="learn.html">Ten labs</a></li>
             <li><a href="concepts.html">Concepts &amp; glossary</a></li>
-            <li><a href="evidence.html">Evidence board</a></li>
-            <li><a href="research.html">Method &amp; sources</a></li>
-            <li><a href="roadmap.html">Roadmap</a></li>
-            <li><a href="devlog/index.html">Devlog</a></li>
-            <li><a href="blog/index.html">Lab notes</a></li>
+            <li><a href="about.html">About the lab</a></li>
           </ul>
         </section>
         <section>

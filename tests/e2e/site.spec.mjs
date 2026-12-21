@@ -8,6 +8,7 @@ const BASE = (process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:4173/").repla
 
 const PAGES = [
   "index.html",
+  "episodes.html",
   "experiments.html",
   "watch.html",
   "about.html",
@@ -65,10 +66,7 @@ for (const url of PAGES) {
 
 test("a newcomer goes from the home page to a lab's objectives", async ({ page, isMobile }) => {
   await page.goto("index.html");
-  await page
-    .getByRole("navigation", { name: "Start here" })
-    .getByRole("link", { name: /Learn/ })
-    .click();
+  await page.locator("footer").getByRole("link", { name: "Ten labs" }).click();
   await expect(page).toHaveURL(/learn\.html$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Ten labs/);
   // Progressive disclosure: the detail is one click away.
@@ -95,14 +93,16 @@ test("a newcomer goes from the home page to a lab's objectives", async ({ page, 
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await page
       .getByRole("navigation", { name: "Main" })
-      .getByRole("link", { name: "Experiments" })
+      .getByRole("link", { name: "Blog" })
       .click();
   } else {
     await page
       .getByRole("navigation", { name: "Main" })
-      .getByRole("link", { name: "Experiments" })
+      .getByRole("link", { name: "Blog" })
       .click();
   }
+  await expect(page).toHaveURL(/blog\/index\.html$/);
+  await page.getByRole("link", { name: "experiment records" }).click();
   await expect(page).toHaveURL(/experiments\.html$/);
   await expect(
     page.getByRole("heading", { level: 2, name: /Can this machine build Rattle/ }),
@@ -162,7 +162,7 @@ test("keyboard: skip link first, then visible focus in the navigation", async ({
   await page.keyboard.press("Tab"); // brand
   await page.keyboard.press("Tab"); // first nav link
   const focused = page.locator(":focus");
-  await expect(focused).toHaveText("Experiments");
+  await expect(focused).toHaveText("Home");
   const outline = await focused.evaluate((el) => getComputedStyle(el).outlineStyle);
   expect(outline).not.toBe("none");
 });
@@ -212,9 +212,9 @@ test("the landing is short and offers exactly three ways in", async ({ page }) =
   await page.goto("index.html");
   const doors = page.getByRole("navigation", { name: "Start here" }).getByRole("link");
   await expect(doors).toHaveCount(3);
-  await expect(doors.nth(0)).toContainText("Experiments");
-  await expect(doors.nth(1)).toContainText("Watch");
-  await expect(doors.nth(2)).toContainText("Learn");
+  await expect(doors.nth(0)).toContainText("Episodes");
+  await expect(doors.nth(1)).toContainText("Blog");
+  await expect(doors.nth(2)).toContainText("Code");
   // The headline and the first way in show without scrolling, on desktop and phone.
   await expect(page.locator("h1")).toBeInViewport();
   await expect(doors.nth(0)).toBeInViewport();
@@ -230,4 +230,46 @@ test("the Watch page says plainly that nothing is published", async ({ page }) =
   await expect(page.locator(".lede")).toContainText("No episode is published yet.");
   // No embedded players and no requests to video sites.
   await expect(page.locator("iframe, video")).toHaveCount(0);
+});
+
+test("every page offers the same three-item navigation, and internal notes stay out of it", async ({
+  page,
+}) => {
+  for (const path of PAGES.filter((p) => !p.startsWith("devlog/"))) {
+    await page.goto(path);
+    const links = page.locator("#site-nav a"); // hidden behind Menu on phones
+    await expect(links, path).toHaveText(["Home", "Episodes", "Blog"]);
+    const footer = page.locator("footer");
+    await expect(
+      footer.getByRole("link", { name: /Devlog|Roadmap|Evidence|Decisions/ }),
+      path,
+    ).toHaveCount(0);
+  }
+});
+
+test("the Episodes page lists five episodes with a plain status, none published", async ({
+  page,
+}) => {
+  await page.goto("episodes.html");
+  const items = page.locator("ol.runs > li");
+  await expect(items).toHaveCount(5);
+  for (let i = 0; i < 5; i++) await expect(items.nth(i).locator(".status")).toHaveCount(1);
+  await expect(page.locator(".lede")).toContainText("None is published yet");
+  await expect(page.locator("iframe, video, audio")).toHaveCount(0);
+  await page.getByRole("link", { name: "Read the experiment's lab note" }).click();
+  await expect(page).toHaveURL(/blog\/2026-12-21-one-rule-three-checks\.html$/);
+});
+
+test("internal pages are kept and still reachable from About", async ({ page }) => {
+  await page.goto("about.html");
+  for (const [name, url] of [
+    ["Devlog", /devlog\/index\.html$/],
+    ["Loop roadmap", /roadmap\.html$/],
+    ["Evidence board", /evidence\.html$/],
+    ["The first pilot plan", /watch\.html$/],
+  ]) {
+    await page.goto("about.html");
+    await page.locator("main").getByRole("link", { name, exact: true }).click();
+    await expect(page).toHaveURL(url);
+  }
 });

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Episodes · Rattle Lab</title>
+    <meta
+      name="description"
+      content="Rattle Lab's episodes, in order: what each one asks, what it rests on, and where it stands. Nothing is published before the owner has watched it."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script type="module" src="assets/js/site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html">
+          <img src="assets/img/mark.svg" alt="" width="34" height="34" />
+          Rattle Lab <small>v0.1</small>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          Menu
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="episodes.html" aria-current="page">Episodes</a></li>
+            <li><a href="blog/index.html">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-head">
+        <div class="wrap">
+          <p class="eyebrow">Episodes</p>
+          <h1>Five episodes, one question</h1>
+          <p class="lede">
+            When an agent writes the code, who checks it? Each episode answers one part with
+            something the lab really ran. <strong>None is published yet:</strong> an episode goes
+            out only after the owner has watched and approved it.
+          </p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <h2 id="series">The series, in order</h2>
+        <ol class="runs">
+          <li class="run">
+            <div class="run-head">
+              <h3>1 · The Spec Sheet and the Inspector</h3>
+              <span class="status outlined">in review</span>
+            </div>
+            <p>
+              Tests, reviews and proofs: what each one can promise. A film exists and waits for the
+              owner; it is not published. Its words were written for an earlier audience and may be
+              revised.
+            </p>
+          </li>
+          <li class="run">
+            <div class="run-head">
+              <h3>2 · One rule, three checks</h3>
+              <span class="status outlined">in production</span>
+            </div>
+            <p>
+              The same access rule in Python and Rust, broken the same way, and a proof checker that
+              refuses the broken rule. The experiment is done and measured; the script and the
+              slides are being made.
+            </p>
+            <p class="run-links">
+              <a href="blog/2026-12-21-one-rule-three-checks.html"
+                >Read the experiment's lab note</a
+              >
+            </p>
+          </li>
+          <li class="run">
+            <div class="run-head">
+              <h3>3 · Agents and their tools (MCP)</h3>
+              <span class="status planned">started</span>
+            </div>
+            <p>
+              What an agent can reach through the Model Context Protocol, and what can be checked.
+            </p>
+          </li>
+          <li class="run">
+            <div class="run-head">
+              <h3>4 · Putting the pieces together</h3>
+              <span class="status planned">started</span>
+            </div>
+            <p>Integration: checked parts in one system, and what the whole still trusts.</p>
+          </li>
+          <li class="run">
+            <div class="run-head">
+              <h3>5 · Trying to break it</h3>
+              <span class="status planned">started</span>
+            </div>
+            <p>Adversarial cases: what an agent, or an attacker, tries against the checks.</p>
+          </li>
+        </ol>
+
+        <h2 id="limits">What the series does not claim yet</h2>
+        <p>
+          No Rattle program has been compiled here: building Rattle's compiler needs 32 GiB of
+          memory, more than the lab's machine has. Proofs so far are about models of the rules,
+          checked by AnTT, Rattle's proof checker.
+        </p>
+        <p>
+          Titles of episodes 3 to 5 are working titles until the scripts are written. Each episode
+          is built from a lab in the
+          <a href="https://github.com/sonixz/rattle-lab">repository</a> that anyone can run.
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <section>
+          <h2>Rattle Lab</h2>
+          <p>
+            An independent lab, not affiliated with Anthropic. Original content under the Apache
+            License 2.0. No tracking, no cookies, no external requests.
+          </p>
+        </section>
+        <section>
+          <h2>Site</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="episodes.html">Episodes</a></li>
+            <li><a href="blog/index.html">Blog</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Reference</h2>
+          <ul>
+            <li><a href="learn.html">Ten labs</a></li>
+            <li><a href="concepts.html">Concepts &amp; glossary</a></li>
+            <li><a href="about.html">About the lab</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Source</h2>
+          <ul>
+            <li><a href="https://github.com/sonixz/rattle-lab">Lab repository</a></li>
+            <li><a href="https://github.com/anthropics/rattle">Upstream Rattle</a></li>
+          </ul>
+        </section>
+      </div>
+    </footer>
+  </body>
+</html>

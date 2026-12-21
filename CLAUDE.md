@@ -34,8 +34,8 @@ bash scripts/integration-dry-run.sh [--out FILE] [--frozen DIR]   # merge studio
 - Code snippets are either quoted from upstream (file named) or labelled "sketch, not compiled or checked".
 - Links to upstream use the pinned revision.
 - Lab READMEs are the source of truth; `public/learn.html` summarises them. Update both.
-- Pages share a duplicated header and footer: change navigation on every page. Main navigation: Experiments, Watch, Learn, About.
-- The landing page stays short (under 350 words, checked by a browser test): a question, three entry points, why, proven vs not yet. Detail goes one click deeper (sub-pages, `<details>`), and the rich docs stay in the repository.
+- Pages share a duplicated header and footer: change navigation on every page. Main navigation: Home, Episodes, Blog (owner, 2026-12-21). Internal records (devlog, decisions, reports, loop roadmap, evidence board) stay in the repository and are linked from About, never from the main navigation or footer.
+- The landing page stays short (under 350 words, checked by a browser test): a question, three entry points (Episodes, Blog, Code), why, proven vs not yet. Detail goes one click deeper (sub-pages, `<details>`), and the rich docs stay in the repository.
 - No speed claim without a before/after run of `node scripts/measure-perf.mjs` recorded in `evidence/perf/`.
 - Never commit secrets, user names, home paths or private session content. Never change remote repository settings or deploy without the owner's approval.
 - Do not start a Rattle bootstrap without a passing preflight and the owner's approval.
