@@ -1,0 +1,112 @@
+kernel: new
+kernel: proved
+checked: 66 items
+native extensions enabled: none; items that took an answer from native code: 0
+
+-- built in
+data "Prim.Id" {ℓ} (A : Type ℓ) (a : A) : A → Type ℓ where
+  "Prim.refl" : "Prim.Id" {ℓ} A a a
+
+symbol "authz.@{decide}" ≤ ⊤
+
+data "authz.Decision" : Type 0 where
+  "authz.permit" : "authz.Decision"
+  "authz.refuse" : "authz.Decision"
+
+data "authz.Effect" : Type 0 where
+  "authz.allow" : "authz.Effect"
+  "authz.deny" : "authz.Effect"
+
+data "authz.Effects" : Type 0 where
+  "authz.none" : "authz.Effects"
+  "authz.more" : "authz.Effect" → "authz.Effects" → "authz.Effects"
+
+data "authz.Has" : "authz.Effect" → "authz.Effects" → Type 0 where
+  "authz.here" : (e : "authz.Effect") → (rest : "authz.Effects") → "authz.Has" e ("authz.more" e rest)
+  "authz.there" : (e : "authz.Effect") → (f : "authz.Effect") → (rest : "authz.Effects") → "authz.Has" e rest → "authz.Has" e ("authz.more" f rest)
+
+symbol "authz.@{no_deny_left}" ≤ ⊤
+
+"authz.no_deny_left.@unfolding" : "authz.Effects" → "authz.Decision"
+"authz.no_deny_left.@unfolding" = let "no_deny_left.@elim" : "authz.Effects" → "authz.Decision" = elim "authz.Effects" {0} (λ x. "authz.Decision") "authz.permit" (λ x rest hrest. elim "authz.Effect" {0} (λ x'. "authz.Effects" → "authz.Decision" → "authz.Decision") (λ rest' hrest'. hrest') (λ rest' hrest'. "authz.refuse") x rest hrest) in λ x. "no_deny_left.@elim" x
+
+sealed "authz.no_deny_left" : Sub ("authz.Effects" → "authz.Decision") [Υ "authz.@{no_deny_left}" ↦ "authz.no_deny_left.@unfolding"]
+
+"authz.decide.@unfolding" : "authz.Effects" → "authz.Decision"
+"authz.decide.@unfolding" = let "decide.@elim" : "authz.Effects" → "authz.Decision" = elim "authz.Effects" {0} (λ x. "authz.Decision") "authz.refuse" (λ x rest hrest. elim "authz.Effect" {0} (λ x'. "authz.Effects" → "authz.Decision") (λ rest'. "authz.no_deny_left" rest') (λ rest'. "authz.refuse") x rest) in λ x. "decide.@elim" x
+
+sealed "authz.decide" : Sub ("authz.Effects" → "authz.Decision") [Υ "authz.@{decide}" ↦ "authz.decide.@unfolding"]
+
+"authz.deny_overrides.@unfolding" : [Υ "authz.@{decide}"] → (es : "authz.Effects") → "authz.Has" "authz.deny" es → "Prim.Id" {0} "authz.Decision" ("authz.decide" es) "authz.refuse"
+-- it rests on 28 other items; items that took an answer from native code: 0; axioms: none
+
+-- built in
+data "Prim.Id" {ℓ} (A : Type ℓ) (a : A) : A → Type ℓ where
+  "Prim.refl" : "Prim.Id" {ℓ} A a a
+
+symbol "authz.@{decide}" ≤ ⊤
+
+data "authz.Decision" : Type 0 where
+  "authz.permit" : "authz.Decision"
+  "authz.refuse" : "authz.Decision"
+
+data "authz.Effect" : Type 0 where
+  "authz.allow" : "authz.Effect"
+  "authz.deny" : "authz.Effect"
+
+data "authz.Effects" : Type 0 where
+  "authz.none" : "authz.Effects"
+  "authz.more" : "authz.Effect" → "authz.Effects" → "authz.Effects"
+
+data "authz.Has" : "authz.Effect" → "authz.Effects" → Type 0 where
+  "authz.here" : (e : "authz.Effect") → (rest : "authz.Effects") → "authz.Has" e ("authz.more" e rest)
+  "authz.there" : (e : "authz.Effect") → (f : "authz.Effect") → (rest : "authz.Effects") → "authz.Has" e rest → "authz.Has" e ("authz.more" f rest)
+
+symbol "authz.@{no_deny_left}" ≤ ⊤
+
+"authz.no_deny_left.@unfolding" : "authz.Effects" → "authz.Decision"
+"authz.no_deny_left.@unfolding" = let "no_deny_left.@elim" : "authz.Effects" → "authz.Decision" = elim "authz.Effects" {0} (λ x. "authz.Decision") "authz.permit" (λ x rest hrest. elim "authz.Effect" {0} (λ x'. "authz.Effects" → "authz.Decision" → "authz.Decision") (λ rest' hrest'. hrest') (λ rest' hrest'. "authz.refuse") x rest hrest) in λ x. "no_deny_left.@elim" x
+
+sealed "authz.no_deny_left" : Sub ("authz.Effects" → "authz.Decision") [Υ "authz.@{no_deny_left}" ↦ "authz.no_deny_left.@unfolding"]
+
+"authz.decide.@unfolding" : "authz.Effects" → "authz.Decision"
+"authz.decide.@unfolding" = let "decide.@elim" : "authz.Effects" → "authz.Decision" = elim "authz.Effects" {0} (λ x. "authz.Decision") "authz.refuse" (λ x rest hrest. elim "authz.Effect" {0} (λ x'. "authz.Effects" → "authz.Decision") (λ rest'. "authz.no_deny_left" rest') (λ rest'. "authz.refuse") x rest) in λ x. "decide.@elim" x
+
+sealed "authz.decide" : Sub ("authz.Effects" → "authz.Decision") [Υ "authz.@{decide}" ↦ "authz.decide.@unfolding"]
+
+"authz.permit_needs_allow.@unfolding" : [Υ "authz.@{decide}"] → (es : "authz.Effects") → "Prim.Id" {0} "authz.Decision" ("authz.decide" es) "authz.permit" → "authz.Has" "authz.allow" es
+-- it rests on 23 other items; items that took an answer from native code: 0; axioms: none
+
+-- built in
+data "Prim.Id" {ℓ} (A : Type ℓ) (a : A) : A → Type ℓ where
+  "Prim.refl" : "Prim.Id" {ℓ} A a a
+
+symbol "authz.@{decide}" ≤ ⊤
+
+data "authz.Decision" : Type 0 where
+  "authz.permit" : "authz.Decision"
+  "authz.refuse" : "authz.Decision"
+
+data "authz.Effect" : Type 0 where
+  "authz.allow" : "authz.Effect"
+  "authz.deny" : "authz.Effect"
+
+data "authz.Effects" : Type 0 where
+  "authz.none" : "authz.Effects"
+  "authz.more" : "authz.Effect" → "authz.Effects" → "authz.Effects"
+
+symbol "authz.@{no_deny_left}" ≤ ⊤
+
+"authz.no_deny_left.@unfolding" : "authz.Effects" → "authz.Decision"
+"authz.no_deny_left.@unfolding" = let "no_deny_left.@elim" : "authz.Effects" → "authz.Decision" = elim "authz.Effects" {0} (λ x. "authz.Decision") "authz.permit" (λ x rest hrest. elim "authz.Effect" {0} (λ x'. "authz.Effects" → "authz.Decision" → "authz.Decision") (λ rest' hrest'. hrest') (λ rest' hrest'. "authz.refuse") x rest hrest) in λ x. "no_deny_left.@elim" x
+
+sealed "authz.no_deny_left" : Sub ("authz.Effects" → "authz.Decision") [Υ "authz.@{no_deny_left}" ↦ "authz.no_deny_left.@unfolding"]
+
+"authz.decide.@unfolding" : "authz.Effects" → "authz.Decision"
+"authz.decide.@unfolding" = let "decide.@elim" : "authz.Effects" → "authz.Decision" = elim "authz.Effects" {0} (λ x. "authz.Decision") "authz.refuse" (λ x rest hrest. elim "authz.Effect" {0} (λ x'. "authz.Effects" → "authz.Decision") (λ rest'. "authz.no_deny_left" rest') (λ rest'. "authz.refuse") x rest) in λ x. "decide.@elim" x
+
+sealed "authz.decide" : Sub ("authz.Effects" → "authz.Decision") [Υ "authz.@{decide}" ↦ "authz.decide.@unfolding"]
+
+"authz.default_deny.@unfolding" : [Υ "authz.@{decide}"] → "Prim.Id" {0} "authz.Decision" ("authz.decide" "authz.none") "authz.refuse"
+-- it rests on 10 other items; items that took an answer from native code: 0; axioms: none
+passed

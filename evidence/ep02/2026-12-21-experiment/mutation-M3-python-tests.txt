@@ -1,0 +1,57 @@
+======================================================================
+FAIL: test_bad_policies_are_refused (test_authz.SharedVectors.test_bad_policies_are_refused) (policy='dotdot-prefix.tsv')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/M3-python/python/test_authz.py", line 35, in test_bad_policies_are_refused
+    with self.assertRaises(authz.PolicyError):
+AssertionError: PolicyError not raised
+
+======================================================================
+FAIL: test_cases (test_authz.SharedVectors.test_cases) (case='c23')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/M3-python/python/test_authz.py", line 28, in test_cases
+    self.assertEqual(authz.decide(rules, principal, action, path), (decision, reason))
+AssertionError: Tuples differ: ('allow', 'allow-rule:1') != ('deny', 'invalid-path')
+
+First differing element 0:
+'allow'
+'deny'
+
+- ('allow', 'allow-rule:1')
++ ('deny', 'invalid-path')
+
+======================================================================
+FAIL: test_cases (test_authz.SharedVectors.test_cases) (case='c24')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/M3-python/python/test_authz.py", line 28, in test_cases
+    self.assertEqual(authz.decide(rules, principal, action, path), (decision, reason))
+AssertionError: Tuples differ: ('allow', 'allow-rule:1') != ('deny', 'invalid-path')
+
+First differing element 0:
+'allow'
+'deny'
+
+- ('allow', 'allow-rule:1')
++ ('deny', 'invalid-path')
+
+======================================================================
+FAIL: test_cases (test_authz.SharedVectors.test_cases) (case='c31')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/M3-python/python/test_authz.py", line 28, in test_cases
+    self.assertEqual(authz.decide(rules, principal, action, path), (decision, reason))
+AssertionError: Tuples differ: ('allow', 'allow-rule:1') != ('deny', 'invalid-path')
+
+First differing element 0:
+'allow'
+'deny'
+
+- ('allow', 'allow-rule:1')
++ ('deny', 'invalid-path')
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+FAILED (failures=4)

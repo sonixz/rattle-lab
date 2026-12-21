@@ -44,6 +44,7 @@
 | Understand the ideas without installing      | [Concepts](docs/concepts.md), then [Lab 03 · Contracts](labs/03-contracts/README.md)          |
 | Know if your machine can build the toolchain | [Lab 00 · Toolchain & preflight](labs/00-toolchain/README.md) and `bash scripts/preflight.sh` |
 | Check what has really been run here          | [Evidence](evidence/README.md) and [STATUS.md](STATUS.md)                                     |
+| Run one rule in Python, Rust and a proof     | [EP02 experiment](experiments/ep02-file-authz/README.md)                                      |
 | Learn how the lab decides what to claim      | [Methodology](docs/methodology.md) and [Sources](docs/sources.md)                             |
 | See how the work was done, loop by loop      | [Devlog](devlog/index.html) and [loops/](loops/)                                              |
 

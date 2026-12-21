@@ -1,0 +1,11 @@
+--- a/antt/src/Lib.antt
++++ b/antt/src/Lib.antt
+@@ -32,7 +32,7 @@
+ pub decide : Effects → Decision
+ decide none = refuse
+ decide (more deny rest) = refuse
+-decide (more allow rest) = no_deny_left rest -- MUTANT:M1
++decide (more allow rest) = permit -- MUTANT:M1
+ 
+ -- [3] Three properties, proved for every list of matching rules.
+ 

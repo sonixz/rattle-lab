@@ -1,0 +1,11 @@
+--- a/python/authz.py
++++ b/python/authz.py
+@@ -25,7 +25,7 @@
+     for segment in segments:
+         if segment == "" or "\\" in segment or "\0" in segment:
+             return None
+-        if segment in (".", ".."):  # MUTANT:M3
++        if False:  # MUTANT:M3
+             return None
+     return segments
+ 

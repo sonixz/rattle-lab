@@ -1,0 +1,178 @@
+{
+  "host": {
+    "machine": "x86_64",
+    "python": "3.12.3",
+    "rustc": "rustc 1.99.0-nightly (d453bdd8f 2026-08-14)",
+    "rust_release_build": {
+      "exit": 0,
+      "seconds": 0.67,
+      "binary_bytes": 481088
+    }
+  },
+  "tests": {
+    "python": {
+      "exit": 0,
+      "seconds": 0.17,
+      "summary": [
+        "OK"
+      ]
+    },
+    "rust": {
+      "exit": 0,
+      "seconds_including_build": 0.88,
+      "summary": [
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ]
+    }
+  },
+  "differential": {
+    "shared cases": {
+      "requests": 32,
+      "identical": true,
+      "allow": 10,
+      "deny": 22,
+      "python_seconds": 0.04,
+      "rust_seconds": 0.01
+    },
+    "generated": {
+      "requests": 5000,
+      "identical": true,
+      "allow": 212,
+      "deny": 4788,
+      "python_seconds": 0.04,
+      "rust_seconds": 0.02,
+      "seed": 20261221
+    }
+  },
+  "mutations": {
+    "M1": {
+      "what": "first match wins: a later deny no longer overrides an earlier allow",
+      "python": {
+        "compiles": true,
+        "compiler_warnings": [],
+        "killed": true,
+        "exit": 1,
+        "seconds": 0.09,
+        "caught_by": [
+          "c07",
+          "c08",
+          "c11",
+          "c15"
+        ]
+      },
+      "rust": {
+        "compiles": true,
+        "compiler_warnings": [],
+        "killed": true,
+        "exit": 101,
+        "seconds": 0.77,
+        "caught_by": [
+          "c07",
+          "c08",
+          "c11",
+          "c15"
+        ]
+      },
+      "same_cases_caught": true
+    },
+    "M2": {
+      "what": "raw string prefix instead of whole segments: /data/pub covers /data/public",
+      "python": {
+        "compiles": true,
+        "compiler_warnings": [],
+        "killed": true,
+        "exit": 1,
+        "seconds": 0.08,
+        "caught_by": [
+          "c19",
+          "c20"
+        ]
+      },
+      "rust": {
+        "compiles": true,
+        "compiler_warnings": [],
+        "killed": true,
+        "exit": 101,
+        "seconds": 0.77,
+        "caught_by": [
+          "c19",
+          "c20"
+        ]
+      },
+      "same_cases_caught": true
+    },
+    "M3": {
+      "what": "'.' and '..' segments accepted: /public/../projects passes the check",
+      "python": {
+        "compiles": true,
+        "compiler_warnings": [],
+        "killed": true,
+        "exit": 1,
+        "seconds": 0.08,
+        "caught_by": [
+          "c23",
+          "c24",
+          "c31",
+          "dotdot-prefix.tsv"
+        ]
+      },
+      "rust": {
+        "compiles": true,
+        "compiler_warnings": [],
+        "killed": true,
+        "exit": 101,
+        "seconds": 1.03,
+        "caught_by": [
+          "c23",
+          "c24",
+          "c31",
+          "dotdot-prefix.tsv"
+        ]
+      },
+      "same_cases_caught": true
+    }
+  },
+  "antt": {
+    "version": "antt 0.0.0 (build src-84206f3683e9863fa6b36ad2603925dcde76001f6a97e32112480b8f396e57ec.bid-80d556e36d881cdb1ff50fd51b1332858cd5b201)",
+    "model": {
+      "exit": 0,
+      "seconds": 0.13,
+      "summary": [
+        "antt-project.json: 1 library checked together: 1 module(s), 13 declaration(s) admitted, 0 not, in 0.06 s"
+      ],
+      "verdict": "accepted",
+      "trust": {
+        "assumed": [],
+        "clean": true,
+        "native_extensions": [],
+        "on_trust": [],
+        "on_trust_elsewhere": 0
+      }
+    },
+    "kernels": {
+      "exit": 0,
+      "seconds": 0.06,
+      "lines": [
+        "kernel: new",
+        "kernel: proved",
+        "checked: 66 items",
+        "native extensions enabled: none; items that took an answer from native code: 0",
+        "-- it rests on 28 other items; items that took an answer from native code: 0; axioms: none",
+        "-- it rests on 23 other items; items that took an answer from native code: 0; axioms: none",
+        "-- it rests on 10 other items; items that took an answer from native code: 0; axioms: none",
+        "passed"
+      ]
+    },
+    "mutant_M1": {
+      "exit": 1,
+      "seconds": 0.08,
+      "summary": [
+        "antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 12 declaration(s) admitted, 1 not, in 0.07 s"
+      ],
+      "first_error": "src/Lib.antt:58:38: TypeMismatch: in `deny_overrides`: expected type `Id Decision (decide (more allow rest)) refuse`, but this has type `Id Decision (no_deny_left rest) refuse`"
+    }
+  }
+}

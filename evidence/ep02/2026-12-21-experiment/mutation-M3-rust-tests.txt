@@ -1,0 +1,38 @@
+error: test failed, to rerun pass `--test vectors`
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+cases --- FAILED
+bad_policies_are_refused --- FAILED
+.
+failures:
+
+---- cases stdout ----
+
+thread 'cases' (882796) panicked at tests/vectors.rs:34:5:
+c23: expected deny invalid-path, got allow allow-rule:1
+c24: expected deny invalid-path, got allow allow-rule:1
+c31: expected deny invalid-path, got allow allow-rule:1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- bad_policies_are_refused stdout ----
+
+thread 'bad_policies_are_refused' (882795) panicked at tests/vectors.rs:48:9:
+<scratch>/M3-rust/rust/../vectors/bad-policies/dotdot-prefix.tsv should be refused
+
+
+failures:
+    bad_policies_are_refused
+    cases
+
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

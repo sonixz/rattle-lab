@@ -1,0 +1,2 @@
+   Compiling ep02-authz v0.1.0 (<experiment>/rust)
+    Finished `release` profile [optimized] target(s) in 0.65s

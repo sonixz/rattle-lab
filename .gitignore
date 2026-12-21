@@ -25,3 +25,7 @@ build/
 Thumbs.db
 .vscode/
 .idea/
+
+# EP02 experiment build output
+experiments/**/target/
+__pycache__/

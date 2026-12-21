@@ -57,6 +57,12 @@ jobs:
       - name: Browser smoke test (desktop, mobile, axe)
         run: npm run test:e2e
 
+      - name: EP02 experiment (Python and Rust, shared vectors, differential run, mutations)
+        run: |
+          python3 --version
+          rustc --version
+          python3 experiments/ep02-file-authz/tools/experiment.py | tee ep02-run.json
+
       - name: Preflight (informational; a runner is not a build host)
         run: bash scripts/preflight.sh
 

@@ -16,6 +16,8 @@ const PAGES = [
   "evidence.html",
   "research.html",
   "roadmap.html",
+  "blog/index.html",
+  "blog/2026-12-21-one-rule-three-checks.html",
   "devlog/index.html",
   "devlog/loop-001.html",
   "devlog/loop-002.html",
@@ -25,6 +27,7 @@ const PAGES = [
   "devlog/loop-006.html",
   "devlog/loop-006a.html",
   "devlog/loop-007.html",
+  "devlog/loop-008.html",
   "404.html",
 ];
 

@@ -64,6 +64,7 @@ _Scope: the code in this repository. Last reviewed: 2026-12-19._ Each arrow is a
 | Preflight             | Read-only host check, text or JSON                      | `scripts/preflight.sh`                        |
 | Site build and server | Assemble `_site/`, serve it locally                     | `scripts/build-site.mjs`, `scripts/serve.mjs` |
 | Checks                | Links, Mermaid, unit and browser tests                  | `scripts/check-*.mjs`, `tests/`               |
+| Experiments           | Code that runs today: shared inputs, tests in CI        | `experiments/<name>/`                         |
 | Evidence              | Recorded outputs behind every measured claim            | `evidence/`                                   |
 | Loop records          | Mission, report, devlog                                 | `loops/`, `devlog/`                           |
 

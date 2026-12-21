@@ -1,0 +1,11 @@
+--- a/rust/src/lib.rs
++++ b/rust/src/lib.rs
+@@ -41,7 +41,7 @@
+ 
+ /// True if the rule's prefix covers the path, by whole segments.
+ pub fn covers(prefix: &[String], segments: &[String]) -> bool {
+-    segments.len() >= prefix.len() && segments[..prefix.len()] == *prefix // MUTANT:M2
++    segments.join("/").starts_with(&prefix.join("/")) // MUTANT:M2
+ }
+ 
+ pub fn load_policy(text: &str) -> Result<Vec<Rule>, PolicyError> {

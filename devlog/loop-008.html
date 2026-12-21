@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loop 008 — One rule, three checks · Rattle Lab</title>
+    <meta
+      name="description"
+      content="Rattle Lab Loop 008: one file authorization engine in Python and Rust, the same tests and mutations, a proof of its decision rule in AnTT, and the first lab note."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f4ec;
+        --fg: #142033;
+        --muted: #5b6678;
+        --accent: #a3410b;
+        --card: #ffffff;
+        --line: #d8d1bf;
+        --ok: #0d6b63;
+        --okbg: #d5f1ec;
+        --nr: #8a4b00;
+        --nrbg: #fff1c9;
+        --focus: #1d5fd1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1422;
+          --fg: #ebeef5;
+          --muted: #9aa5bb;
+          --accent: #ffb35c;
+          --card: #152036;
+          --line: #2a3750;
+          --ok: #6fe0d0;
+          --okbg: #0e3532;
+          --nr: #ffd27a;
+          --nrbg: #3a2e0c;
+          --focus: #8fb6ff;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          17px/1.65 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 36px 18px 80px;
+      }
+      h1,
+      h2 {
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 40px);
+        margin: 0 0 6px;
+      }
+      h2 {
+        font-size: 23px;
+        margin: 38px 0 10px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 6px;
+      }
+      a {
+        color: var(--fg);
+        text-decoration-color: var(--accent);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .lead {
+        color: var(--muted);
+        margin-top: 0;
+      }
+      .eyebrow {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 8px;
+      }
+      blockquote {
+        margin: 12px 0;
+        padding: 10px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--card);
+        border-radius: 0 8px 8px 0;
+      }
+      code {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 14px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 0 4px;
+        overflow-wrap: anywhere;
+      }
+      figure {
+        margin: 20px 0;
+      }
+      figure img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        display: block;
+      }
+      figure.phone img {
+        max-width: 300px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      figcaption {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 6px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+      }
+      td,
+      th {
+        border-bottom: 1px solid var(--line);
+        padding: 7px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .ok,
+      .bad,
+      .nr {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 1px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .ok {
+        color: var(--ok);
+        background: var(--okbg);
+      }
+      .bad {
+        color: #8a1c1c;
+        background: #fbe7e7;
+      }
+      .nr {
+        color: var(--nr);
+        background: var(--nrbg);
+      }
+      .nav {
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .entry {
+        display: block;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin: 16px 0;
+        color: inherit;
+        text-decoration: none;
+      }
+      .entry:hover {
+        border-color: var(--accent);
+      }
+      .entry small {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="nav"><a href="index.html">← Devlog</a> · <a href="../index.html">Rattle Lab</a></p>
+      <p class="eyebrow">Loop 008 · 2026-12-21</p>
+      <h1>One rule, three checks</h1>
+      <p class="lead">
+        Episode 2 needed a result, not a quote. So the lab wrote one small access engine twice, in
+        Python and in Rust, broke it the same way three times, and asked AnTT, Rattle's proof
+        checker, to prove its decision rule. Rattle itself could not be built here.
+      </p>
+
+      <h2>Why</h2>
+      <p>The owner's words that started this loop, quoted as said (in French):</p>
+      <blockquote lang="fr">
+        Priorité immédiate EP02: exécuter le même moteur minimal d'autorisation fichiers en Python
+        et Rust, mêmes entrées, mêmes tests, même mutation logique; auditer toolchain Rattle locale
+        et tenter une preuve liée au programme si faisable sans coût cloud ni modification système.
+        Mesurer et documenter limites. Coordonne editorial et design via handoffs. Public repo
+        autorisé pour code/blog/site après checks secrets, pas de médias ni rendu ni ElevenLabs. Ne
+        pas traiter les textes préremplis au terminal comme approbation propriétaire. Audience
+        architectes logiciels et orchestrateurs IA, pas architectes du bâtiment.
+      </blockquote>
+
+      <h2>What we did</h2>
+      <ul>
+        <li>
+          Wrote the engine in Python and in Rust, with no dependency, reading one shared policy, 32
+          requests with their expected answers, and six broken policy files.
+        </li>
+        <li>
+          Wrote one tool that runs both test suites, compares both programs' output byte for byte,
+          and applies three mutations to a copy of each language.
+        </li>
+        <li>
+          Modelled the decision step in AnTT and proved three properties of it; then applied the
+          first mutation to the model.
+        </li>
+        <li>Audited what this machine has of Rattle's toolchain, without changing anything.</li>
+        <li>
+          Handed the evidence to editorial and design in a note on <code>main</code>, and opened a
+          blog with a first lab note.
+        </li>
+      </ul>
+
+      <h2>What we measured</h2>
+      <section
+        class="table-wrap"
+        tabindex="0"
+        aria-label="Checks run in Loop 008 (scrolls sideways)"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Check</th>
+              <th scope="col">Result</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>shared tests, Python and Rust</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>32 cases and 6 refused policies in each.</td>
+            </tr>
+            <tr>
+              <td><code>same output, both programs</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>Identical on 32 shared and 5,000 generated requests.</td>
+            </tr>
+            <tr>
+              <td><code>three mutations, both languages</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>Each compiles, keeps its types, and is caught on the same cases in both.</td>
+            </tr>
+            <tr>
+              <td><code>AnTT model, both kernels</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>Three properties proved, no axiom; the model with mutation 1 is refused.</td>
+            </tr>
+            <tr>
+              <td><code>Rattle compiler</code></td>
+              <td><span class="nr">not run</span></td>
+              <td>Not on this machine, none published, and building it needs 32 GiB.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <h2>Tried in a browser</h2>
+      <p>
+        In Chromium, on a desktop window and a 390-pixel phone: the footer's "Lab notes" opens the
+        blog, one more click opens the note, and the page never scrolls sideways. The note's
+        "Results and raw output" link points to the evidence in the repository. The Experiments page
+        links to the same note.
+      </p>
+
+      <h2>What we learned</h2>
+      <ul>
+        <li>
+          The tests caught every mutation because someone wrote the cases. The proof holds for every
+          list of rules, but it is about a model of the rule, not about either program.
+        </li>
+        <li>
+          Our own tool had a bug: when the mutant copies shared one build folder, cargo reused the
+          first mutant's test binary for the others. Each mutant now builds in its own folder.
+        </li>
+        <li>
+          On this machine, Cargo needs <code>RUSTUP_TOOLCHAIN</code>, since rustup has no default.
+          The README says so; nothing was changed on the system.
+        </li>
+      </ul>
+
+      <h2>What waits for the owner</h2>
+      <ul>
+        <li>Editorial fills episode 2's evidence slots from the record; the words wait for you.</li>
+        <li>
+          Design asks whether episode 1's text page may be published before the film is approved.
+          The "yes" seen on its screen was never sent, so it was not treated as an answer.
+        </li>
+        <li>Decisions D26 to D30 and D32.</li>
+      </ul>
+
+      <p class="nav">
+        Mission: <code>loops/008-mission.md</code> · Report: <code>loops/008-report.json</code>
+      </p>
+    </main>
+  </body>
+</html>

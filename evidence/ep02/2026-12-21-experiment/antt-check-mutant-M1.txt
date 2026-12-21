@@ -1,0 +1,11 @@
+src/Lib.antt:58:38: TypeMismatch: in `deny_overrides`: expected type `Id Decision (decide (more allow rest)) refuse`, but this has type `Id Decision (no_deny_left rest) refuse`
+  computed as far as they go, the two types are `Id Decision permit refuse` (expected) and `Id Decision (no_deny_left rest) refuse` (found)
+src/Lib.antt:54:5: note: a trial run of this declaration was refused too. (in `deny_overrides`)
+  That run had the line `unfolding decide no_deny_left` under its signature.
+  antt tried what this refusal may wait on.
+  That run's refusal: computed as far as they go, the two types are `Id Decision permit refuse` (expected) and `Id Decision (no_deny_left rest) refuse` (found)
+  expected type `Id Decision (decide (more allow rest)) refuse`, but this has type `Id Decision (no_deny_left rest) refuse`
+  `no_deny_left rest` computes no further: `no_deny_left` matches on `rest`.
+src/Lib.antt: 12 declaration(s) admitted, 1 rejected, 0 with holes
+antt-project.json: library `authz`: 1 module(s) (1 with errors), 12 declaration(s) admitted, 1 not
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 12 declaration(s) admitted, 1 not, in 0.07 s

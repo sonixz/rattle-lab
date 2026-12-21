@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Loop 008
+
+- Added `experiments/ep02-file-authz/`: one file authorization engine in Python and Rust (no dependencies), shared policy, 32 cases and 6 invalid policies, a tool for the differential run and three mutations, and an AnTT model of the decision rule with three proofs.
+- Added `evidence/ep02/2026-12-21-experiment.md` with the raw run, and `evidence/ep02/2026-12-21-rattle-toolchain-audit.md`.
+- Added the blog: `public/blog/` with a first lab note, a "Lab notes" footer link on every page, a unit test of the blog's rules and of no media on the site; an EP02 entry on the Experiments page.
+- Changed CI: runs the EP02 experiment (Python, Rust, mutations). Added `docs/handoffs/2026-12-21-ep02-evidence.md`; decisions D31–D33; EP02 roadmap, blockers and blog plan updated.
+
 ### Loop 007
 
 - Added `evidence/audit/2026-12-21-branches-and-deliverables.md`: every branch, handoff, deliverable and session, read only; what exists and what does not.

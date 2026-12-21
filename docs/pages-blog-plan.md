@@ -1,24 +1,25 @@
 # Pages and blog integration plan
 
-> 2026-12-21 · loop 007 · **Proposed.** How episode articles and a blog would join the public site on GitHub Pages without breaking its rules. Nothing here is built yet. The decisions it needs are D29 and D30 in [DECISIONS](../DECISIONS.md), and the owner approves every publication.
+> 2026-12-21 · loop 007, updated in loop 008 · **Proposed, partly built.** How episode articles and a blog join the public site on GitHub Pages without breaking its rules. Loop 008 built the skeleton and a first lab note, under the owner's authorization to publish code, blog and site after the secret checks (D33). The decisions it needs are D29 and D30 in [DECISIONS](../DECISIONS.md), and the owner approves every publication.
 
 ## In two minutes
 
-- **Today the site has no blog** ([audit](../evidence/audit/2026-12-21-branches-and-deliverables.md#deliverables)). It is plain HTML in `public/`, copied as-is with `devlog/` by [`scripts/build-site.mjs`](../scripts/build-site.mjs), and deployed by [`pages.yml`](../.github/workflows/pages.yml) on **every push to `main`**. Merging to `main` is publishing.
+- **Before loop 008 the site had no blog** ([audit](../evidence/audit/2026-12-21-branches-and-deliverables.md#deliverables)). It is plain HTML in `public/`, copied as-is with `devlog/` by [`scripts/build-site.mjs`](../scripts/build-site.mjs), and deployed by [`pages.yml`](../.github/workflows/pages.yml) on **every push to `main`**. Merging to `main` is publishing.
 - **`studio/` is never served.** The build copies `public/` and `devlog/` only, so studio files stay off the site even after a merge. They do become readable in the public repository.
 - **Proposal:** articles are written by editorial in `studio/editorial/`, on a page template from design in `studio/design/`, and the integrator ports each approved article into `public/blog/` in a loop, with tests. No area edits `public/` (D29). The blog lives at `/blog/`, linked from Watch and the footer; the four-item main navigation stays (D30).
 - **No video** on the site until the owner picks a host and approves the film (P4).
 
 ## What exists and what does not
 
-| Item                                                                                                                    | State                                                                                                                       |
-| ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| 10 pages in `public/`, devlog 001–006a, live and checked (35 of 35 URLs)                                                | **exists, measured**                                                                                                        |
-| Checks: html-validate, markdownlint, links and anchors, Playwright desktop and mobile with axe, landing under 350 words | **exists**, in `npm run check` and CI                                                                                       |
-| Watch page with the pilot list and "No episode is published yet"                                                        | **exists**; still names "Briefing the Contractor" as episode 2 (E4)                                                         |
-| `public/blog/`, an article template, a feed                                                                             | **not done**                                                                                                                |
-| Design's page and deck templates for the site                                                                           | **in progress** on `am/rattle-lab-studio-design` (owner's request of 2026-12-21), nothing committed in `studio/design/` yet |
-| Editorial's site texts, blog structure, EP02 article                                                                    | **in progress** on `am/rattle-lab-editorial-education`, nothing committed yet                                               |
+| Item                                                                                                                                          | State                                                                                                                       |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| 10 pages in `public/`, devlog 001–006a, live and checked (35 of 35 URLs)                                                                      | **exists, measured**                                                                                                        |
+| Checks: html-validate, markdownlint, links and anchors, Playwright desktop and mobile with axe, landing under 350 words                       | **exists**, in `npm run check` and CI                                                                                       |
+| Watch page with the pilot list and "No episode is published yet"                                                                              | **exists**; still names "Briefing the Contractor" as episode 2 (E4)                                                         |
+| `public/blog/index.html`, one lab note, a "Lab notes" footer link on every page, a unit test of the blog's rules and of no media in `public/` | **exists** (loop 008)                                                                                                       |
+| An article template from design, a feed                                                                                                       | **not done**                                                                                                                |
+| Design's page and deck templates for the site                                                                                                 | **in progress** on `am/rattle-lab-studio-design` (owner's request of 2026-12-21), nothing committed in `studio/design/` yet |
+| Editorial's site texts, blog structure, EP02 article                                                                                          | **in progress** on `am/rattle-lab-editorial-education`, nothing committed yet                                               |
 
 ## How an article reaches the site
 

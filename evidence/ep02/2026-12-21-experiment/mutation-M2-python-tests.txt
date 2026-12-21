@@ -1,0 +1,34 @@
+======================================================================
+FAIL: test_cases (test_authz.SharedVectors.test_cases) (case='c19')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/M2-python/python/test_authz.py", line 28, in test_cases
+    self.assertEqual(authz.decide(rules, principal, action, path), (decision, reason))
+AssertionError: Tuples differ: ('allow', 'allow-rule:9') != ('deny', 'no-matching-rule')
+
+First differing element 0:
+'allow'
+'deny'
+
+- ('allow', 'allow-rule:9')
++ ('deny', 'no-matching-rule')
+
+======================================================================
+FAIL: test_cases (test_authz.SharedVectors.test_cases) (case='c20')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/M2-python/python/test_authz.py", line 28, in test_cases
+    self.assertEqual(authz.decide(rules, principal, action, path), (decision, reason))
+AssertionError: Tuples differ: ('allow', 'allow-rule:1') != ('deny', 'no-matching-rule')
+
+First differing element 0:
+'allow'
+'deny'
+
+- ('allow', 'allow-rule:1')
++ ('deny', 'no-matching-rule')
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+FAILED (failures=2)

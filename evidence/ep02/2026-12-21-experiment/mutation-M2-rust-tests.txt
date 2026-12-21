@@ -1,0 +1,31 @@
+error: test failed, to rerun pass `--test vectors`
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+.. 2/3
+cases --- FAILED
+
+failures:
+
+---- cases stdout ----
+
+thread 'cases' (882475) panicked at tests/vectors.rs:34:5:
+c19: expected deny no-matching-rule, got allow allow-rule:9
+c20: expected deny no-matching-rule, got allow allow-rule:1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    cases
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,1234 @@
+{
+  "antt": {
+    "kernel_build": "src-84206f3683e9863fa6b36ad2603925dcde76001f6a97e32112480b8f396e57ec.bid-80d556e36d881cdb1ff50fd51b1332858cd5b201",
+    "version": "0.0.0"
+  },
+  "caught": [],
+  "counters": {
+    "elab_micros": 7757,
+    "elab_peak_bytes": 90776,
+    "elab_peak_charged_bytes": 90776,
+    "elab_steps": 3789,
+    "generated_steps": 638,
+    "kernel_micros": 7263,
+    "kernel_peak_bytes": 29136,
+    "kernel_peak_charged_bytes": 29136,
+    "kernel_steps": 627,
+    "metas_created": 0,
+    "metas_solved": 0
+  },
+  "declarations": [
+    {
+      "assumed": false,
+      "auxiliary": [],
+      "clauses_unconfirmed": false,
+      "counters": {
+        "elab_micros": 630,
+        "kernel_micros": 1193,
+        "metas_created": 0,
+        "metas_solved": 0
+      },
+      "depends_on": [],
+      "depends_on_holes": [],
+      "depends_on_unadmitted": [],
+      "errors": [],
+      "goals": [],
+      "kernel": {
+        "auxiliaries": [],
+        "body_hash": null,
+        "interface_hash": "59e4e326b5cd70d0527a642baf2747c43959543d7b929d8948dc1d7ce35920f5",
+        "item": "data",
+        "name": "authz.Effect",
+        "sorts": [
+          "authz.Effect"
+        ]
+      },
+      "kernel_checked": true,
+      "kind": "data",
+      "memory": {
+        "elaboration_peak_bytes": 26304,
+        "elaboration_peak_charged_bytes": 26304,
+        "kernel_peak_bytes": 0,
+        "kernel_peak_charged_bytes": 0
+      },
+      "name": "Effect",
+      "notes": [],
+      "obligations": [],
+      "reused": false,
+      "signature": "admitted",
+      "span": {
+        "bytes": [
+          454,
+          460
+        ],
+        "end": [
+          8,
+          16
+        ],
+        "file": "src/Lib.antt",
+        "start": [
+          8,
+          10
+        ]
+      },
+      "status": "admitted",
+      "steps": {
+        "elaboration": 235,
+        "generated": 173,
+        "kernel": 0,
+        "largest_task": {
+          "elaboration": 235,
+          "kernel": 0
+        },
+        "phases": {
+          "clauses": 0,
+          "confirmation": 0,
+          "signature": 235,
+          "terms": 0,
+          "unification": 0,
+          "zonking": 0
+        },
+        "spent": null,
+        "toil": {
+          "allowed": 1600000000,
+          "elaboration": 716,
+          "kernel": 0
+        }
+      }
+    },
+    {
+      "assumed": false,
+      "auxiliary": [],
+      "clauses_unconfirmed": false,
+      "counters": {
+        "elab_micros": 507,
+        "kernel_micros": 706,
+        "metas_created": 0,
+        "metas_solved": 0
+      },
+      "depends_on": [],
+      "depends_on_holes": [],
+      "depends_on_unadmitted": [],
+      "errors": [],
+      "goals": [],
+      "kernel": {
+        "auxiliaries": [],
+        "body_hash": null,
+        "interface_hash": "c6543d5e7b77aaf0b24bee0122d1ae351da068325116e0c00d60222cf03dd375",
+        "item": "data",
+        "name": "authz.Decision",
+        "sorts": [
+          "authz.Decision"
+        ]
+      },
+      "kernel_checked": true,
+      "kind": "data",
+      "memory": {
+        "elaboration_peak_bytes": 26304,
+        "elaboration_peak_charged_bytes": 26304,
+        "kernel_peak_bytes": 0,
+        "kernel_peak_charged_bytes": 0
+      },
+      "name": "Decision",
+      "notes": [],
+      "obligations": [],
+      "reused": false,
+      "signature": "admitted",
+      "span": {
+        "bytes": [
+          519,
+          527
+        ],
+        "end": [
+          12,
+          18
+        ],
+        "file": "src/Lib.antt",
+        "start": [
+          12,
+          10
+        ]
+      },
+      "status": "admitted",
+      "steps": {
+        "elaboration": 235,
+        "generated": 173,
+        "kernel": 0,
+        "largest_task": {
+          "elaboration": 235,
+          "kernel": 0
+        },
+        "phases": {
+          "clauses": 0,
+          "confirmation": 0,
+          "signature": 235,
+          "terms": 0,
+          "unification": 0,
+          "zonking": 0
+        },
+        "spent": null,
+        "toil": {
+          "allowed": 1600000000,
+          "elaboration": 716,
+          "kernel": 0
+        }
+      }
+    },
+    {
+      "assumed": false,
+      "auxiliary": [],
+      "clauses_unconfirmed": false,
+      "counters": {
+        "elab_micros": 674,
+        "kernel_micros": 1060,
+        "metas_created": 0,
+        "metas_solved": 0
+      },
+      "depends_on": [
+        "authz.Effect"
+      ],
+      "depends_on_holes": [],
+      "depends_on_unadmitted": [],
+      "errors": [],
+      "goals": [],
+      "kernel": {
+        "auxiliaries": [],
+        "body_hash": null,
+        "interface_hash": "3784051c857e17f73c1c7cbccb9c734bdd7e7eaaa831dfee455cd5db12230eb3",
+        "item": "data",
+        "name": "authz.Effects",
+        "sorts": [
+          "authz.Effects"
+        ]
+      },
+      "kernel_checked": true,
+      "kind": "data",
+      "memory": {
+        "elaboration_peak_bytes": 31144,
+        "elaboration_peak_charged_bytes": 31144,
+        "kernel_peak_bytes": 104,
+        "kernel_peak_charged_bytes": 104
+      },
+      "name": "Effects",
+      "notes": [],
+      "obligations": [],
+      "reused": false,
+      "signature": "admitted",
+      "span": {
+        "bytes": [
+          662,
+          669
+        ],
+        "end": [
+          17,
+          17
+        ],
+        "file": "src/Lib.antt",
+        "start": [
+          17,
+          10
+        ]
+      },
+      "status": "admitted",
+      "steps": {
+        "elaboration": 205,
+        "generated": 266,
+        "kernel": 1,
+        "largest_task": {
+          "elaboration": 205,
+          "kernel": 1
+        },
+        "phases": {
+          "clauses": 0,
+          "confirmation": 0,
+          "signature": 205,
+          "terms": 0,
+          "unification": 0,
+          "zonking": 0
+        },
+        "spent": null,
+        "toil": {
+          "allowed": 1600000000,
+          "elaboration": 1120,
+          "kernel": 0
+        }
+      }
+    },
+    {
+      "assumed": false,
+      "auxiliary": [],
+      "clauses_unconfirmed": false,
+      "counters": {
+        "elab_micros": 313,
+        "kernel_micros": 603,
+        "metas_created": 0,
+        "metas_solved": 0
+      },
+      "depends_on": [
+        "authz.Effect",
+        "authz.Effects"
+      ],
+      "depends_on_holes": [],
+      "depends_on_unadmitted": [],
+      "errors": [],
+      "goals": [],
+      "kernel": {
+        "auxiliaries": [],
+        "body_hash": null,
+        "interface_hash": "78c32a60acea0f3c64338373f49092de877eb5deb4aec306d8fb97ca1a6977a7",
+        "item": "data",
+        "name": "authz.Has",
+        "sorts": [
+          "authz.Has"
+        ]
+      },
+      "kernel_checked": true,
+      "kind": "data",
+      "memory": {
+        "elaboration_peak_bytes": 5232,
+        "elaboration_peak_charged_bytes": 5232,
+        "kernel_peak_bytes": 352,
+        "kernel_peak_charged_bytes": 352
+      },
+      "name": "Has",
+      "notes": [],
+      "obligations": [],
+      "reused": false,
+      "signature": "admitted",
+      "span": {
+        "bytes": [
+          793,
+          796
+        ],
+        "end": [
+          22,
+          13
+        ],
+        "file": "src/Lib.antt",
+        "start": [
+          22,
+          10
+        ]
+      },
+      "status": "admitted",
+      "steps": {
+        "elaboration": 115,
+        "generated": 26,
+        "kernel": 2,
+        "largest_task": {
+          "elaboration": 115,
+          "kernel": 2
+        },
+        "phases": {
+          "clauses": 0,
+          "confirmation": 0,
+          "signature": 115,
+          "terms": 0,
+          "unification": 0,
+          "zonking": 0
+        },
+        "spent": null,
+        "toil": {
+          "allowed": 1600000000,
+          "elaboration": 320,
+          "kernel": 0
+        }
+      }
+    },
+    {
+      "assumed": false,
+      "auxiliary": [
+        {
+          "body": "(not printed: it is what the declaration's own text elaborates to)",
+          "name": "authz.no_deny_left.@unfolding",
+          "type": "Effects → Decision",
+          "what": "the declaration's body, which it equals where it unfolds"
+        }
+      ],
+      "clauses_unconfirmed": false,
+      "counters": {
+        "elab_micros": 777,
+        "kernel_micros": 438,
+        "metas_created": 0,
+        "metas_solved": 0
+      },
+      "depends_on": [
+        "authz.@{no_deny_left}",
+        "authz.Decision",
+        "authz.Effect",
+        "authz.Effects"
+      ],
+      "depends_on_holes": [],
+      "depends_on_unadmitted": [],
+      "errors": [],
+      "goals": [],
+      "kernel": {
+        "auxiliaries": [
+          {
+            "body_hash": "4d747a52f27758bf43528caea6562d95d864a94c4d3c28c861177c9fbbadbdd6",
+            "interface_hash": "aa3c9e8182260f73f1a0faab5e7b5c607da1df2036e4f5a776b6b804ed6fe08f",
+            "name": "authz.no_deny_left.@unfolding"
+          }
+        ],
+        "body_hash": null,
+        "interface_hash": "6cb66fc5564c1df962dedc7b0f1b0fe0de37607fa3dd9070560dc3397a9fc2fc",
+        "item": "def",
+        "name": "authz.no_deny_left",
+        "sorts": []
+      },
+      "kernel_checked": true,
+      "kind": "definition",
+      "memory": {
+        "elaboration_peak_bytes": 25560,
+        "elaboration_peak_charged_bytes": 25560,
+        "kernel_peak_bytes": 1592,
+        "kernel_peak_charged_bytes": 1592
+      },
+      "name": "no_deny_left",
+      "notes": [],
+      "obligations": [],
+      "reused": false,
+      "signature": "admitted",
+      "span": {
+        "bytes": [
+          1063,
+          1075
+        ],
+        "end": [
+          27,
+          13
+        ],
+        "file": "src/Lib.antt",
+        "start": [
+          27,
+          1
+        ]
+      },
+      "status": "admitted",
+      "steps": {
+        "elaboration": 178,
+        "generated": 0,
+        "kernel": 34,
+        "largest_task": {
+          "elaboration": 178,
+          "kernel": 11
+        },
+        "phases": {
+          "clauses": 50,
+          "confirmation": 78,
+          "signature": 10,
+          "terms": 10,
+          "unification": 0,
+          "zonking": 30
+        },
+        "spent": null,
+        "toil": {
+          "allowed": 1600000000,
+          "elaboration": 152,
+          "kernel": 0
+        }
+      }
+    },
+    {
+      "assumed": false,
+      "auxiliary": [
+        {
+          "body": "(not printed: it is what the declaration's own text elaborates to)",
+          "name": "authz.decide.@unfolding",
+          "type": "Effects → Decision",
+          "what": "the declaration's body, which it equals where it unfolds"
+        }
+      ],
+      "clauses_unconfirmed": false,
+      "counters": {
+        "elab_micros": 608,
+        "kernel_micros": 237,
+        "metas_created": 0,
+        "metas_solved": 0
+      },
+      "depends_on": [
+        "authz.@{decide}",
+        "authz.Decision",
+        "authz.Effect",
+        "authz.Effects",
+        "authz.no_deny_left"
+      ],
+      "depends_on_holes": [],
+      "depends_on_unadmitted": [],
+      "errors": [],
+      "goals": [],
+      "kernel": {
+        "auxiliaries": [
+          {
+            "body_hash": "b0546a8a029133b42af74e1bd43c085d27091a130f0d31c1047615976122ebd0",
+            "interface_hash": "aa3c9e8182260f73f1a0faab5e7b5c607da1df2036e4f5a776b6b804ed6fe08f",
+            "name": "authz.decide.@unfolding"
+          }
+        ],
+        "body_hash": null,
+        "interface_hash": "fc1b64abf131ad9205fa48efb2616684f25ed30c950d4a51ade1e69252c0f920",
+        "item": "def",
+        "name": "authz.decide",
+        "sorts": []
+      },
+      "kernel_checked": true,
+      "kind": "definition",
+      "memory": {
+        "elaboration_peak_bytes": 22312,
+        "elaboration_peak_charged_bytes": 22312,
+        "kernel_peak_bytes": 2088,
+        "kernel_peak_charged_bytes": 2088
+      },
+      "name": "decide",
+      "notes": [],
+      "obligations": [],
+      "reused": false,
+      "signature": "admitted",
+      "span": {
+        "bytes": [
+          1221,
+          1227
+        ],
+        "end": [
+          32,
+          11
+        ],
+        "file": "src/Lib.antt",
+        "start": [
+          32,
+          5
+        ]
+      },
+      "status": "admitted",
+      "steps": {
+        "elaboration": 155,
+        "generated": 0,
+        "kernel": 33,
+        "largest_task": {
+          "elaboration": 155,
+          "kernel": 15
+        },
+        "phases": {
+          "clauses": 42,
+          "confirmation": 63,
+          "signature": 10,
+          "terms": 10,
+          "unification": 0,
+          "zonking": 30
+        },
+        "spent": null,
+        "toil": {
+          "allowed": 1600000000,
+          "elaboration": 132,
+          "kernel": 0
+        }
+      }
+    },
+    {
+      "assumed": false,
+      "auxiliary": [
+        {
+          "body": "(not printed: it is what the declaration's own text elaborates to)",
+          "name": "authz.default_deny.@unfolding",
+          "type": "[ Υ decide ] → Id Decision (decide none) refuse",
+          "what": "the declaration's body, which it equals where it unfolds"
+        }
+      ],
+      "clauses_unconfirmed": false,
+      "counters": {
+        "elab_micros": 169,
+        "kernel_micros": 93,
+        "metas_created": 0,
+        "metas_solved": 0
+      },
+      "depends_on": [
+        "Prim.Id",
+        "authz.@{decide}",
+        "authz.@{default_deny}",
+        "authz.Decision",
+        "authz.Effects",
+        "authz.decide"
+      ],
+      "depends_on_holes": [],
+      "depends_on_unadmitted": [],
+      "errors": [],
+      "goals": [],
+      "kernel": {
+        "auxiliaries": [
+          {
+            "body_hash": "35b5ca4c63bf24114b87512f7e29863bad3d670f29fb2a5e841bd80a4f7c203b",
+            "interface_hash": "fdfd91b68abce2d52db8668daca9fc30b728e6367d70e519c32e99ef053c48ea",
+            "name": "authz.default_deny.@unfolding"
+          }
+        ],
+        "body_hash": null,
+        "interface_hash": "0b0bd99ac8fc19486437bc7d1292c29cd9e26baf7ca3c442fa42b96cd51dde0d",
+        "item": "def",
+        "name": "authz.default_deny",
+        "sorts": []
+      },
+      "kernel_checked": true,
+      "kind": "definition",
+      "memory": {
+        "elaboration_peak_bytes": 416,
+        "elaboration_peak_charged_bytes": 416,
+        "kernel_peak_bytes": 328,
+        "kernel_peak_charged_bytes": 328
+      },
+      "name": "default_deny",
+      "notes": [],
+      "obligations": [],
+      "reused": false,
+      "signature": "admitted",
+      "span": {
+        "bytes": [
+          1464,
+          1476
+        ],
+        "end": [
+          40,
+          17
+        ],
+        "file": "src/Lib.antt",
+        "start": [
+          40,
+          5
+        ]
+      },
+      "status": "admitted",
+      "steps": {
+        "elaboration": 35,
+        "generated": 0,
+        "kernel": 23,
+        "largest_task": {
+          "elaboration": 35,
+          "kernel": 12
+        },
+        "phases": {
+          "clauses": 0,
+          "confirmation": 0,
+          "signature": 12,
+          "terms": 5,
+          "unification": 0,
+          "zonking": 18
+        },
+        "spent": null,
+        "toil": {
+          "allowed": 1600000000,
+          "elaboration": 28,
+          "kernel": 0
+        }
+      }
+    },
+    {
+      "assumed": false,
+      "auxiliary": [
+        {
+          "body": "(not printed: it is what the declaration's own text elaborates to)",
+          "name": "authz.drop_allow.@unfolding",
+          "type": "(rest : Effects) → Has deny (more allow rest) → Has deny rest",
+          "what": "the declaration's body, which it equals where it unfolds"
+        }
+      ],
+      "clauses_unconfirmed": false,
+      "counters": {
+        "elab_micros": 1232,
+        "kernel_micros": 1277,
+        "metas_created": 0,
+        "metas_solved": 0
+      },
+      "depends_on": [
+        "Prim.Id",
+        "authz.@{drop_allow}",
+        "authz.Effect",
+        "authz.Effect.no_confusion",
+        "authz.Effects",
+        "authz.Effects.NoConfusion",
+        "authz.Has"
+      ],
+      "depends_on_holes": [],
+      "depends_on_unadmitted": [],
+      "errors": [],
+      "goals": [],
+      "kernel": {
+        "auxiliaries": [
+          {
+            "body_hash": "9ed5e15fffdf41a6938350f7572c058e9d2338749bb61000a4bb4c20f9b3ea42",
+            "interface_hash": "b145af3fb0ffe49036bee16c43c4c29e86cfde75f51b7a01e91b16b52ac39e4a",
+            "name": "authz.drop_allow.@unfolding"
+          }
+        ],
+        "body_hash": null,
+        "interface_hash": "25390b0a119bdd492cb00f6e66e187ba23ccd6200a6ee19cc71a7a979ee8a491",
+        "item": "def",
+        "name": "authz.drop_allow",
+        "sorts": []
+      },
+      "kernel_checked": true,
+      "kind": "definition",
+      "memory": {
+        "elaboration_peak_bytes": 90104,
+        "elaboration_peak_charged_bytes": 90104,
+        "kernel_peak_bytes": 29136,
+        "kernel_peak_charged_bytes": 29136
+      },
+      "name": "drop_allow",
+      "notes": [],
+      "obligations": [],
+      "reused": false,
+      "signature": "admitted",
+      "span": {
+        "bytes": [
+          1550,
+          1560
+        ],
+        "end": [
+          44,
+          11
+        ],
+        "file": "src/Lib.antt",
+        "start": [
+          44,
+          1
+        ]
+      },
+      "status": "admitted",
+      "steps": {
+        "elaboration": 865,
+        "generated": 0,
+        "kernel": 169,
+        "largest_task": {
+          "elaboration": 865,
+          "kernel": 146
+        },
+        "phases": {
+          "clauses": 656,
+          "confirmation": 50,
+          "signature": 52,
+          "terms": 2,
+          "unification": 0,
+          "zonking": 105
+        },
+        "spent": null,
+        "toil": {
+          "allowed": 1600000000,
+          "elaboration": 1028,
+          "kernel": 0
+        }
+      }
+    },
+    {
+      "assumed": false,
+      "auxiliary": [
+        {
+          "body": "(not printed: it is what the declaration's own text elaborates to)",
+          "name": "authz.no_deny_left_refuses.@unfolding",
+          "type": "[ Υ no_deny_left ] → (es : Effects) → Has deny es → Id Decision (no_deny_left es) refuse",
+          "what": "the declaration's body, which it equals where it unfolds"
+        }
+      ],
+      "clauses_unconfirmed": false,
+      "counters": {
+        "elab_micros": 1193,
+        "kernel_micros": 654,
+        "metas_created": 0,
+        "metas_solved": 0
+      },
+      "depends_on": [
+        "Prim.Id",
+        "authz.@{no_deny_left_refuses}",
+        "authz.@{no_deny_left}",
+        "authz.Decision",
+        "authz.Effect",
+        "authz.Effects",
+        "authz.Effects.no_confusion",
+        "authz.Has",
+        "authz.drop_allow",
+        "authz.no_deny_left"
+      ],
+      "depends_on_holes": [],
+      "depends_on_unadmitted": [],
+      "errors": [],
+      "goals": [],
+      "kernel": {
+        "auxiliaries": [
+          {
+            "body_hash": "39096b39c8d17b1686214239c08d9411e8170b4a5ece279633b3c3547f8553df",
+            "interface_hash": "86dbb175e29f41a6288287e31af4f9254672c3695a5582f46c2f29a547f28eb2",
+            "name": "authz.no_deny_left_refuses.@unfolding"
+          }
+        ],
+        "body_hash": null,
+        "interface_hash": "f2fc4e8fbe548eb05605703ef8432dc5cdf6642271f657b803ef7dc61e9337db",
+        "item": "def",
+        "name": "authz.no_deny_left_refuses",
+        "sorts": []
+      },
+      "kernel_checked": true,
+      "kind": "definition",
+      "memory": {
+        "elaboration_peak_bytes": 90776,
+        "elaboration_peak_charged_bytes": 90776,
+        "kernel_peak_bytes": 12840,
+        "kernel_peak_charged_bytes": 12840
+      },
+      "name": "no_deny_left_refuses",
+      "notes": [],
+      "obligations": [],
+      "reused": false,
+      "signature": "admitted",
+      "span": {
+        "bytes": [
+          1655,
+          1675
+        ],
+        "end": [
+          47,
+          21
+        ],
+        "file": "src/Lib.antt",
+        "start": [
+          47,
+          1
+        ]
+      },
+      "status": "admitted",
+      "steps": {
+        "elaboration": 660,
+        "generated": 0,
+        "kernel": 121,
+        "largest_task": {
+          "elaboration": 660,
+          "kernel": 65
+        },
+        "phases": {
+          "clauses": 427,
+          "confirmation": 97,
+          "signature": 20,
+          "terms": 22,
+          "unification": 17,
+          "zonking": 77
+        },
+        "spent": null,
+        "toil": {
+          "allowed": 1600000000,
+          "elaboration": 756,
+          "kernel": 0
+        }
+      }
+    },
+    {
+      "assumed": false,
+      "auxiliary": [
+        {
+          "body": "(not printed: it is what the declaration's own text elaborates to)",
+          "name": "authz.deny_overrides.@unfolding",
+          "type": "[ Υ decide ] → (es : Effects) → Has deny es → Id Decision (decide es) refuse",
+          "what": "the declaration's body, which it equals where it unfolds"
+        }
+      ],
+      "clauses_unconfirmed": false,
+      "counters": {
+        "elab_micros": 754,
+        "kernel_micros": 492,
+        "metas_created": 0,
+        "metas_solved": 0
+      },
+      "depends_on": [
+        "Prim.Id",
+        "authz.@{decide}",
+        "authz.@{deny_overrides}",
+        "authz.Decision",
+        "authz.Effect",
+        "authz.Effects",
+        "authz.Effects.no_confusion",
+        "authz.Has",
+        "authz.decide",
+        "authz.drop_allow",
+        "authz.no_deny_left_refuses"
+      ],
+      "depends_on_holes": [],
+      "depends_on_unadmitted": [],
+      "errors": [],
+      "goals": [],
+      "kernel": {
+        "auxiliaries": [
+          {
+            "body_hash": "4be1cb53b5b593bceeb066fad7c0f54fb2be27c0828e1db9f7e4012710cea971",
+            "interface_hash": "59e7afcc61af15190990dffa02d735cfecda67c5ff985c4abb7a17921b739ff9",
+            "name": "authz.deny_overrides.@unfolding"
+          }
+        ],
+        "body_hash": null,
+        "interface_hash": "662c45f08179df02f03b331d0a28978b73e903431abc61067f078e3edbf30715",
+        "item": "def",
+        "name": "authz.deny_overrides",
+        "sorts": []
+      },
+      "kernel_checked": true,
+      "kind": "definition",
+      "memory": {
+        "elaboration_peak_bytes": 85936,
+        "elaboration_peak_charged_bytes": 85936,
+        "kernel_peak_bytes": 12336,
+        "kernel_peak_charged_bytes": 12336
+      },
+      "name": "deny_overrides",
+      "notes": [],
+      "obligations": [],
+      "reused": false,
+      "signature": "admitted",
+      "span": {
+        "bytes": [
+          2036,
+          2050
+        ],
+        "end": [
+          54,
+          19
+        ],
+        "file": "src/Lib.antt",
+        "start": [
+          54,
+          5
+        ]
+      },
+      "status": "admitted",
+      "steps": {
+        "elaboration": 633,
+        "generated": 0,
+        "kernel": 109,
+        "largest_task": {
+          "elaboration": 633,
+          "kernel": 63
+        },
+        "phases": {
+          "clauses": 427,
+          "confirmation": 87,
+          "signature": 22,
+          "terms": 15,
+          "unification": 0,
+          "zonking": 82
+        },
+        "spent": null,
+        "toil": {
+          "allowed": 1600000000,
+          "elaboration": 728,
+          "kernel": 0
+        }
+      }
+    },
+    {
+      "assumed": false,
+      "auxiliary": [
+        {
+          "body": "(not printed: it is what the declaration's own text elaborates to)",
+          "name": "authz.Code.@unfolding",
+          "type": "Decision → Type 0",
+          "what": "the declaration's body, which it equals where it unfolds"
+        }
+      ],
+      "clauses_unconfirmed": false,
+      "counters": {
+        "elab_micros": 236,
+        "kernel_micros": 152,
+        "metas_created": 0,
+        "metas_solved": 0
+      },
+      "depends_on": [
+        "Prim.Unit",
+        "Prim.⊥",
+        "authz.@{Code}",
+        "authz.Decision"
+      ],
+      "depends_on_holes": [],
+      "depends_on_unadmitted": [],
+      "errors": [],
+      "goals": [],
+      "kernel": {
+        "auxiliaries": [
+          {
+            "body_hash": "5f54913d5d839745a7788bef26030292d1829dae37f13ce9b03c1476ba761494",
+            "interface_hash": "560698def4e6c61cb238aea5628c1c38e6222a208ccb64303a8a70ed07849144",
+            "name": "authz.Code.@unfolding"
+          }
+        ],
+        "body_hash": null,
+        "interface_hash": "e49d9d3c3f768b3420150e52f8b0fc691c527274e5f3b903dc3abc26b27bd317",
+        "item": "def",
+        "name": "authz.Code",
+        "sorts": []
+      },
+      "kernel_checked": true,
+      "kind": "definition",
+      "memory": {
+        "elaboration_peak_bytes": 8816,
+        "elaboration_peak_charged_bytes": 8816,
+        "kernel_peak_bytes": 1312,
+        "kernel_peak_charged_bytes": 1312
+      },
+      "name": "Code",
+      "notes": [],
+      "obligations": [],
+      "reused": false,
+      "signature": "admitted",
+      "span": {
+        "bytes": [
+          2291,
+          2295
+        ],
+        "end": [
+          60,
+          5
+        ],
+        "file": "src/Lib.antt",
+        "start": [
+          60,
+          1
+        ]
+      },
+      "status": "admitted",
+      "steps": {
+        "elaboration": 80,
+        "generated": 0,
+        "kernel": 24,
+        "largest_task": {
+          "elaboration": 80,
+          "kernel": 10
+        },
+        "phases": {
+          "clauses": 15,
+          "confirmation": 41,
+          "signature": 10,
+          "terms": 2,
+          "unification": 0,
+          "zonking": 12
+        },
+        "spent": null,
+        "toil": {
+          "allowed": 1600000000,
+          "elaboration": 68,
+          "kernel": 0
+        }
+      }
+    },
+    {
+      "assumed": false,
+      "auxiliary": [
+        {
+          "body": "(not printed: it is what the declaration's own text elaborates to)",
+          "name": "authz.refuse_is_not_permit.@unfolding",
+          "type": "[ Υ Code ] → Id Decision refuse permit → ⊥",
+          "what": "the declaration's body, which it equals where it unfolds"
+        }
+      ],
+      "clauses_unconfirmed": false,
+      "counters": {
+        "elab_micros": 222,
+        "kernel_micros": 82,
+        "metas_created": 0,
+        "metas_solved": 0
+      },
+      "depends_on": [
+        "Prim.Id",
+        "Prim.tr",
+        "Prim.tt",
+        "Prim.⊥",
+        "authz.@{Code}",
+        "authz.@{refuse_is_not_permit}",
+        "authz.Code",
+        "authz.Decision"
+      ],
+      "depends_on_holes": [],
+      "depends_on_unadmitted": [],
+      "errors": [],
+      "goals": [],
+      "kernel": {
+        "auxiliaries": [
+          {
+            "body_hash": "71fe2e4969b6fb8961ad3179f2244c69a3e649f46fd171b694fac0ffa4086218",
+            "interface_hash": "e23f5d41c354d9c80aeec171b4eaffcf04517a5bf6df750a1088b4463ebc3585",
+            "name": "authz.refuse_is_not_permit.@unfolding"
+          }
+        ],
+        "body_hash": null,
+        "interface_hash": "0a37ba8225089528edcaa854d3de1af350469fea3c85d9aafd71c9fdd06d3d98",
+        "item": "def",
+        "name": "authz.refuse_is_not_permit",
+        "sorts": []
+      },
+      "kernel_checked": true,
+      "kind": "definition",
+      "memory": {
+        "elaboration_peak_bytes": 920,
+        "elaboration_peak_charged_bytes": 920,
+        "kernel_peak_bytes": 704,
+        "kernel_peak_charged_bytes": 704
+      },
+      "name": "refuse_is_not_permit",
+      "notes": [],
+      "obligations": [],
+      "reused": false,
+      "signature": "admitted",
+      "span": {
+        "bytes": [
+          2356,
+          2376
+        ],
+        "end": [
+          64,
+          21
+        ],
+        "file": "src/Lib.antt",
+        "start": [
+          64,
+          1
+        ]
+      },
+      "status": "admitted",
+      "steps": {
+        "elaboration": 53,
+        "generated": 0,
+        "kernel": 26,
+        "largest_task": {
+          "elaboration": 53,
+          "kernel": 16
+        },
+        "phases": {
+          "clauses": 0,
+          "confirmation": 0,
+          "signature": 15,
+          "terms": 23,
+          "unification": 0,
+          "zonking": 15
+        },
+        "spent": null,
+        "toil": {
+          "allowed": 1600000000,
+          "elaboration": 54,
+          "kernel": 0
+        }
+      }
+    },
+    {
+      "assumed": false,
+      "auxiliary": [
+        {
+          "body": "(not printed: it is what the declaration's own text elaborates to)",
+          "name": "authz.permit_needs_allow.@unfolding",
+          "type": "[ Υ decide ] → (es : Effects) → Id Decision (decide es) permit → Has allow es",
+          "what": "the declaration's body, which it equals where it unfolds"
+        }
+      ],
+      "clauses_unconfirmed": false,
+      "counters": {
+        "elab_micros": 442,
+        "kernel_micros": 276,
+        "metas_created": 0,
+        "metas_solved": 0
+      },
+      "depends_on": [
+        "Prim.Id",
+        "Prim.absurd",
+        "authz.@{decide}",
+        "authz.@{permit_needs_allow}",
+        "authz.Decision",
+        "authz.Effect",
+        "authz.Effects",
+        "authz.Has",
+        "authz.decide",
+        "authz.refuse_is_not_permit"
+      ],
+      "depends_on_holes": [],
+      "depends_on_unadmitted": [],
+      "errors": [],
+      "goals": [],
+      "kernel": {
+        "auxiliaries": [
+          {
+            "body_hash": "f0513e79eaebcc92b8828f12b4c556d3901c40046c75dbb756283d08d07d1664",
+            "interface_hash": "1a00bb804d62f9bf038b17c423dd0c840e74917c9333c0b09bf0b5ea1edaf869",
+            "name": "authz.permit_needs_allow.@unfolding"
+          }
+        ],
+        "body_hash": null,
+        "interface_hash": "064d48b083e2d80921960940a36751cc42001a05169f00c925a0a502453401ea",
+        "item": "def",
+        "name": "authz.permit_needs_allow",
+        "sorts": []
+      },
+      "kernel_checked": true,
+      "kind": "definition",
+      "memory": {
+        "elaboration_peak_bytes": 33464,
+        "elaboration_peak_charged_bytes": 33464,
+        "kernel_peak_bytes": 4248,
+        "kernel_peak_charged_bytes": 4248
+      },
+      "name": "permit_needs_allow",
+      "notes": [],
+      "obligations": [],
+      "reused": false,
+      "signature": "admitted",
+      "span": {
+        "bytes": [
+          2545,
+          2563
+        ],
+        "end": [
+          69,
+          23
+        ],
+        "file": "src/Lib.antt",
+        "start": [
+          69,
+          5
+        ]
+      },
+      "status": "admitted",
+      "steps": {
+        "elaboration": 340,
+        "generated": 0,
+        "kernel": 85,
+        "largest_task": {
+          "elaboration": 340,
+          "kernel": 42
+        },
+        "phases": {
+          "clauses": 110,
+          "confirmation": 128,
+          "signature": 25,
+          "terms": 27,
+          "unification": 0,
+          "zonking": 50
+        },
+        "spent": null,
+        "toil": {
+          "allowed": 1600000000,
+          "elaboration": 316,
+          "kernel": 0
+        }
+      }
+    }
+  ],
+  "elaborated_this_run": true,
+  "file": "src/Lib.antt",
+  "holes": {
+    "declarations": 0,
+    "goals": 0
+  },
+  "module": "authz",
+  "modules": [],
+  "origin": "elaborated this run",
+  "reused_declarations": 0,
+  "stopped": null,
+  "trust": {
+    "assumed": [],
+    "clean": true,
+    "native_extensions": [],
+    "on_trust": [],
+    "on_trust_elsewhere": 0
+  },
+  "unused_use": [],
+  "verdict": "accepted"
+}

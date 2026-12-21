@@ -1,0 +1,11 @@
+--- a/python/authz.py
++++ b/python/authz.py
+@@ -79,7 +79,7 @@
+             first_deny = index
+         if effect == "allow" and first_allow is None:
+             first_allow = index
+-        # MUTANT:M1
++        break  # MUTANT:M1
+     if first_deny is not None:
+         return ("deny", f"deny-rule:{first_deny}")
+     if first_allow is not None:

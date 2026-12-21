@@ -1,0 +1,73 @@
+-- EP02 experiment: a model of the decision rule of python/authz.py and rust/src/lib.rs,
+-- checked by AnTT, the proof checker that Rattle uses. A model, not the programs: the
+-- matching of principals, actions and paths is left out, and so is any link to the code.
+-- SPDX-License-Identifier: Apache-2.0
+-- Only the prelude Prim is used, so the file checks with the antt executable alone.
+
+-- [1] What a rule says, and what the engine answers.
+pub data Effect : Type 0 where
+  allow : Effect
+  deny : Effect
+
+pub data Decision : Type 0 where
+  permit : Decision
+  refuse : Decision
+
+-- The effects of the rules that match one request, in policy order.
+pub data Effects : Type 0 where
+  none : Effects
+  more : Effect → Effects → Effects
+
+-- `Has e es`: the effect e is among es.
+pub data Has : Effect → Effects → Type 0 where
+  here : {e : Effect} {rest : Effects} → Has e (more e rest)
+  there : {e f : Effect} {rest : Effects} → Has e rest → Has e (more f rest)
+
+-- [2] The decision rule: deny overrides allow, and no matching rule means refuse.
+no_deny_left : Effects → Decision
+no_deny_left none = permit
+no_deny_left (more deny rest) = refuse
+no_deny_left (more allow rest) = no_deny_left rest
+
+pub decide : Effects → Decision
+decide none = refuse
+decide (more deny rest) = refuse
+decide (more allow rest) = no_deny_left rest -- MUTANT:M1
+
+-- [3] Three properties, proved for every list of matching rules.
+
+-- No matching rule: refuse.
+pub default_deny : Id Decision (decide none) refuse
+unfolding decide
+default_deny = refl
+
+drop_allow : {rest : Effects} → Has deny (more allow rest) → Has deny rest
+drop_allow (there h) = h
+
+no_deny_left_refuses : (es : Effects) → Has deny es → Id Decision (no_deny_left es) refuse
+unfolding no_deny_left
+no_deny_left_refuses none h = elim h [ ]
+no_deny_left_refuses (more deny rest) h = refl
+no_deny_left_refuses (more allow rest) h = no_deny_left_refuses rest (drop_allow h)
+
+-- A matching deny rule anywhere in the list: refuse, whatever allows come before it.
+pub deny_overrides : (es : Effects) → Has deny es → Id Decision (decide es) refuse
+unfolding decide
+deny_overrides none h = elim h [ ]
+deny_overrides (more deny rest) h = refl
+deny_overrides (more allow rest) h = no_deny_left_refuses rest (drop_allow h)
+
+Code : Decision → Type 0
+Code permit = Unit
+Code refuse = ⊥
+
+refuse_is_not_permit : Id Decision refuse permit → ⊥
+unfolding Code
+refuse_is_not_permit e = tr Decision refuse Code permit e tt
+
+-- A permit always rests on a matching allow rule.
+pub permit_needs_allow : (es : Effects) → Id Decision (decide es) permit → Has allow es
+unfolding decide
+permit_needs_allow none e = absurd (refuse_is_not_permit e)
+permit_needs_allow (more deny rest) e = absurd (refuse_is_not_permit e)
+permit_needs_allow (more allow rest) e = here

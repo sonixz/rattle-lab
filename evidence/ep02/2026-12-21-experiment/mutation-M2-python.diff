@@ -1,0 +1,11 @@
+--- a/python/authz.py
++++ b/python/authz.py
+@@ -32,7 +32,7 @@
+ 
+ def covers(prefix, segments):
+     """True if the rule's prefix covers the path, by whole segments."""
+-    return segments[: len(prefix)] == prefix  # MUTANT:M2
++    return "/".join(segments).startswith("/".join(prefix))  # MUTANT:M2
+ 
+ 
+ def load_policy(text):

@@ -1,0 +1,11 @@
+--- a/rust/src/lib.rs
++++ b/rust/src/lib.rs
+@@ -117,7 +117,7 @@
+         if rule.allow && first_allow.is_none() {
+             first_allow = Some(index);
+         }
+-        // MUTANT:M1
++        break; // MUTANT:M1
+     }
+     if let Some(index) = first_deny {
+         return ("deny".into(), format!("deny-rule:{index}"));

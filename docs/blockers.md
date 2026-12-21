@@ -5,8 +5,8 @@
 ## In two minutes
 
 - **Episode 1:** the content blockers F1–F4 are fixed on the branches, and the four-branch dry-run exits 0 for the first time ([evidence](../evidence/integration/2026-12-21-dry-run-loop-007.md)). What is left is human: editorial reads design's ten claim resolutions (F5), and the owner listens and watches (F6). After that come the owner's decisions and the merge loop.
-- **Episode 2:** nothing is blocked yet that costs money. The Rattle part has no run (E1), and the subject change must be confirmed against the pilot plan (E4).
-- **Site and blog:** merging to `main` publishes, so blog work waits on the plan's decisions (P1–P4).
+- **Episode 2:** the experiment is measured (loop 008). The Rattle part has an AnTT proof of a model but no Rattle run (E1, E7); the pilot slot is still to confirm (E4).
+- **Site and blog:** a blog exists since loop 008, under the owner's authorization to publish code, blog and site after the secret checks; video stays out (P4).
 
 ## Episode 1 · factual
 
@@ -34,23 +34,25 @@
 
 ## Episode 2
 
-| #   | Blocker                                                                                                   | State           | Evidence                                                             | Who unblocks                   |
-| --- | --------------------------------------------------------------------------------------------------------- | --------------- | -------------------------------------------------------------------- | ------------------------------ |
-| E1  | No Rattle program has been built or run by the lab: the Rattle part can only quote upstream               | **open**        | [STATUS](../STATUS.md); preflight `not_ready`                        | owner (host and approval), G3  |
-| E2  | Upstream states no Python interoperability; the episode must not imply one                                | **open**, rule  | [source quotes](../evidence/ep02/2026-12-21-source-quotes.md) U8, U9 | editorial, in the script       |
-| E3  | No Python or Rust run of the episode's example is recorded                                                | **open**        | none yet; gate G2 of the [roadmap](ep02-roadmap.md#gates)            | integrator or editorial (free) |
-| E4  | The pilot plan's episode 2 is "Briefing the Contractor"; the owner now names episode 2 Python/Rust/Rattle | **open**        | [pilot plan](episodes-pilot.md), D28                                 | owner                          |
-| E5  | No credit cap for episode 2                                                                               | **open**        | owner's directive of 2026-12-21: no audio generation                 | owner, gate G6                 |
-| E6  | The Python and Rust pages quoted are current versions, not pinned                                         | **open**, minor | source quotes, Limits                                                | editorial records the versions |
+| #   | Blocker                                                                                                                           | State           | Evidence                                                              | Who unblocks                            |
+| --- | --------------------------------------------------------------------------------------------------------------------------------- | --------------- | --------------------------------------------------------------------- | --------------------------------------- |
+| E1  | No Rattle program has been built or run by the lab: the Rattle part quotes upstream and shows an AnTT proof of a model (loop 008) | **open**        | [STATUS](../STATUS.md); preflight `not_ready`                         | owner (host and approval), G3           |
+| E2  | Upstream states no Python interoperability; the episode must not imply one                                                        | **open**, rule  | [source quotes](../evidence/ep02/2026-12-21-source-quotes.md) U8, U9  | editorial, in the script                |
+| E3  | No Python or Rust run of the episode's example was recorded                                                                       | **closed**      | [loop 008 experiment](../evidence/ep02/2026-12-21-experiment.md)      | —                                       |
+| E4  | The pilot plan's episode 2 is "Briefing the Contractor"; the owner now names episode 2 Python/Rust/Rattle                         | **open**        | [pilot plan](episodes-pilot.md), D28                                  | owner                                   |
+| E5  | No credit cap for episode 2                                                                                                       | **open**        | owner's directive of 2026-12-21: no audio generation                  | owner, gate G6                          |
+| E6  | The Python and Rust pages quoted are current versions, not pinned                                                                 | **open**, minor | source quotes, Limits                                                 | editorial records the versions          |
+| E7  | The AnTT proof is about a hand-written model of the decision step; nothing links it to the code, and path checks are not modelled | **open**, limit | [experiment limits](../evidence/ep02/2026-12-21-experiment.md#limits) | said in every text that cites the proof |
 
 ## Site and blog
 
-| #   | Blocker                                                                                  | State          | Evidence                                        | Who unblocks                    |
-| --- | ---------------------------------------------------------------------------------------- | -------------- | ----------------------------------------------- | ------------------------------- |
-| P1  | Merging to `main` publishes the site: the Pages workflow deploys on every push to `main` | **open**, rule | [`pages.yml`](../.github/workflows/pages.yml)   | owner approves each publication |
-| P2  | Editorial and design were both asked for site work; `public/` belongs to the integrator  | **open**       | [ownership](integration.md#who-owns-what), D29  | owner                           |
-| P3  | No blog structure exists in `public/`                                                    | **open**       | audit, deliverables table                       | integrator, after P2            |
-| P4  | No video host is chosen; no video may be published                                       | **open**       | owner's directives of 2026-12-20 and 2026-12-21 | owner                           |
+| #   | Blocker                                                                                                                                                                                                                                                                              | State                              | Evidence                                                                                                           | Who unblocks                    |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------- |
+| P1  | Merging to `main` publishes the site: the Pages workflow deploys on every push to `main`                                                                                                                                                                                             | **closed** for code, blog and site | owner, 2026-12-21: published after the secret checks; no media, render or ElevenLabs (D33)                         | —                               |
+| P2  | Editorial and design were both asked for site work; `public/` belongs to the integrator                                                                                                                                                                                              | **open**                           | [ownership](integration.md#who-owns-what), D29                                                                     | owner                           |
+| P3  | No blog structure existed in `public/`                                                                                                                                                                                                                                               | **closed**                         | `public/blog/`, loop 008                                                                                           | —                               |
+| P4  | No video host is chosen; no video may be published                                                                                                                                                                                                                                   | **open**                           | owner's directives of 2026-12-20 and 2026-12-21                                                                    | owner                           |
+| P5  | Design's branch proposes `public/episode-01.html` (episode 1's approved words as a page) and edits to `watch.html`, outside its folder, and asks whether to publish before the film is approved. The only \"yes\" seen was an unsent, prefilled terminal text, which is not approval | **open**                           | design's `HANDOFF.md` (loop 007d); [handoff](handoffs/2026-12-21-ep02-evidence.md#rules-in-force-owner-2026-12-21) | owner, then integrator at merge |
 
 ## How this register is kept
 

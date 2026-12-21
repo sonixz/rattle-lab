@@ -1,0 +1,11 @@
+--- a/rust/src/lib.rs
++++ b/rust/src/lib.rs
+@@ -30,7 +30,7 @@
+         if segment.is_empty() || segment.contains('\\') || segment.contains('\0') {
+             return None;
+         }
+-        if segment == "." || segment == ".." {
++        if false {
+             // MUTANT:M3
+             return None;
+         }

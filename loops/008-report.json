@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "loop0.report/1",
+  "projectId": "rattle-lab",
+  "loopId": "loop-008",
+  "summary": "Ran episode 2's experiment on the maintainer host with no network, cost or system change. One minimal file authorization engine (deny overrides allow, deny by default, clean absolute paths, whole-segment prefixes) written in Python and in Rust with no dependencies, reading one shared policy, 32 cases with expected decision and reason, and 6 invalid policies. Both suites pass; both programs answer 32 shared and 5,000 generated requests byte for byte the same. Three logical mutations (first match wins; raw string prefix; '.'/'..' accepted), applied to both languages, all compile and keep their types, and the shared tests catch each one on exactly the same cases in both. A model of the decision step in AnTT proves default_deny, deny_overrides and permit_needs_allow, accepted by both kernels (new and proved) with no axiom; with mutation M1 applied, AnTT refuses deny_overrides. The proof is about a hand-written model, not the code, and does not cover path checks. No Rattle program: no compiler on the host, none published, and the bootstrap needs 32 GiB (host 15.5). Evidence mapped to editorial's slots E01-E10, handoff to editorial and design on main; blog opened with one lab note; CI runs the experiment. Audience set to software architects and AI orchestrators (D31); publication of code, blog and site after secret checks authorized (D33).",
+  "delivered": [
+    "experiments/ep02-file-authz: Python and Rust engines, shared vectors, shared tests, tools/experiment.py, AnTT model with three proofs",
+    "evidence/ep02/2026-12-21-experiment.md with 23 raw files and run.json (local paths masked)",
+    "evidence/ep02/2026-12-21-rattle-toolchain-audit.md",
+    "docs/handoffs/2026-12-21-ep02-evidence.md for editorial and design",
+    "public/blog/ (index and first lab note), footer link on every page, Experiments entry; tests/unit/blog.test.mjs; e2e pages",
+    "CI step running the experiment; .gitignore for build output",
+    "EP02 roadmap, blockers (E3, P1, P3 closed; E7, P5 added), blog plan, DECISIONS D31-D33, STATUS, CHANGELOG, roadmap, ARCHITECTURE, README, devlog/loop-008.html"
+  ],
+  "changedFiles": [
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    "ARCHITECTURE.md",
+    "CHANGELOG.md",
+    "DECISIONS.md",
+    "README.md",
+    "STATUS.md",
+    "devlog/index.html",
+    "devlog/loop-008.html",
+    "docs/blockers.md",
+    "docs/ep02-roadmap.md",
+    "docs/handoffs/2026-12-21-ep02-evidence.md",
+    "docs/pages-blog-plan.md",
+    "docs/roadmap.md",
+    "evidence/ep02/2026-12-21-experiment.md",
+    "evidence/ep02/2026-12-21-experiment/antt-check-model.txt",
+    "evidence/ep02/2026-12-21-experiment/antt-check-mutant-M1.txt",
+    "evidence/ep02/2026-12-21-experiment/antt-core-both-kernels.txt",
+    "evidence/ep02/2026-12-21-experiment/antt-report-model.json",
+    "evidence/ep02/2026-12-21-experiment/build-rust-release.txt",
+    "evidence/ep02/2026-12-21-experiment/cases-python.txt",
+    "evidence/ep02/2026-12-21-experiment/cases-rust.txt",
+    "evidence/ep02/2026-12-21-experiment/mutation-M1-antt.diff",
+    "evidence/ep02/2026-12-21-experiment/mutation-M1-python-tests.txt",
+    "evidence/ep02/2026-12-21-experiment/mutation-M1-python.diff",
+    "evidence/ep02/2026-12-21-experiment/mutation-M1-rust-tests.txt",
+    "evidence/ep02/2026-12-21-experiment/mutation-M1-rust.diff",
+    "evidence/ep02/2026-12-21-experiment/mutation-M2-python-tests.txt",
+    "evidence/ep02/2026-12-21-experiment/mutation-M2-python.diff",
+    "evidence/ep02/2026-12-21-experiment/mutation-M2-rust-tests.txt",
+    "evidence/ep02/2026-12-21-experiment/mutation-M2-rust.diff",
+    "evidence/ep02/2026-12-21-experiment/mutation-M3-python-tests.txt",
+    "evidence/ep02/2026-12-21-experiment/mutation-M3-python.diff",
+    "evidence/ep02/2026-12-21-experiment/mutation-M3-rust-tests.txt",
+    "evidence/ep02/2026-12-21-experiment/mutation-M3-rust.diff",
+    "evidence/ep02/2026-12-21-experiment/run.json",
+    "evidence/ep02/2026-12-21-experiment/tests-python.txt",
+    "evidence/ep02/2026-12-21-experiment/tests-rust.txt",
+    "evidence/ep02/2026-12-21-rattle-toolchain-audit.md",
+    "experiments/ep02-file-authz/README.md",
+    "experiments/ep02-file-authz/antt/antt-project.json",
+    "experiments/ep02-file-authz/antt/src/Lib.antt",
+    "experiments/ep02-file-authz/python/authz.py",
+    "experiments/ep02-file-authz/python/test_authz.py",
+    "experiments/ep02-file-authz/rust/Cargo.lock",
+    "experiments/ep02-file-authz/rust/Cargo.toml",
+    "experiments/ep02-file-authz/rust/src/lib.rs",
+    "experiments/ep02-file-authz/rust/src/main.rs",
+    "experiments/ep02-file-authz/rust/tests/vectors.rs",
+    "experiments/ep02-file-authz/tools/experiment.py",
+    "experiments/ep02-file-authz/vectors/bad-policies/dotdot-prefix.tsv",
+    "experiments/ep02-file-authz/vectors/bad-policies/empty-principal.tsv",
+    "experiments/ep02-file-authz/vectors/bad-policies/relative-prefix.tsv",
+    "experiments/ep02-file-authz/vectors/bad-policies/three-fields.tsv",
+    "experiments/ep02-file-authz/vectors/bad-policies/unknown-action.tsv",
+    "experiments/ep02-file-authz/vectors/bad-policies/unknown-effect.tsv",
+    "experiments/ep02-file-authz/vectors/cases.tsv",
+    "experiments/ep02-file-authz/vectors/policy.tsv",
+    "loops/008-mission.md",
+    "loops/008-report.json",
+    "public/404.html",
+    "public/about.html",
+    "public/blog/2026-12-21-one-rule-three-checks.html",
+    "public/blog/index.html",
+    "public/concepts.html",
+    "public/evidence.html",
+    "public/experiments.html",
+    "public/index.html",
+    "public/learn.html",
+    "public/research.html",
+    "public/roadmap.html",
+    "public/watch.html",
+    "tests/e2e/site.spec.mjs",
+    "tests/unit/blog.test.mjs"
+  ],
+  "decisions": [
+    "Confirmed by the owner: audience is software architects and AI orchestrators (D31).",
+    "Confirmed by the owner: code, blog and site published after secret checks; no media, render or ElevenLabs; prefilled terminal text is not approval (D33).",
+    "Proposed: runnable experiments live in experiments/<name>/ with CI tests and evidence (D32).",
+    "Taken in the loop: the AnTT proof targets a model of the decision step, since no Rattle compiler can be built here; stated as a limit everywhere it is cited."
+  ],
+  "tests": [
+    {
+      "command": "python3 experiments/ep02-file-authz/tools/experiment.py --antt <antt> --antt-core <antt-core> --out-dir evidence/ep02/2026-12-21-experiment (RUSTUP_TOOLCHAIN=nightly-2026-08-15)",
+      "result": "passed",
+      "notes": "Exit 0. Python 3 tests OK; Rust 3 tests OK (debug); outputs identical on 32 shared (10 allow, 22 deny) and 5,000 generated (212 allow, 4,788 deny); M1 caught by c07 c08 c11 c15, M2 by c19 c20, M3 by c23 c24 c31 and dotdot-prefix.tsv, the same in both languages; every mutant compiles. AnTT: 13 declarations admitted, verdict accepted, trust clean; both kernels 66 items passed, no axiom; mutant M1 exit 1, deny_overrides refused (TypeMismatch). evidence/ep02/2026-12-21-experiment.md"
+    },
+    {
+      "command": "README commands as written: (cd python && python3 -m unittest -v); (cd rust && cargo test --offline); python3 tools/experiment.py",
+      "result": "failed",
+      "notes": "Without RUSTUP_TOOLCHAIN, cargo fails on this host (rustup has no default toolchain) and the tool crashed with a traceback. Fixed: README names the variable; the tool now exits 1 with a message. Rerun with RUSTUP_TOOLCHAIN set: all three passed."
+    },
+    {
+      "command": "Same commands with RUSTUP_TOOLCHAIN set, after the fix",
+      "result": "passed",
+      "notes": "unittest OK; cargo test 3 passed; experiment exit 0."
+    },
+    {
+      "command": "Development runs of the mutation step with one shared cargo build folder",
+      "result": "failed",
+      "notes": "Cargo reused M1's test binary for M2 and M3 (same_cases_caught false). Fixed by a build folder per mutant; the recorded run is after the fix."
+    },
+    {
+      "command": "rustup/bazel/rattle/gh release list/meminfo audit commands",
+      "result": "passed",
+      "notes": "Recorded in evidence/ep02/2026-12-21-rattle-toolchain-audit.md: nightly only, no musl target, no bazel, no rattle, no release, 15.5 GiB."
+    },
+    {
+      "command": "Rattle compiler bootstrap or build of the engine in Rattle",
+      "result": "not_run",
+      "notes": "Needs 32 GiB, 4-6 h, musl target and network; raising WSL memory is a system change the owner ruled out; no prebuilt binary."
+    },
+    {
+      "command": "npm run check (Node 24)",
+      "result": "passed",
+      "notes": "format, lint (31 Mermaid), typecheck, 31 unit tests (incl. blog rules and no media in public/), 837 links, 62 e2e passed, 2 skipped."
+    },
+    {
+      "command": "Playwright Chromium flow, desktop 1280 and phone 390: footer Lab notes -> blog index -> note; Experiments -> note; scrollWidth",
+      "result": "passed",
+      "notes": "One click to the blog, two to the note; scrollWidth equals viewport on both; evidence link points to evidence/ep02/2026-12-21-experiment.md on GitHub."
+    },
+    {
+      "command": "gitleaks dir . and gitleaks git . (8.30.1); privacy grep",
+      "result": "passed",
+      "notes": "No leaks; only the dry-run script's own generic pattern."
+    },
+    {
+      "command": "CI on GitHub with the new experiment step",
+      "result": "not_run",
+      "notes": "Runs after the push; recorded in the follow-up commit."
+    }
+  ],
+  "blockers": [
+    "E1/E7: no Rattle program; the AnTT proof covers a model of the decision step only.",
+    "F5: editorial review of design's EP01 claim sentences; F6: owner listens and watches.",
+    "P5: design's proposed public/episode-01.html and watch.html wait for the owner's explicit answer and a merge review.",
+    "M3: D26-D30 and D32 wait for the owner."
+  ],
+  "remainingWork": [
+    "Editorial fills EP02 slots E01-E10 from the evidence; owner approves the words.",
+    "Review design's site proposals at merge time.",
+    "A Rattle proof of the program itself needs a 32 GiB host and the owner's approval.",
+    "Model path checks in AnTT (M2, M3 counterparts) if the episode needs them."
+  ],
+  "recommendedNextSteps": [
+    "Owner: answer design's question on publishing episode 1's text page, explicitly.",
+    "Owner: decide D26-D30 and D32.",
+    "Owner: decide whether a paid 32 GiB host is worth a real Rattle build of the engine."
+  ],
+  "reportedAt": "2026-12-21T15:40:00Z",
+  "submittedBy": "Claude Code (Claude Opus 5.5)",
+  "cost": {
+    "durationSeconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "usd": null
+  }
+}

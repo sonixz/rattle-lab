@@ -1,0 +1,34 @@
+# EP02 shared cases: id, principal, action, path, expected decision, expected reason (tab-separated).
+# Both implementations must give exactly the decision and the reason.
+c01	alice	read	/public/readme.txt	allow	allow-rule:1
+c02	dave	read	/public	allow	allow-rule:1
+c03	dave	write	/public/readme.txt	deny	no-matching-rule
+c04	alice	read	/projects/alpha/plan.md	allow	allow-rule:2
+c05	alice	write	/projects/alpha/plan.md	allow	allow-rule:3
+c06	alice	delete	/projects/alpha/plan.md	deny	no-matching-rule
+c07	alice	read	/projects/alpha/secrets/key	deny	deny-rule:4
+c08	alice	write	/projects/alpha/secrets	deny	deny-rule:4
+c09	ops	read	/projects/alpha/secrets/key	deny	deny-rule:4
+c10	bob	read	/projects/beta/notes.md	allow	allow-rule:5
+c11	bob	read	/projects/alpha/plan.md	deny	deny-rule:6
+c12	bob	read	/projects/alpha/secrets/key	deny	deny-rule:4
+c13	bob	write	/projects/beta/notes.md	deny	no-matching-rule
+c14	ops	delete	/tmp/old.log	allow	allow-rule:7
+c15	ops	delete	/backups/db.dump	deny	deny-rule:8
+c16	ops	read	/backups/db.dump	allow	allow-rule:7
+c17	ops	write	/	allow	allow-rule:7
+c18	carol	write	/data/pub/a.csv	allow	allow-rule:9
+c19	carol	write	/data/public/a.csv	deny	no-matching-rule
+c20	dave	read	/publicity/plan.md	deny	no-matching-rule
+c21	carol	write	/data/pub	allow	allow-rule:9
+c22	carol	write	/data	deny	no-matching-rule
+c23	dave	read	/public/../projects/alpha/secrets/key	deny	invalid-path
+c24	alice	read	/public/./readme.txt	deny	invalid-path
+c25	alice	read	public/readme.txt	deny	invalid-path
+c26	alice	read	/public//readme.txt	deny	invalid-path
+c27	alice	read	/public/	deny	invalid-path
+c28	alice	read	/public/a\b	deny	invalid-path
+c29	alice	execute	/public/readme.txt	deny	invalid-action
+c30	alice	*	/public/readme.txt	deny	invalid-action
+c31	ops	read	/public/../backups/db.dump	deny	invalid-path
+c32	mallory	read	/projects/alpha	deny	no-matching-rule

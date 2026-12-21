@@ -53,6 +53,27 @@
         <ol class="runs">
           <li class="run">
             <div class="run-head">
+              <h2>Do tests and a proof catch the same broken access rule?</h2>
+              <span class="status measured">measured · 2026-12-21</span>
+            </div>
+            <p>
+              One file authorization engine, written in Python and in Rust, run on the same 32
+              requests and 5,000 generated ones with identical answers. Three deliberate bugs, the
+              same in both, were each caught by the shared tests on the same cases. A model of the
+              decision rule was proved in AnTT, which refused the proof once the first bug was put
+              into the model. No Rattle program was compiled: the compiler needs 32 GiB to build.
+            </p>
+            <p class="run-links">
+              <a href="blog/2026-12-21-one-rule-three-checks.html">Lab note</a>
+              ·
+              <a
+                href="https://github.com/sonixz/rattle-lab/blob/main/evidence/ep02/2026-12-21-experiment.md"
+                >Results and raw output</a
+              >
+            </p>
+          </li>
+          <li class="run">
+            <div class="run-head">
               <h2>Can the proof checker run on an ordinary machine?</h2>
               <span class="status measured">measured · 2026-12-19</span>
             </div>
@@ -190,6 +211,7 @@
             <li><a href="research.html">Method &amp; sources</a></li>
             <li><a href="roadmap.html">Roadmap</a></li>
             <li><a href="devlog/index.html">Devlog</a></li>
+            <li><a href="blog/index.html">Lab notes</a></li>
           </ul>
         </section>
         <section>

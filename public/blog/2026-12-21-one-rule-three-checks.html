@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>One rule, three checks · Rattle Lab</title>
+    <meta
+      name="description"
+      content="The same file authorization engine in Python and Rust, broken the same way three times, and its decision rule proved in AnTT."
+    />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/css/site.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script type="module" src="../assets/js/site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="../index.html">
+          <img src="../assets/img/mark.svg" alt="" width="34" height="34" />
+          Rattle Lab <small>v0.1</small>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          Menu
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+          <ul>
+            <li><a href="../experiments.html">Experiments</a></li>
+            <li><a href="../watch.html">Watch</a></li>
+            <li><a href="../learn.html">Learn</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="https://github.com/sonixz/rattle-lab">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-head">
+        <div class="wrap">
+          <p class="eyebrow">Lab note · 2026-12-21</p>
+          <h1>One rule, three checks</h1>
+          <p class="lede">
+            An agent proposes a change to an access rule. Tests pass or fail; a proof checker
+            accepts or refuses. What does each one catch, and what does it miss?
+          </p>
+        </div>
+      </div>
+
+      <div class="wrap prose">
+        <p>
+          <strong>Status:</strong> measured on one host, with the command and raw output in the
+          repository. The proof is about a model of the rule, not about the code. No Rattle program
+          was compiled.
+        </p>
+
+        <h2 id="rule">The rule</h2>
+        <p>
+          A small engine decides whether a principal may read, write or delete a file. A deny rule
+          overrides any allow, no matching rule means deny, and a path with <code>.</code> or
+          <code>..</code> in it is refused. A prefix covers a path by whole segments:
+          <code>/data/pub</code> does not cover <code>/data/public</code>.
+        </p>
+
+        <h2 id="twice">Written twice, run on the same inputs</h2>
+        <p>
+          The engine exists in Python and in Rust, with no dependency in either. Both read the same
+          policy and the same 32 requests with their expected answers, and both pass. On those 32
+          and on 5,000 generated requests, their outputs are the same, byte for byte.
+        </p>
+
+        <h2 id="broken">Broken the same way, three times</h2>
+        <p>
+          Each change below was made to both versions. Every mutant still compiles and keeps every
+          type right. The shared tests caught each one, on the same cases in both languages.
+        </p>
+        <section
+          class="table-wrap"
+          tabindex="0"
+          aria-label="Mutations and the cases that caught them"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Mutation</th>
+                <th scope="col">Caught by</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>First matching rule wins, so an earlier allow beats a later deny</td>
+                <td>4 cases, in both</td>
+              </tr>
+              <tr>
+                <td>
+                  Raw string prefix, so <code>/data/pub</code> covers <code>/data/public</code>
+                </td>
+                <td>2 cases, in both</td>
+              </tr>
+              <tr>
+                <td>Paths with <code>.</code> or <code>..</code> accepted</td>
+                <td>3 cases and 1 policy file, in both</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <h2 id="proof">A proof of the rule</h2>
+        <p>
+          The decision step was modelled in AnTT, the proof checker behind Rattle, and three
+          properties were proved for every list of matching rules: no match refuses, a matching deny
+          refuses whatever comes before it, and a permit always rests on an allow. Both of AnTT's
+          kernels accept the proofs, with no axiom. With the first mutation applied to the model,
+          AnTT refuses the proof that deny overrides allow.
+        </p>
+
+        <h2 id="limits">What this does not show</h2>
+        <ul>
+          <li>
+            The tests caught these three mutations because someone wrote cases for them. The proof
+            holds for every list of rules, but only for the model.
+          </li>
+          <li>
+            Nothing links the model to the Python or Rust code, and the model leaves out path
+            checks, where two of the three mutations live.
+          </li>
+          <li>
+            Rattle would prove the program itself. Its compiler needs 32 GiB of memory to build, and
+            this host has 15.5, so no Rattle program was compiled.
+          </li>
+          <li>Times were recorded, but this is not a speed comparison.</li>
+        </ul>
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li>
+            <a
+              href="https://github.com/sonixz/rattle-lab/blob/main/experiments/ep02-file-authz/README.md"
+              >The experiment: code, inputs, how to run it</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://github.com/sonixz/rattle-lab/blob/main/evidence/ep02/2026-12-21-experiment.md"
+              >Results and raw output</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://github.com/sonixz/rattle-lab/blob/main/evidence/ep02/2026-12-21-rattle-toolchain-audit.md"
+              >Rattle toolchain audit</a
+            >
+          </li>
+        </ul>
+        <p><a href="index.html">All lab notes</a></p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <section>
+          <h2>Rattle Lab</h2>
+          <p>
+            An independent lab, not affiliated with Anthropic. Original content under the Apache
+            License 2.0. No tracking, no cookies, no external requests.
+          </p>
+        </section>
+        <section>
+          <h2>Start here</h2>
+          <ul>
+            <li><a href="../experiments.html">Experiments</a></li>
+            <li><a href="../watch.html">Watch</a></li>
+            <li><a href="../learn.html">Learn</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Go deeper</h2>
+          <ul>
+            <li><a href="../concepts.html">Concepts &amp; glossary</a></li>
+            <li><a href="../evidence.html">Evidence board</a></li>
+            <li><a href="../research.html">Method &amp; sources</a></li>
+            <li><a href="../roadmap.html">Roadmap</a></li>
+            <li><a href="../devlog/index.html">Devlog</a></li>
+            <li><a href="index.html">Lab notes</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Source</h2>
+          <ul>
+            <li><a href="https://github.com/sonixz/rattle-lab">Lab repository</a></li>
+            <li><a href="https://github.com/anthropics/rattle">Upstream Rattle</a></li>
+          </ul>
+        </section>
+      </div>
+    </footer>
+  </body>
+</html>

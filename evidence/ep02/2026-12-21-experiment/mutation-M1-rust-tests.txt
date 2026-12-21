@@ -1,0 +1,33 @@
+error: test failed, to rerun pass `--test vectors`
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+.. 2/3
+cases --- FAILED
+
+failures:
+
+---- cases stdout ----
+
+thread 'cases' (882193) panicked at tests/vectors.rs:34:5:
+c07: expected deny deny-rule:4, got allow allow-rule:2
+c08: expected deny deny-rule:4, got allow allow-rule:3
+c11: expected deny deny-rule:6, got allow allow-rule:5
+c15: expected deny deny-rule:8, got allow allow-rule:7
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    cases
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

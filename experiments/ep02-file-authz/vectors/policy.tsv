@@ -1,0 +1,13 @@
+# EP02 shared policy: one rule per line, tab-separated: effect, principal, action, path prefix.
+# effect: allow | deny. principal: a name or *. action: read | write | delete | *.
+# prefix: an absolute path; a rule covers the prefix and everything below it, by whole segments.
+# Rules are numbered from 1 in file order, comments and blank lines not counted.
+allow	*	read	/public
+allow	alice	read	/projects/alpha
+allow	alice	write	/projects/alpha
+deny	*	*	/projects/alpha/secrets
+allow	bob	read	/projects
+deny	bob	*	/projects/alpha
+allow	ops	*	/
+deny	ops	delete	/backups
+allow	carol	write	/data/pub
