@@ -55,18 +55,19 @@ flowchart TB
 
 _Scope: the code in this repository. Last reviewed: 2026-12-19._ Each arrow is a read: nothing writes into `public/` or `devlog/` automatically. `filter.js` holds pure functions and is shared by the browser (`site.js`) and the unit tests. Left out: formatting and HTML/Markdown linters, which read every file.
 
-| Component             | Responsibility                                          | Lives in                                      |
-| --------------------- | ------------------------------------------------------- | --------------------------------------------- |
-| Site pages            | Home, learn, concepts, evidence, research, roadmap, 404 | `public/*.html`                               |
-| Visual system         | Colours, type, status chips, layout; light and dark     | `public/assets/css/site.css`                  |
-| Search and menu       | Progressive enhancement only                            | `public/assets/js/site.js`, `filter.js`       |
-| Labs                  | The curriculum, source of truth for lesson content      | `labs/NN-*/README.md`                         |
-| Preflight             | Read-only host check, text or JSON                      | `scripts/preflight.sh`                        |
-| Site build and server | Assemble `_site/`, serve it locally                     | `scripts/build-site.mjs`, `scripts/serve.mjs` |
-| Checks                | Links, Mermaid, unit and browser tests                  | `scripts/check-*.mjs`, `tests/`               |
-| Experiments           | Code that runs today: shared inputs, tests in CI        | `experiments/<name>/`                         |
-| Evidence              | Recorded outputs behind every measured claim            | `evidence/`                                   |
-| Loop records          | Mission, report, devlog                                 | `loops/`, `devlog/`                           |
+| Component             | Responsibility                                          | Lives in                                                 |
+| --------------------- | ------------------------------------------------------- | -------------------------------------------------------- |
+| Site pages            | Home, learn, concepts, evidence, research, roadmap, 404 | `public/*.html`                                          |
+| Visual system         | Colours, type, status chips, layout; light and dark     | `public/assets/css/site.css`                             |
+| Search and menu       | Progressive enhancement only                            | `public/assets/js/site.js`, `filter.js`                  |
+| Labs                  | The curriculum, source of truth for lesson content      | `labs/NN-*/README.md`                                    |
+| Preflight             | Read-only host check, text or JSON                      | `scripts/preflight.sh`                                   |
+| Site build and server | Assemble `_site/`, serve it locally                     | `scripts/build-site.mjs`, `scripts/serve.mjs`            |
+| Checks                | Links, Mermaid, unit and browser tests                  | `scripts/check-*.mjs`, `tests/`                          |
+| Experiments           | Code that runs today: shared inputs, tests in CI        | `experiments/<name>/`                                    |
+| Episode labs          | One episode's code; a manifest runs it in CI            | `labs/epNN-*/lab.json`, `scripts/check-episode-labs.mjs` |
+| Evidence              | Recorded outputs behind every measured claim            | `evidence/`                                              |
+| Loop records          | Mission, report, devlog                                 | `loops/`, `devlog/`                                      |
 
 Dependency rule: the site never depends on Node.js at run time; Node.js is for checks only.
 

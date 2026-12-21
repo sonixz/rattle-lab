@@ -22,6 +22,7 @@
     "test:links": "node scripts/build-site.mjs && node scripts/check-links.mjs",
     "test:e2e": "node scripts/build-site.mjs && playwright test",
     "preflight": "bash scripts/preflight.sh",
+    "labs:episodes": "node scripts/check-episode-labs.mjs --run",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run test:links && npm run test:e2e"
   },
   "devDependencies": {
