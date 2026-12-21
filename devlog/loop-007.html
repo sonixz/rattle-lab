@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loop 007 — Taking stock before episode 2 · Rattle Lab</title>
+    <meta
+      name="description"
+      content="Rattle Lab Loop 007: an audit of every branch and deliverable, the first clean four-branch dry-run, one blockers register, an episode 2 roadmap and a blog plan."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f4ec;
+        --fg: #142033;
+        --muted: #5b6678;
+        --accent: #a3410b;
+        --card: #ffffff;
+        --line: #d8d1bf;
+        --ok: #0d6b63;
+        --okbg: #d5f1ec;
+        --nr: #8a4b00;
+        --nrbg: #fff1c9;
+        --focus: #1d5fd1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1422;
+          --fg: #ebeef5;
+          --muted: #9aa5bb;
+          --accent: #ffb35c;
+          --card: #152036;
+          --line: #2a3750;
+          --ok: #6fe0d0;
+          --okbg: #0e3532;
+          --nr: #ffd27a;
+          --nrbg: #3a2e0c;
+          --focus: #8fb6ff;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          17px/1.65 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 36px 18px 80px;
+      }
+      h1,
+      h2 {
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 40px);
+        margin: 0 0 6px;
+      }
+      h2 {
+        font-size: 23px;
+        margin: 38px 0 10px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 6px;
+      }
+      a {
+        color: var(--fg);
+        text-decoration-color: var(--accent);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .lead {
+        color: var(--muted);
+        margin-top: 0;
+      }
+      .eyebrow {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 8px;
+      }
+      blockquote {
+        margin: 12px 0;
+        padding: 10px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--card);
+        border-radius: 0 8px 8px 0;
+      }
+      code {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 14px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 0 4px;
+        overflow-wrap: anywhere;
+      }
+      figure {
+        margin: 20px 0;
+      }
+      figure img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        display: block;
+      }
+      figure.phone img {
+        max-width: 300px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      figcaption {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 6px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+      }
+      td,
+      th {
+        border-bottom: 1px solid var(--line);
+        padding: 7px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .ok,
+      .bad,
+      .nr {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 1px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .ok {
+        color: var(--ok);
+        background: var(--okbg);
+      }
+      .bad {
+        color: #8a1c1c;
+        background: #fbe7e7;
+      }
+      .nr {
+        color: var(--nr);
+        background: var(--nrbg);
+      }
+      .nav {
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .entry {
+        display: block;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin: 16px 0;
+        color: inherit;
+        text-decoration: none;
+      }
+      .entry:hover {
+        border-color: var(--accent);
+      }
+      .entry small {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="nav"><a href="index.html">← Devlog</a> · <a href="../index.html">Rattle Lab</a></p>
+      <p class="eyebrow">Loop 007 · 2026-12-21</p>
+      <h1>Taking stock before episode 2</h1>
+      <p class="lead">
+        Before planning what comes next, this loop counted what exists. Episode 1's corrections are
+        in, and for the first time the four studio branches merge and pass every test together. What
+        is left is human: a review, a listen and a watch. Then it planned episode 2 and a blog,
+        without making either.
+      </p>
+
+      <h2>Why</h2>
+      <p>The owner's words that started this loop, quoted as said (in French):</p>
+      <blockquote lang="fr">
+        Nouvelle priorité Rattle Lab: audite l'état réel des branches et des livrables, sans merger
+        ni publier de vidéo. Prépare une feuille de route EP02 Python/Rust/Rattle, un registre des
+        blocages factuels et un plan d'intégration GitHub Pages/blog dans le dépôt public. Ne lance
+        aucune génération audio ni montage. Distingue travaux existants et non réalisés, consigne au
+        Second Brain. Fournis un rapport avec fichiers et tests.
+      </blockquote>
+
+      <h2>What we did</h2>
+      <ul>
+        <li>
+          Read every studio branch, its handoff note and its session's screen, without writing to
+          any of them. Only <code>main</code> is on GitHub; the studio work is all local.
+        </li>
+        <li>
+          Merged the four branches again into a temporary copy of <code>main</code>. Every suite
+          passed, and the branches did not move except one, which its own session updated while we
+          ran.
+        </li>
+        <li>Put every blocker in one register, with its state and the evidence for it.</li>
+        <li>
+          Read what upstream Rattle, the Python documentation and the Rust Reference actually say,
+          and built episode 2's roadmap on those quotes only.
+        </li>
+        <li>Wrote a plan for a blog on this site, and the decisions it needs.</li>
+      </ul>
+
+      <h2>The dry-run, as run</h2>
+      <section
+        class="table-wrap"
+        tabindex="0"
+        aria-label="Checks run in Loop 007 (scrolls sideways)"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Check</th>
+              <th scope="col">Result</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>merge editorial, design, media, Fable (temporary)</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>No conflict; each branch changes only its own folder.</td>
+            </tr>
+            <tr>
+              <td><code>npm run check on the merged tree</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>28 unit tests, 42 diagrams, 982 links, 54 browser tests passed, 2 skipped.</td>
+            </tr>
+            <tr>
+              <td><code>editorial, media, pilot deck</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>36 of 36, 43 of 43, 58 passed.</td>
+            </tr>
+            <tr>
+              <td><code>cinematic deck tests</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>
+                62 passed, up from 56 of 58: the captions and cue timing now follow the corrections.
+              </td>
+            </tr>
+            <tr>
+              <td><code>pilot deck copies</code></td>
+              <td><span class="nr">frozen</span></td>
+              <td>Draft 1 kept on purpose, as proposed (D27).</td>
+            </tr>
+            <tr>
+              <td><code>gitleaks, privacy scan, audio and video files</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>No leaks, no private strings, no media files.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <h2>What exists, and what does not</h2>
+      <ul>
+        <li>
+          <strong>Exists:</strong> episode 1's approved words, 33 takes (689 seconds, 4,381 of the
+          20,000 credits), a corrected deck, and a preview film on this machine. The owner has not
+          heard or watched them yet.
+        </li>
+        <li>
+          <strong>Exists:</strong> the episode 2 roadmap and its quoted sources, the blockers
+          register, the blog plan.
+        </li>
+        <li>
+          <strong>Not done:</strong> the episode 2 script, deck or article (editorial and design
+          started them today), any blog page, any published video, any Rattle build.
+        </li>
+      </ul>
+
+      <h2>What we learned about episode 2</h2>
+      <p>
+        Upstream mentions Python once: as a program that runs on its x86 processor model. It states
+        no way for Rattle and Python to work together. So episode 2 can compare <em>when</em> each
+        language catches the same mistake, from what the documents say, but it cannot promise a
+        bridge between them, or a speed.
+      </p>
+
+      <h2>What waits for the owner</h2>
+      <ul>
+        <li>Listen to the narration and watch the corrected film.</li>
+        <li>
+          Decide D26 to D30: take records, the frozen pilot deck, episode 2's slot, who writes the
+          site, and where the blog goes.
+        </li>
+        <li>
+          Approve each push, each merge to <code>main</code> (which publishes), and any credits for
+          episode 2.
+        </li>
+      </ul>
+
+      <p class="nav">
+        Mission: <code>loops/007-mission.md</code> · Report: <code>loops/007-report.json</code>
+      </p>
+    </main>
+  </body>
+</html>

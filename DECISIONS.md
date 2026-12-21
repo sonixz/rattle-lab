@@ -1,6 +1,6 @@
 # DECISIONS · Rattle Lab
 
-> Significant choices, with their status. Detailed records live in [docs/adr/](docs/adr/) (ADR standard). Nothing is marked confirmed unless the owner confirmed it. Last reviewed: 2026-12-19 · Loop: loop-006a
+> Significant choices, with their status. Detailed records live in [docs/adr/](docs/adr/) (ADR standard). Nothing is marked confirmed unless the owner confirmed it. Last reviewed: 2026-12-21 · Loop: loop-007
 
 | #   | Date       | Decision                                                                                                                                                                             | Status                                               | Who                               | Record                                                       |
 | --- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- | --------------------------------- | ------------------------------------------------------------ |
@@ -31,8 +31,15 @@
 | D25 | 2026-12-19 | Episode 1 voice: Daniel on `eleven_v4`; hard cap 20,000 credits including retakes; only media spends                                                                                 | **confirmed** by the owner                           | owner                             | [docs/ep01-long.md](docs/ep01-long.md)                       |
 | D26 | 2026-12-19 | Take records and `timing.json` committed in `studio/media/narration/<episode>/`; takes outside the repository (`STUDIO_TAKES_DIR`)                                                   | proposed                                             | media, integrator                 | [docs/ep01-long.md](docs/ep01-long.md)                       |
 | D27 | 2026-12-20 | Design's 16-scene pilot deck of episode 1 is frozen as a draft-1 test fixture; the dry-run reports its copies as `frozen` (`--frozen studio/design/episodes/ep01`), not as a failure | proposed                                             | owner (as a proposal), integrator | [docs/ep01-long.md](docs/ep01-long.md)                       |
+| D28 | 2026-12-21 | Episode 2 is "Python, Rust, Rattle" (owner's words); proposed: it takes pilot slot 2, and "Briefing the Contractor" moves later                                                      | subject **confirmed** by the owner; slot proposed    | owner, integrator                 | [docs/ep02-roadmap.md](docs/ep02-roadmap.md)                 |
+| D29 | 2026-12-21 | Site work from areas stays in `studio/<area>/`; only the integrator writes `public/`, porting approved pieces in a loop                                                              | proposed                                             | integrator                        | [docs/pages-blog-plan.md](docs/pages-blog-plan.md)           |
+| D30 | 2026-12-21 | Blog at `/blog/` as static HTML, linked from Watch and the footer; the main navigation keeps its four items                                                                          | proposed                                             | integrator                        | [docs/pages-blog-plan.md](docs/pages-blog-plan.md)           |
 
 ## Context for the proposed items
+
+- **D30:** a fifth navigation item changes every page and the convention in `CLAUDE.md`. Alternative: add "Blog" to the main navigation.
+- **D29:** editorial and design were both asked for site work on 2026-12-21, and `docs/integration.md` gives `public/` to the integrator; keeping it there keeps merges conflict-free. Alternative: give `public/blog/` to editorial.
+- **D28:** the pilot plan had "Briefing the Contractor" as episode 2. Alternative: make Python/Rust/Rattle a later pilot episode.
 
 - **D27:** draft 3 has 34 scenes, the pilot 16, so its copies can no longer follow editorial; it still tests the shared design system. Alternative: retire it once the cinematic deck is on `main`. Design should say so in its own folder (a README line or renamed `fixtures/`).
 - **D26:** media writes only in `studio/media/`, and `studio/narration/` (named in D20) has no owner in `docs/integration.md`. Alternative: give `studio/narration/` to media.

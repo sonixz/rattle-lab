@@ -113,6 +113,8 @@ The owner gave the go for production. To spend the credits once, on the right wo
 
 ## Blockers (loop 006a, 2026-12-20)
 
+> Kept as recorded in loop 006a. From loop 007 (2026-12-21) the current state of each blocker is in the [blockers register](blockers.md): F1 is closed, F2–F4 are fixed on the Fable branch, and the dry-run exits 0.
+
 ### Factual
 
 | #   | Blocker                                                                                                                                                      | Who unblocks                                           |

@@ -72,17 +72,17 @@ The first joint work of the three areas is a pilot of 5 episodes, described in [
 - **In a shared file**, both sides are kept, and the integrator writes down what was combined in the merge commit message.
 - If a branch edited a shared file without asking, the integrator does not merge it. They report it in the branch's handoff note and in the loop report.
 
-## Where things stand (2026-12-20, loop 006a)
+## Where things stand (2026-12-21, loop 007)
 
-| Branch                                  | Session                    | Head                                | Pushed | Handoff                                            | Ready                                                             |
-| --------------------------------------- | -------------------------- | ----------------------------------- | ------ | -------------------------------------------------- | ----------------------------------------------------------------- |
-| `am/rattle-lab-editorial-education`     | `1293ec9a`                 | `ca95bdb` (words approved)          | no     | "Not ready to merge"                               | no: waits for retakes and measured timing                         |
-| `am/rattle-lab-studio-design`           | `fd0d2d32`                 | `a2c3623`                           | no     | none                                               | no handoff; its 16-scene pilot proposed as a frozen fixture (D27) |
-| `am/rattle-lab-media-engineering`       | `499b552f`                 | `b4621fe` (33 takes, 3,673 credits) | no     | "Not ready to merge"                               | no: retakes of v05, v26, v27 in progress                          |
-| `am/rattle-ep01-fable-corrected`        | `69a57453`                 | `9041f48` (34-scene deck)           | no     | "Ready for the owner to watch. Not ready to merge" | no: rebuild on the fixes (2 deck tests fail)                      |
-| `am/rattle-ep01-fable-cinematic-design` | `f11a19f1` (model refused) | `2ac807f`                           | no     | none                                               | replaced by `69a57453`                                            |
+| Branch                                  | Session                    | Head                                        | Pushed | Handoff                                                                                       | Ready                                                         |
+| --------------------------------------- | -------------------------- | ------------------------------------------- | ------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `am/rattle-lab-editorial-education`     | `1293ec9a`                 | `ca95bdb` (words approved)                  | no     | "Not ready to merge" (2026-12-20)                                                             | no: must read design's ten claim resolutions (F5)             |
+| `am/rattle-lab-studio-design`           | `fd0d2d32`                 | `348105c` (merged `main` and editorial)     | no     | none                                                                                          | no handoff; 16-scene pilot proposed as a frozen fixture (D27) |
+| `am/rattle-lab-media-engineering`       | `499b552f`                 | `8c2bb4f` (retakes, 689.0 s, 4,381 credits) | no     | "Ready to merge from media's side […] once the owner has listened"                            | after F6                                                      |
+| `am/rattle-ep01-fable-corrected`        | `69a57453`                 | `0536aa5` (corrected deck, 62 tests)        | no     | "Ready to merge from this area's side, once editorial has read […] and the owner has watched" | after F5 and F6                                               |
+| `am/rattle-ep01-fable-cinematic-design` | `f11a19f1` (model refused) | `2ac807f`                                   | no     | none                                                                                          | replaced by `69a57453`                                        |
 
-The [loop 006a dry-run](../evidence/integration/2026-12-20-dry-run-loop-006a.md) merges the four live branches into `main` with no conflict, in the order editorial → design → media → Fable (the Fable branch already contains the other three). Every suite passes except two tests of the cinematic deck, which catch that it predates editorial's fixes. Factual and merge blockers: [ep01-long.md](ep01-long.md#blockers-loop-006a-2026-12-20).
+The [loop 007 dry-run](../evidence/integration/2026-12-21-dry-run-loop-007.md) **exits 0** for the first time: the four live branches merge into `main` with no conflict, in the order editorial → design → media → Fable, and every suite passes (the pilot deck's copies are reported as `frozen`). Every blocker, with its state and evidence, is in the [blockers register](blockers.md); the [audit](../evidence/audit/2026-12-21-branches-and-deliverables.md) lists what exists and what does not.
 
 ### Push and merge blockers
 

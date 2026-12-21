@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "loop0.report/1",
+  "projectId": "rattle-lab",
+  "loopId": "loop-007",
+  "summary": "Read-only audit of the Rattle Lab studio work on 2026-12-21, an episode 2 roadmap, one blockers register and a Pages/blog plan. Only main is on GitHub; the four live studio branches are local and clean. Since loop 006a media retook v05, v26, v27 (421b374, 462 credits, 4,381 of the 20,000 cap, 689.0 s) and Fable rebuilt the deck on them (1a22e7c/0536aa5); the four-branch dry-run now exits 0 for the first time (cinematic deck 62 passed). Blockers F1 closed, F2-F4 fixed on the Fable branch; F5 (editorial reads design's ten claim resolutions) and F6 (owner listens and watches) remain, with merge blockers M1, M3-M7. Episode 2 (Python, Rust, Rattle) is planned from quoted sources only: upstream at the pin mentions Python once (on its x86 model) and states no Python interop; no Rattle program has been built by the lab. The blog plan keeps public/ with the integrator (D29) and puts the blog at /blog/ without changing navigation (D30). No merge, no push of studio branches, no paid call, no audio or video work, nothing published beyond the docs on main.",
+  "delivered": [
+    "evidence/audit/2026-12-21-branches-and-deliverables.md: branches, handoffs, deliverables (exists / measured / not done), sessions",
+    "evidence/integration/2026-12-21-dry-run-loop-007.md: dry-run exit 0 with counts and branch heads",
+    "docs/blockers.md: factual and merge (EP01), EP02 and site blockers with state and evidence",
+    "docs/ep02-roadmap.md and evidence/ep02/2026-12-21-source-quotes.md",
+    "docs/pages-blog-plan.md; D28 (subject confirmed, slot proposed), D29, D30 proposed",
+    "STATUS, CHANGELOG, roadmap (md and public page), integration table, ep01-long pointer, devlog/loop-007.html"
+  ],
+  "changedFiles": [
+    "CHANGELOG.md",
+    "DECISIONS.md",
+    "STATUS.md",
+    "devlog/index.html",
+    "devlog/loop-007.html",
+    "docs/blockers.md",
+    "docs/ep01-long.md",
+    "docs/ep02-roadmap.md",
+    "docs/integration.md",
+    "docs/pages-blog-plan.md",
+    "docs/roadmap.md",
+    "evidence/audit/2026-12-21-branches-and-deliverables.md",
+    "evidence/ep02/2026-12-21-source-quotes.md",
+    "evidence/integration/2026-12-21-dry-run-loop-007.md",
+    "loops/007-mission.md",
+    "loops/007-report.json",
+    "public/roadmap.html",
+    "tests/e2e/site.spec.mjs"
+  ],
+  "decisions": [
+    "Confirmed by the owner: episode 2 subject is Python, Rust, Rattle. Proposed: it takes pilot slot 2 (D28).",
+    "Proposed: areas keep site work in studio/<area>/; only the integrator writes public/ (D29).",
+    "Proposed: static blog at /blog/, linked from Watch and the footer; four-item navigation kept (D30)."
+  ],
+  "tests": [
+    {
+      "command": "bash scripts/integration-dry-run.sh --keep --frozen studio/design/episodes/ep01 on editorial ca95bdb, design a2c3623, media 8c2bb4f, Fable 0536aa5 into main 5e74f5d",
+      "result": "passed",
+      "notes": "Exit 0: 4 merges clean; root check (28 unit, 42 Mermaid, 982 links, 54 e2e passed, 2 skipped); editorial 36/36 and validator OK; media 43/43; pilot deck 58 passed; cinematic deck tsc clean and 62 passed; pilot copies frozen; no media files; gitleaks 19 commits no leaks; privacy clean. evidence/integration/2026-12-21-dry-run-loop-007.md"
+    },
+    {
+      "command": "git rev-parse of the four branch heads before and after the dry-run",
+      "result": "passed",
+      "notes": "Unchanged except design a2c3623 -> 348105c, committed by the design session during the run; git diff a2c3623 348105c -- studio/design is empty."
+    },
+    {
+      "command": "git ls-remote --heads origin; git -C <worktree> status --short for each worktree",
+      "result": "passed",
+      "notes": "Only main on GitHub; all five worktrees clean."
+    },
+    {
+      "command": "curl of README.md, rattle/README.md, rattle/docs/GUIDE.md at 3237c14, docs.python.org typing and stdtypes, Rust Reference operator-expr and behavior-not-considered-unsafe; grep of the quoted lines",
+      "result": "passed",
+      "notes": "Quotes U1-U9, P1-P2, R1-R2 found as recorded in evidence/ep02/2026-12-21-source-quotes.md; Python and Rust pages not pinned."
+    },
+    {
+      "command": "npm run check (main, Node 24)",
+      "result": "passed",
+      "notes": "format, lint (31 Mermaid blocks), typecheck, 28 unit tests, 719 links, 56 e2e passed, 2 skipped."
+    },
+    {
+      "command": "gitleaks dir . and gitleaks git . (8.30.1)",
+      "result": "passed",
+      "notes": "No leaks found."
+    },
+    {
+      "command": "privacy grep for home paths, user names, session ids",
+      "result": "passed",
+      "notes": "Only hit: scripts/integration-dry-run.sh, from its own generic pattern."
+    },
+    {
+      "command": "node scripts/check-live.mjs https://sonixz.github.io/rattle-lab/ (before this loop's commit)",
+      "result": "passed",
+      "notes": "35 live URLs, 0 not 200."
+    },
+    {
+      "command": "Playwright Chromium screenshots of _site/devlog/loop-007.html, desktop 1280 and phone 390",
+      "result": "passed",
+      "notes": "Page renders, readable on phone; screenshots kept outside the repository."
+    },
+    {
+      "command": "Python and Rust runs of the episode 2 example (gate G2)",
+      "result": "not_run",
+      "notes": "Planned for a later loop; no rustc on the host, and the owner asked for a roadmap only."
+    },
+    {
+      "command": "Listening to the narration, watching the corrected film",
+      "result": "not_run",
+      "notes": "The owner's gate (F6); this loop opened no audio or video file."
+    }
+  ],
+  "blockers": [
+    "F5: ten design-written on-screen sentences wait for editorial's reading and the owner.",
+    "F6: nobody has heard the takes or watched the film with sound ('AnTT' held 0.8-0.9 s in v09, v10, v16).",
+    "M1: editorial's handoff still says not ready; design has no handoff.",
+    "M3: D26, D27 (and now D28-D30) wait for the owner.",
+    "M4: CI lacks the studio suites and FFmpeg (D23).",
+    "M5: no push by the owner's rule; merging makes 8.1 MB of PNG files public.",
+    "E1: no Rattle build: the EP02 Rattle part can only quote upstream.",
+    "E4: EP02 subject versus the pilot plan's 'Briefing the Contractor' (D28).",
+    "P1/P2: merging to main publishes; editorial and design both asked for site work while public/ is the integrator's (D29)."
+  ],
+  "remainingWork": [
+    "Record Python and Rust runs of the EP02 example (G2) once the owner confirms the question.",
+    "Build the blog skeleton and its tests after D29 and D30.",
+    "Rerun the dry-run at merge time, then add the studio suites to CI (D23).",
+    "Update the Watch page's episode 2 entry once D28 is decided."
+  ],
+  "recommendedNextSteps": [
+    "Owner: listen to the narration and watch the corrected film (F6).",
+    "Owner: ask editorial to read Fable's ten resolutions (F5) and to keep its EP02 article in studio/editorial/.",
+    "Owner: decide D26-D30, then authorize the merge loop.",
+    "Owner: close f11a19f1 and its empty branch (M6)."
+  ],
+  "reportedAt": "2026-12-21T14:25:00Z",
+  "submittedBy": "Claude Code (Claude Opus 5.5)",
+  "cost": {
+    "durationSeconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "usd": null
+  }
+}

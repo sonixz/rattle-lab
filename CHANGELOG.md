@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Loop 007
+
+- Added `evidence/audit/2026-12-21-branches-and-deliverables.md`: every branch, handoff, deliverable and session, read only; what exists and what does not.
+- Added `evidence/integration/2026-12-21-dry-run-loop-007.md`: the four-branch dry-run exits 0 for the first time (cinematic deck 62 of 62).
+- Added `docs/blockers.md`, one register of factual, merge, episode 2 and site blockers, with state and evidence.
+- Added `docs/ep02-roadmap.md` (Python, Rust, Rattle) and its source quotes in `evidence/ep02/`; `docs/pages-blog-plan.md`; decisions D28 to D30.
+
 ### Loop 006a
 
 - Changed `scripts/integration-dry-run.sh`: runs each episode deck's own test suite and type check, and takes `--frozen DIR` for a folder whose copies are a frozen test fixture.
