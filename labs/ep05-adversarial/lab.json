@@ -1,0 +1,18 @@
+{
+  "schema": "rattle-lab.episode-lab/1",
+  "episode": 5,
+  "title": "Adversarial tests: hostile engines and hostile requests against the EP04 adapter",
+  "area": "media",
+  "status": "draft",
+  "test": ["python3", "-I", "-m", "unittest", "discover", "-s", "tests", "-v"],
+  "requires": ["python3"],
+  "network": false,
+  "timeoutSeconds": 240,
+  "uses": [
+    "experiments/ep02-file-authz/python/authz.py",
+    "experiments/ep02-file-authz/vectors/policy.tsv",
+    "labs/ep04-integration/adapter",
+    "labs/ep04-integration/backends/reference_ep02.py"
+  ],
+  "evidence": "evidence/ep05/"
+}

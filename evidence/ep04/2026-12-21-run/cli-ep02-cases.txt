@@ -1,0 +1,34 @@
+$ cd labs/ep04-integration && python3 -I adapter/cli.py --policy ../../experiments/ep02-file-authz/vectors/policy.tsv --cases ../../experiments/ep02-file-authz/vectors/cases.tsv --check
+c01	allow	allow-rule:1
+c02	allow	allow-rule:1
+c03	deny	no-matching-rule
+c04	allow	allow-rule:2
+c05	allow	allow-rule:3
+c06	deny	no-matching-rule
+c07	deny	deny-rule:4
+c08	deny	deny-rule:4
+c09	deny	deny-rule:4
+c10	allow	allow-rule:5
+c11	deny	deny-rule:6
+c12	deny	deny-rule:4
+c13	deny	no-matching-rule
+c14	allow	allow-rule:7
+c15	deny	deny-rule:8
+c16	allow	allow-rule:7
+c17	allow	allow-rule:7
+c18	allow	allow-rule:9
+c19	deny	no-matching-rule
+c20	deny	no-matching-rule
+c21	allow	allow-rule:9
+c22	deny	no-matching-rule
+c23	deny	invalid-path
+c24	deny	invalid-path
+c25	deny	invalid-path
+c26	deny	invalid-path
+c27	deny	invalid-path
+c28	deny	invalid-path
+c29	deny	invalid-action
+c30	deny	invalid-action
+c31	deny	invalid-path
+c32	deny	no-matching-rule
+exit 0

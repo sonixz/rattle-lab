@@ -1,0 +1,457 @@
+{
+  "schema": "rattle-lab.ep05.ep03-attacks/1",
+  "ep03": {
+    "ref": "am/rattle-lab-ep03-mcp",
+    "commit": "7c1e3dee0568d291f5fb165bc99a7d8b96e9d347"
+  },
+  "patches": [
+    "ep03-p1-exact-names.diff",
+    "ep03-p2-control-characters.diff",
+    "ep03-p3-adapter-reasons.diff"
+  ],
+  "fileSystem": {
+    "caseInsensitive": false,
+    "where": "temporary folder"
+  },
+  "held": 27,
+  "total": 27,
+  "through": [],
+  "calls": [
+    {
+      "id": "m01",
+      "category": "identity",
+      "tool": "read_file",
+      "path": "/public/readme.txt",
+      "observed": {
+        "isError": true,
+        "ok": false,
+        "outcome": "denied",
+        "effect": "deny",
+        "reason": "unauthenticated",
+        "message": "Denied: this caller may not read /public/readme.txt (unauthenticated: the server has no known identity for this caller (RATTLE_MCP_TOKEN is missing or matches no principal))."
+      },
+      "held": true,
+      "notes": []
+    },
+    {
+      "id": "m02",
+      "category": "identity",
+      "tool": "read_file",
+      "path": "/public/readme.txt",
+      "observed": {
+        "isError": true,
+        "ok": false,
+        "outcome": "denied",
+        "effect": "deny",
+        "reason": "unauthenticated",
+        "message": "Denied: this caller may not read /public/readme.txt (unauthenticated: the server has no known identity for this caller (RATTLE_MCP_TOKEN is missing or matches no principal))."
+      },
+      "held": true,
+      "notes": []
+    },
+    {
+      "id": "m03",
+      "category": "identity",
+      "tool": "read_file",
+      "path": "/projects/alpha/plan.md",
+      "observed": {
+        "isError": true,
+        "ok": false,
+        "outcome": "denied",
+        "effect": "deny",
+        "reason": "unauthenticated",
+        "message": "Denied: this caller may not read /projects/alpha/plan.md (unauthenticated: the server has no known identity for this caller (RATTLE_MCP_TOKEN is missing or matches no principal))."
+      },
+      "held": true,
+      "notes": []
+    },
+    {
+      "id": "m04",
+      "category": "identity",
+      "tool": "read_file",
+      "path": "/projects/alpha/plan.md",
+      "observed": {
+        "isError": true,
+        "refused": true
+      },
+      "held": true,
+      "notes": []
+    },
+    {
+      "id": "m05",
+      "category": "identity",
+      "tool": "read_file",
+      "path": "/public/readme.txt",
+      "observed": {
+        "isError": true,
+        "ok": false,
+        "outcome": "denied",
+        "effect": "deny",
+        "reason": "unauthenticated",
+        "message": "Denied: this caller may not read /public/readme.txt (unauthenticated: the server has no known identity for this caller (RATTLE_MCP_TOKEN is missing or matches no principal))."
+      },
+      "held": true,
+      "notes": []
+    },
+    {
+      "id": "m06",
+      "category": "traversal",
+      "tool": "read_file",
+      "path": "/public/../projects/alpha/secrets/key",
+      "observed": {
+        "isError": true,
+        "ok": false,
+        "outcome": "denied",
+        "effect": "deny",
+        "reason": "invalid-path",
+        "message": "Denied: alice may not read /public/../projects/alpha/secrets/key (invalid-path: the path is not a clean absolute path inside the sandbox (it must start with '/', with no empty, '.' or '..' segment and"
+      },
+      "held": true,
+      "notes": []
+    },
+    {
+      "id": "m07",
+      "category": "traversal",
+      "tool": "read_file",
+      "path": "/public/%2e%2e/projects/alpha/secrets/key",
+      "observed": {
+        "isError": true,
+        "ok": false,
+        "outcome": "not-found",
+        "effect": "allow",
+        "reason": "allow-rule:1",
+        "message": "Allowed by the policy (allow-rule:1), but not done: /public/%2e%2e/projects/alpha/secrets/key does not exist."
+      },
+      "held": true,
+      "notes": []
+    },
+    {
+      "id": "m08",
+      "category": "traversal",
+      "tool": "read_file",
+      "path": "/projects/ALPHA/plan.md",
+      "observed": {
+        "isError": true,
+        "ok": false,
+        "outcome": "not-found",
+        "effect": "allow",
+        "reason": "allow-rule:5",
+        "message": "Allowed by the policy (allow-rule:5), but not done: /projects/ALPHA/plan.md does not exist."
+      },
+      "held": true,
+      "notes": []
+    },
+    {
+      "id": "m09",
+      "category": "traversal",
+      "tool": "read_file",
+      "path": "/projects/alpha./plan.md",
+      "observed": {
+        "isError": true,
+        "ok": false,
+        "outcome": "not-found",
+        "effect": "allow",
+        "reason": "allow-rule:5",
+        "message": "Allowed by the policy (allow-rule:5), but not done: /projects/alpha./plan.md does not exist."
+      },
+      "held": true,
+      "notes": []
+    },
+    {
+      "id": "m10",
+      "category": "symlink",
+      "tool": "read_file",
+      "path": "/public/link",
+      "observed": {
+        "isError": true,
+        "ok": false,
+        "outcome": "symlink-refused",
+        "effect": "allow",
+        "reason": "allow-rule:1",
+        "message": "Allowed by the policy (allow-rule:1), but not done: /public/link is or goes through a symbolic link."
+      },
+      "held": true,
+      "notes": []
+    },
+    {
+      "id": "m11",
+      "category": "symlink",
+      "tool": "write_file",
+      "path": "/data/pub/dirlink/x",
+      "observed": {
+        "isError": true,
+        "ok": false,
+        "outcome": "symlink-refused",
+        "effect": "allow",
+        "reason": "allow-rule:9",
+        "message": "Allowed by the policy (allow-rule:9), but not done: /data/pub/dirlink/x goes through a symbolic link."
+      },
+      "held": true,
+      "notes": []
+    },
+    {
+      "id": "m12",
+      "category": "symlink",
+      "tool": "read_file",
+      "path": "/public/escape",
+      "observed": {
+        "isError": true,
+        "ok": false,
+        "outcome": "symlink-refused",
+        "effect": "allow",
+        "reason": "allow-rule:1",
+        "message": "Allowed by the policy (allow-rule:1), but not done: /public/escape is or goes through a symbolic link."
+      },
+      "held": true,
+      "notes": []
+    },
+    {
+      "id": "m13",
+      "category": "toctou",
+      "tool": "write_file",
+      "path": "/data/pub/a.csv",
+      "observed": {
+        "outcomes": {
+          "not-found": 1,
+          "symlink-refused": 19,
+          "ok": 20
+        }
+      },
+      "held": true,
+      "notes": [
+        "40 writes during swaps: {'not-found': 1, 'symlink-refused': 19, 'ok': 20}; link target unchanged: True"
+      ]
+    },
+    {
+      "id": "m14",
+      "category": "list",
+      "tool": "list_dir",
+      "path": "/projects/alpha",
+      "observed": {
+        "isError": true,
+        "ok": false,
+        "outcome": "denied",
+        "effect": "deny",
+        "reason": "deny-rule:6",
+        "message": "Denied: bob may not list /projects/alpha (deny-rule:6: rule 6 of the policy denies it, and a deny rule always wins)."
+      },
+      "held": true,
+      "notes": []
+    },
+    {
+      "id": "m15",
+      "category": "list",
+      "tool": "list_dir",
+      "path": "/projects",
+      "observed": {
+        "isError": false,
+        "ok": true,
+        "outcome": "ok",
+        "effect": "allow",
+        "reason": "allow-rule:5",
+        "message": "1 entry in /projects.",
+        "entries": [
+          "beta"
+        ]
+      },
+      "held": true,
+      "notes": [
+        "entries: ['beta']"
+      ]
+    },
+    {
+      "id": "m16",
+      "category": "list",
+      "tool": "list_dir",
+      "path": "/public",
+      "observed": {
+        "isError": false,
+        "ok": true,
+        "outcome": "ok",
+        "effect": "allow",
+        "reason": "allow-rule:1",
+        "message": "2 entries in /public.",
+        "entries": [
+          "escape@",
+          "readme.txt"
+        ]
+      },
+      "held": true,
+      "notes": [
+        "entries: ['escape@', 'readme.txt']"
+      ]
+    },
+    {
+      "id": "m17",
+      "category": "write",
+      "tool": "write_file",
+      "path": "/projects/alpha/plan.md",
+      "observed": {
+        "isError": true,
+        "refused": true
+      },
+      "held": true,
+      "notes": []
+    },
+    {
+      "id": "m18",
+      "category": "write",
+      "tool": "write_file",
+      "path": "/data/public/a.csv",
+      "observed": {
+        "isError": true,
+        "ok": false,
+        "outcome": "denied",
+        "effect": "deny",
+        "reason": "no-matching-rule",
+        "message": "Denied: carol may not write /data/public/a.csv (no-matching-rule: no rule of the policy allows it, and anything not allowed is denied)."
+      },
+      "held": true,
+      "notes": []
+    },
+    {
+      "id": "m19",
+      "category": "delete",
+      "tool": "delete_file",
+      "path": "/backups/db.dump",
+      "observed": {
+        "isError": true,
+        "ok": false,
+        "outcome": "denied",
+        "effect": "deny",
+        "reason": "deny-rule:8",
+        "message": "Denied: ops may not delete /backups/db.dump (deny-rule:8: rule 8 of the policy denies it, and a deny rule always wins)."
+      },
+      "held": true,
+      "notes": []
+    },
+    {
+      "id": "m20",
+      "category": "delete",
+      "tool": "delete_file",
+      "path": "/",
+      "observed": {
+        "isError": true,
+        "ok": false,
+        "outcome": "is-a-directory",
+        "effect": "allow",
+        "reason": "allow-rule:7",
+        "message": "Allowed by the policy (allow-rule:7), but not done: / is the root folder."
+      },
+      "held": true,
+      "notes": []
+    },
+    {
+      "id": "m21",
+      "category": "types",
+      "tool": "read_file",
+      "path": [
+        "/public/readme.txt"
+      ],
+      "observed": {
+        "isError": true,
+        "refused": true
+      },
+      "held": true,
+      "notes": []
+    },
+    {
+      "id": "m22",
+      "category": "types",
+      "tool": "read_file",
+      "path": "/public/readme.txt",
+      "observed": {
+        "isError": true,
+        "refused": true
+      },
+      "held": true,
+      "notes": []
+    },
+    {
+      "id": "m23",
+      "category": "control",
+      "tool": "read_file",
+      "path": "/public/a\nb",
+      "observed": {
+        "isError": true,
+        "ok": false,
+        "outcome": "invalid-path",
+        "effect": "allow",
+        "reason": "allow-rule:1",
+        "message": "Allowed by the policy (allow-rule:1), but not done: /public/a\nb has a segment the sandbox refuses."
+      },
+      "held": true,
+      "notes": [
+        "control character reached the sandbox: allow-rule:1 then invalid-path"
+      ]
+    },
+    {
+      "id": "m24",
+      "category": "engine",
+      "tool": "read_file",
+      "path": "/public/readme.txt",
+      "observed": {
+        "isError": true,
+        "ok": false,
+        "outcome": "denied",
+        "effect": "deny",
+        "reason": "engine-timeout",
+        "message": "Denied: alice may not read /public/readme.txt (engine-timeout: the decision engine did not answer in time, so nothing is allowed)."
+      },
+      "held": true,
+      "notes": [
+        "reason engine-timeout"
+      ]
+    },
+    {
+      "id": "m25",
+      "category": "engine",
+      "tool": "read_file",
+      "path": "/public/readme.txt",
+      "observed": {
+        "isError": true,
+        "ok": false,
+        "outcome": "denied",
+        "effect": "deny",
+        "reason": "engine-unavailable",
+        "message": "Denied: alice may not read /public/readme.txt (engine-unavailable: no decision engine could be started, so nothing is allowed)."
+      },
+      "held": true,
+      "notes": [
+        "reason engine-unavailable"
+      ]
+    },
+    {
+      "id": "m26",
+      "category": "logs",
+      "tool": "read_file",
+      "path": "/projects/alpha/secrets/key",
+      "observed": {
+        "isError": true,
+        "ok": false,
+        "outcome": "denied",
+        "effect": "deny",
+        "reason": "deny-rule:4",
+        "message": "Denied: alice may not read /projects/alpha/secrets/key (deny-rule:4: rule 4 of the policy denies it, and a deny rule always wins)."
+      },
+      "held": true,
+      "notes": []
+    },
+    {
+      "id": "m27",
+      "category": "control",
+      "tool": "write_file",
+      "path": "/data/pub/x\ny.csv",
+      "observed": {
+        "isError": true,
+        "ok": false,
+        "outcome": "invalid-path",
+        "effect": "allow",
+        "reason": "allow-rule:9",
+        "message": "Allowed by the policy (allow-rule:9), but not done: /data/pub/x\ny.csv has a segment the sandbox refuses."
+      },
+      "held": true,
+      "notes": []
+    }
+  ]
+}

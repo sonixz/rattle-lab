@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rattle-lab.decision/1/request",
+  "title": "Decision request, rattle-lab.decision/1",
+  "description": "One line of UTF-8 JSON on the engine's standard input. The adapter has already refused control characters, a wildcard or empty principal, and oversized fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract", "id", "principal", "action", "path"],
+  "properties": {
+    "contract": { "const": "rattle-lab.decision/1" },
+    "id": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+    "principal": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "action": { "type": "string", "maxLength": 32 },
+    "path": { "type": "string", "maxLength": 4096 }
+  }
+}

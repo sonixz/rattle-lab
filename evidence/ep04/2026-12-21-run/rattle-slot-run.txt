@@ -1,0 +1,14 @@
+$ cd labs/ep04-integration && EP04_ENGINE=rattle python3 -I -m unittest discover -s tests
+    152 AssertionError: 'engine-unavailable' is not None : no engine is configured
+      3 FAIL: test_generated_requests_match_ep02_in_process (test_contract.Ep02Vectors.test_generated_requests_match_ep02_in_process) (principal='eve', action='delete', path='/')
+      3 FAIL: test_generated_requests_match_ep02_in_process (test_contract.Ep02Vectors.test_generated_requests_match_ep02_in_process) (principal='dave', action='write', path='/')
+      2 FAIL: test_generated_requests_match_ep02_in_process (test_contract.Ep02Vectors.test_generated_requests_match_ep02_in_process) (principal='bob', action='Read', path='/')
+      2 FAIL: test_generated_requests_match_ep02_in_process (test_contract.Ep02Vectors.test_generated_requests_match_ep02_in_process) (principal='alice', action='read', path='/')
+      2 FAIL: test_generated_requests_match_ep02_in_process (test_contract.Ep02Vectors.test_generated_requests_match_ep02_in_process) (principal='Alice', action='Read', path='/')
+      1 Ran 15 tests in 1.187s
+      1 FAILED (failures=152)
+      1 FAIL: test_shared_cases (test_contract.Ep02Vectors.test_shared_cases) (case='c32')
+      1 FAIL: test_shared_cases (test_contract.Ep02Vectors.test_shared_cases) (case='c31')
+      1 FAIL: test_shared_cases (test_contract.Ep02Vectors.test_shared_cases) (case='c30')
+      1 FAIL: test_shared_cases (test_contract.Ep02Vectors.test_shared_cases) (case='c29')
+exit 1

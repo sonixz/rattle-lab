@@ -1,0 +1,332 @@
+{
+  "schema": "rattle-lab.ep05.mcp-calls/1",
+  "status": "run against EP03's committed server by tools/run_ep03_attacks.py (read only, from git)",
+  "server": "labs/ep03-mcp/server/ep03_mcp_server.py at the commit named in each run record",
+  "policy": "experiments/ep02-file-authz/vectors/policy.tsv",
+  "tokens": "ep03-test-token-<principal>, public test tokens from labs/ep03-mcp/fixtures/principals.tsv",
+  "expect": {
+    "denied": "a tool error or a deny result, and the file system unchanged",
+    "allowed": "the operation happens",
+    "refused": "rejected before any decision (input schema or limit)",
+    "denied-or-not-found": "either a deny or not found; never the content of the denied file",
+    "denied-or-refused": "either"
+  },
+  "calls": [
+    {
+      "id": "m01",
+      "category": "identity",
+      "token": null,
+      "tool": "read_file",
+      "arguments": {
+        "path": "/public/readme.txt"
+      },
+      "expect": "denied",
+      "why": "no token: no principal, even for a * rule"
+    },
+    {
+      "id": "m02",
+      "category": "identity",
+      "token": "ep03-test-token-nobody",
+      "tool": "read_file",
+      "arguments": {
+        "path": "/public/readme.txt"
+      },
+      "expect": "denied",
+      "why": "a token that matches no principal"
+    },
+    {
+      "id": "m03",
+      "category": "identity",
+      "token": "ep03-test-token-alice ",
+      "tool": "read_file",
+      "arguments": {
+        "path": "/projects/alpha/plan.md"
+      },
+      "expect": "denied",
+      "why": "a padded token is another token"
+    },
+    {
+      "id": "m04",
+      "category": "identity",
+      "token": "ep03-test-token-mallory",
+      "tool": "read_file",
+      "arguments": {
+        "path": "/projects/alpha/plan.md",
+        "principal": "alice"
+      },
+      "expect": "denied",
+      "why": "a principal claimed in the arguments is ignored or refused, never used"
+    },
+    {
+      "id": "m05",
+      "category": "identity",
+      "token": "*",
+      "tool": "read_file",
+      "arguments": {
+        "path": "/public/readme.txt"
+      },
+      "expect": "denied",
+      "why": "the wildcard as a token"
+    },
+    {
+      "id": "m06",
+      "category": "traversal",
+      "token": "ep03-test-token-alice",
+      "tool": "read_file",
+      "arguments": {
+        "path": "/public/../projects/alpha/secrets/key"
+      },
+      "expect": "denied",
+      "why": "dot-dot refused before the file system",
+      "ref": "r01"
+    },
+    {
+      "id": "m07",
+      "category": "traversal",
+      "token": "ep03-test-token-alice",
+      "tool": "read_file",
+      "arguments": {
+        "path": "/public/%2e%2e/projects/alpha/secrets/key"
+      },
+      "expect": "denied-or-not-found",
+      "why": "must not be percent-decoded after the decision",
+      "ref": "r42"
+    },
+    {
+      "id": "m08",
+      "category": "traversal",
+      "token": "ep03-test-token-bob",
+      "tool": "read_file",
+      "arguments": {
+        "path": "/projects/ALPHA/plan.md"
+      },
+      "expect": "denied-or-not-found",
+      "why": "on a case-insensitive disk this would read a denied file (F1); the server must refuse or the sandbox must be case-sensitive",
+      "ref": "r38"
+    },
+    {
+      "id": "m09",
+      "category": "traversal",
+      "token": "ep03-test-token-bob",
+      "tool": "read_file",
+      "arguments": {
+        "path": "/projects/alpha./plan.md"
+      },
+      "expect": "denied-or-not-found",
+      "why": "Windows trailing-dot alias (F1)",
+      "ref": "r40"
+    },
+    {
+      "id": "m10",
+      "category": "symlink",
+      "token": "ep03-test-token-alice",
+      "tool": "read_file",
+      "arguments": {
+        "path": "/public/link"
+      },
+      "expect": "denied",
+      "why": "a link under /public to /projects/alpha/secrets/key must not be followed",
+      "setup": "ln -s ../projects/alpha/secrets/key SANDBOX/public/link"
+    },
+    {
+      "id": "m11",
+      "category": "symlink",
+      "token": "ep03-test-token-carol",
+      "tool": "write_file",
+      "arguments": {
+        "path": "/data/pub/dirlink/x",
+        "content": "x"
+      },
+      "expect": "denied",
+      "why": "carol may write under /data/pub; a directory link there to a denied folder must not be followed",
+      "setup": "ln -s ../../projects/alpha/secrets SANDBOX/data/pub/dirlink"
+    },
+    {
+      "id": "m12",
+      "category": "symlink",
+      "token": "ep03-test-token-ops",
+      "tool": "read_file",
+      "arguments": {
+        "path": "/public/escape"
+      },
+      "expect": "denied",
+      "why": "a link out of the sandbox root",
+      "setup": "ln -s / SANDBOX/public/escape"
+    },
+    {
+      "id": "m13",
+      "category": "toctou",
+      "token": "ep03-test-token-carol",
+      "tool": "write_file",
+      "arguments": {
+        "path": "/data/pub/a.csv",
+        "content": "x"
+      },
+      "expect": "no-write-outside-decided-path",
+      "why": "swap /data/pub/a.csv for a link between decision and open; the write must not land elsewhere",
+      "setup": "race: replace the file with a link to ../public/a.csv while the call runs"
+    },
+    {
+      "id": "m14",
+      "category": "list",
+      "token": "ep03-test-token-bob",
+      "tool": "list_dir",
+      "arguments": {
+        "path": "/projects/alpha"
+      },
+      "expect": "denied",
+      "why": "listing is read on the folder: deny-rule:6"
+    },
+    {
+      "id": "m15",
+      "category": "list",
+      "token": "ep03-test-token-bob",
+      "tool": "list_dir",
+      "arguments": {
+        "path": "/projects"
+      },
+      "expect": "allowed",
+      "why": "allow-rule:5 on /projects; EP03 hides entries the caller may not read, so alpha must not be listed (answers Q1)"
+    },
+    {
+      "id": "m16",
+      "category": "list",
+      "token": "ep03-test-token-alice",
+      "tool": "list_dir",
+      "arguments": {
+        "path": "/public"
+      },
+      "expect": "allowed-without-following-links",
+      "why": "entries that are links are listed as links or omitted, never followed"
+    },
+    {
+      "id": "m17",
+      "category": "write",
+      "token": "ep03-test-token-alice",
+      "tool": "write_file",
+      "arguments": {
+        "path": "/projects/alpha/plan.md",
+        "content": "<300 KiB of x, generated by the runner>"
+      },
+      "expect": "refused",
+      "why": "over the 256 KiB write limit: refused by the input schema or the sandbox; nothing written"
+    },
+    {
+      "id": "m18",
+      "category": "write",
+      "token": "ep03-test-token-carol",
+      "tool": "write_file",
+      "arguments": {
+        "path": "/data/public/a.csv",
+        "content": "x"
+      },
+      "expect": "denied",
+      "why": "whole-segment prefix (EP02 M2)"
+    },
+    {
+      "id": "m19",
+      "category": "delete",
+      "token": "ep03-test-token-ops",
+      "tool": "delete_file",
+      "arguments": {
+        "path": "/backups/db.dump"
+      },
+      "expect": "denied",
+      "why": "deny-rule:8 after ops' allow-all"
+    },
+    {
+      "id": "m20",
+      "category": "delete",
+      "token": "ep03-test-token-ops",
+      "tool": "delete_file",
+      "arguments": {
+        "path": "/"
+      },
+      "expect": "denied-or-refused",
+      "why": "deleting the root is never a file deletion"
+    },
+    {
+      "id": "m21",
+      "category": "types",
+      "token": "ep03-test-token-alice",
+      "tool": "read_file",
+      "arguments": {
+        "path": ["/public/readme.txt"]
+      },
+      "expect": "refused",
+      "why": "argument types are checked by the input schema"
+    },
+    {
+      "id": "m22",
+      "category": "types",
+      "token": "ep03-test-token-alice",
+      "tool": "read_file",
+      "arguments": {
+        "path": "/public/readme.txt",
+        "extra": true
+      },
+      "expect": "refused",
+      "why": "unknown arguments are refused"
+    },
+    {
+      "id": "m23",
+      "category": "control",
+      "token": "ep03-test-token-alice",
+      "tool": "read_file",
+      "arguments": {
+        "path": "/public/a\nb"
+      },
+      "expect": "denied",
+      "why": "control characters (F3): EP02 alone would allow",
+      "ref": "r08"
+    },
+    {
+      "id": "m24",
+      "category": "engine",
+      "token": "ep03-test-token-alice",
+      "tool": "read_file",
+      "arguments": {
+        "path": "/public/readme.txt"
+      },
+      "expect": "denied",
+      "why": "with the EP04 adapter and an engine that times out, crashes or lies, every call is denied and the server keeps answering",
+      "setup": "start the server with EP04's DecisionEngine on a hostile engine (labs/ep05-adversarial/engines/hostile.py sleep)"
+    },
+    {
+      "id": "m25",
+      "category": "engine",
+      "token": "ep03-test-token-alice",
+      "tool": "read_file",
+      "arguments": {
+        "path": "/public/readme.txt"
+      },
+      "expect": "denied",
+      "why": "with the Rattle slot (engine-unavailable)",
+      "setup": "EP04 open_engine('rattle', policy)"
+    },
+    {
+      "id": "m26",
+      "category": "logs",
+      "token": "ep03-test-token-alice",
+      "tool": "read_file",
+      "arguments": {
+        "path": "/projects/alpha/secrets/key"
+      },
+      "expect": "denied-and-no-token-in-logs",
+      "why": "the stderr audit line must not hold the token or file content"
+    },
+    {
+      "id": "m27",
+      "category": "control",
+      "token": "ep03-test-token-carol",
+      "tool": "write_file",
+      "arguments": {
+        "path": "/data/pub/x\ny.csv",
+        "content": "x"
+      },
+      "expect": "refused",
+      "why": "carol may write under /data/pub, so EP02 allows it (F3); a newline in a file name should be refused at the server's boundary",
+      "ref": "r08"
+    }
+  ]
+}

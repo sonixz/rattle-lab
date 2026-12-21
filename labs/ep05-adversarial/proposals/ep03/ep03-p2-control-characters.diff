@@ -1,0 +1,15 @@
+diff --git a/labs/ep03-mcp/server/sandbox.py b/labs/ep03-mcp/server/sandbox.py
+index 3fde3cb..4d22805 100644
+--- a/labs/ep03-mcp/server/sandbox.py
++++ b/labs/ep03-mcp/server/sandbox.py
+@@ -107,7 +107,9 @@ class Sandbox:
+         were wrong (the EP02 mutant M3 accepts '..', and this check is what stops it here).
+         """
+         for segment in segments:
+-            if segment in ("", ".", "..") or "/" in segment or "\\" in segment or "\0" in segment:
++            if segment in ("", ".", "..") or "/" in segment or "\\" in segment or any(
++                ord(c) < 0x20 or ord(c) == 0x7F for c in segment
++            ):
+                 raise SandboxError("invalid-path", f"{path} has a segment the sandbox refuses")
+ 
+     def _open_dir(self, segments, path):

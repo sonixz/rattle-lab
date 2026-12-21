@@ -1,0 +1,13 @@
+A01 killed (1 failing) duplicate JSON keys accepted (last one wins)
+A02 killed (2 failing) response id not checked
+A03 killed (2 failing) engine identity not checked
+A04 killed (1 failing) exit status ignored
+A05 killed (2 failing) an allow may cite any reason
+A06 killed (2 failing) several lines accepted
+A07 killed (1 failing) engine inherits the caller's environment
+A08 killed (1 failing) only the engine is killed, not its process group
+A09 killed (2 failing) control characters passed to the engine
+A10 killed (1 failing) wildcard principal passed to the engine
+A11 killed (1 failing) no limit on output size
+A12 survived (equivalent) (0 failing) NaN and Infinity accepted
+exit 0

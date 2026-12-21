@@ -1,0 +1,5 @@
+$ node scripts/check-episode-labs.mjs --run --only ep04-integration
+pass ep04-integration: python3 -I -m unittest discover -s tests -v (13.0 s)
+1 episode lab(s), 0 failing.
+exit 0
+elapsed (from /proc/uptime): 13.17 s

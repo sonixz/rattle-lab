@@ -1,0 +1,5 @@
+$ ls -d labs/ep03-mcp/fixtures/sandbox/PROJECTS/ALPHA   # in fd0d2d32's worktree, read only
+$ mount | grep ' /mnt/c '
+labs/ep03-mcp/fixtures/sandbox/PROJECTS/ALPHA
+exit 0
+C:\ on /mnt/c type 9p (rw,noatime,aname=drvfs;path=C:\;uid=1000;gid=1000;symlinkroot=/mnt/,cache=5,access=client,msize=65536,trans=fd,rfd=6,wfd=6)
