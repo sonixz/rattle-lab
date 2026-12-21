@@ -91,6 +91,11 @@
       "command": "Listening to the narration, watching the corrected film",
       "result": "not_run",
       "notes": "The owner's gate (F6); this loop opened no audio or video file."
+    },
+    {
+      "command": "GitHub Actions on 7b3a5f2: CI run 50820690781, Pages run 50820690884; then node scripts/check-live.mjs https://sonixz.github.io/rattle-lab/",
+      "result": "passed",
+      "notes": "CI success (checks and gitleaks), Pages success; 36 live URLs, 0 not 200; devlog/loop-007.html served."
     }
   ],
   "blockers": [
