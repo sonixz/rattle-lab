@@ -1,0 +1,13 @@
+{
+  "schema": "rattle-lab.episode-lab/1",
+  "episode": 4,
+  "title": "An external decision engine behind a stable, fail-closed contract",
+  "area": "media",
+  "status": "draft",
+  "test": ["python3", "-I", "-m", "unittest", "discover", "-s", "tests", "-v"],
+  "requires": ["python3"],
+  "network": false,
+  "timeoutSeconds": 180,
+  "uses": ["experiments/ep02-file-authz/python/authz.py", "experiments/ep02-file-authz/vectors"],
+  "evidence": "evidence/ep04/"
+}

@@ -1,0 +1,153 @@
+{
+  "schema": "rattle-lab.ep05.adapter-mutations/1",
+  "baseline": {
+    "exit": 0,
+    "failed": [],
+    "summary": "OK",
+    "seconds": 11.5
+  },
+  "mutants": [
+    {
+      "exit": 1,
+      "failed": [
+        "test_hostile_engine.HostileEngine.test_every_attack_is_denied_with_its_reason.test_every_attack_is_denied_with_its_reason"
+      ],
+      "summary": "FAILED (failures=2)",
+      "seconds": 11.7,
+      "id": "A01",
+      "what": "duplicate JSON keys accepted (last one wins)",
+      "killed": true
+    },
+    {
+      "exit": 1,
+      "failed": [
+        "test_hostile_engine.HostileEngine.test_every_attack_is_denied_with_its_reason.test_every_attack_is_denied_with_its_reason",
+        "test_output_fuzz.OutputFuzz.test_mutations_never_forge_an_allow.test_mutations_never_forge_an_allow"
+      ],
+      "summary": "FAILED (failures=4)",
+      "seconds": 12.9,
+      "id": "A02",
+      "what": "response id not checked",
+      "killed": true
+    },
+    {
+      "exit": 1,
+      "failed": [
+        "test_hostile_engine.HostileEngine.test_every_attack_is_denied_with_its_reason.test_every_attack_is_denied_with_its_reason",
+        "test_output_fuzz.OutputFuzz.test_mutations_never_forge_an_allow.test_mutations_never_forge_an_allow"
+      ],
+      "summary": "FAILED (failures=3)",
+      "seconds": 13.4,
+      "id": "A03",
+      "what": "engine identity not checked",
+      "killed": true
+    },
+    {
+      "exit": 1,
+      "failed": [
+        "test_hostile_engine.HostileEngine.test_every_attack_is_denied_with_its_reason.test_every_attack_is_denied_with_its_reason"
+      ],
+      "summary": "FAILED (failures=3)",
+      "seconds": 12.0,
+      "id": "A04",
+      "what": "exit status ignored",
+      "killed": true
+    },
+    {
+      "exit": 1,
+      "failed": [
+        "test_hostile_engine.HostileEngine.test_every_attack_is_denied_with_its_reason.test_every_attack_is_denied_with_its_reason",
+        "test_output_fuzz.OutputFuzz.test_mutations_never_forge_an_allow.test_mutations_never_forge_an_allow"
+      ],
+      "summary": "FAILED (failures=8)",
+      "seconds": 11.3,
+      "id": "A05",
+      "what": "an allow may cite any reason",
+      "killed": true
+    },
+    {
+      "exit": 1,
+      "failed": [
+        "test_hostile_engine.HostileEngine.test_every_attack_is_denied_with_its_reason.test_every_attack_is_denied_with_its_reason",
+        "test_output_fuzz.OutputFuzz.test_mutations_never_forge_an_allow.test_mutations_never_forge_an_allow"
+      ],
+      "summary": "FAILED (failures=2)",
+      "seconds": 11.7,
+      "id": "A06",
+      "what": "several lines accepted",
+      "killed": true
+    },
+    {
+      "exit": 1,
+      "failed": [
+        "test_hostile_engine.Isolation.test_environment_is_not_inherited.test_environment_is_not_inherited"
+      ],
+      "summary": "FAILED (failures=1)",
+      "seconds": 11.6,
+      "id": "A07",
+      "what": "engine inherits the caller's environment",
+      "killed": true
+    },
+    {
+      "exit": 1,
+      "failed": [
+        "test_hostile_engine.Isolation.test_no_process_survives_a_timeout.test_no_process_survives_a_timeout"
+      ],
+      "summary": "FAILED (failures=1)",
+      "seconds": 11.3,
+      "id": "A08",
+      "what": "only the engine is killed, not its process group",
+      "killed": true
+    },
+    {
+      "exit": 1,
+      "failed": [
+        "test_findings.Findings.test_f3_ep02_alone_accepts_control_characters_the_adapter_refuses.test_f3_ep02_alone_accepts_control_characters_the_adapter_refuses",
+        "test_hostile_requests.HostileRequests.test_vectors.test_vectors"
+      ],
+      "summary": "FAILED (failures=4)",
+      "seconds": 11.4,
+      "id": "A09",
+      "what": "control characters passed to the engine",
+      "killed": true
+    },
+    {
+      "exit": 1,
+      "failed": [
+        "test_hostile_requests.HostileRequests.test_vectors.test_vectors"
+      ],
+      "summary": "FAILED (failures=1)",
+      "seconds": 11.8,
+      "id": "A10",
+      "what": "wildcard principal passed to the engine",
+      "killed": true
+    },
+    {
+      "exit": 1,
+      "failed": [
+        "test_hostile_engine.HostileEngine.test_every_attack_is_denied_with_its_reason.test_every_attack_is_denied_with_its_reason"
+      ],
+      "summary": "FAILED (failures=1)",
+      "seconds": 13.4,
+      "id": "A11",
+      "what": "no limit on output size",
+      "killed": true
+    },
+    {
+      "exit": 0,
+      "failed": [],
+      "summary": "OK",
+      "seconds": 11.1,
+      "id": "A12",
+      "what": "NaN and Infinity accepted",
+      "killed": false,
+      "equivalent": "every field is type-checked (str, bool, object), so a NaN or Infinity is refused there anyway; the explicit check is defence in depth"
+    }
+  ],
+  "baseline_passed": true,
+  "killed": 11,
+  "total": 11,
+  "equivalent": [
+    "A12"
+  ]
+}
