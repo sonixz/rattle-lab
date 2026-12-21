@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Loop 009
+
+- Changed the public site (preview, not deployed): main navigation and footer are Home, Episodes and Blog on every page; new `episodes.html` with the five episodes and a plain status; Home rewritten to purpose; the blog index gathers articles and the experiment records; internal pages keep their URLs and are linked from About.
+- Added `docs/contracts/episode-labs.md`, `scripts/check-episode-labs.mjs` and its unit tests; CI runs every episode lab in one step.
+- Added `docs/handoffs/2026-12-21-ep02-deck.md` for Fable and editorial. Decisions D34 (confirmed) and D35 (proposed).
+
 ### Loop 008
 
 - Added `experiments/ep02-file-authz/`: one file authorization engine in Python and Rust (no dependencies), shared policy, 32 cases and 6 invalid policies, a tool for the differential run and three mutations, and an AnTT model of the decision rule with three proofs.

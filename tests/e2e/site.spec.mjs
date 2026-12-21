@@ -29,6 +29,7 @@ const PAGES = [
   "devlog/loop-006a.html",
   "devlog/loop-007.html",
   "devlog/loop-008.html",
+  "devlog/loop-009.html",
   "404.html",
 ];
 

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loop 009 — A simpler site · Rattle Lab</title>
+    <meta
+      name="description"
+      content="Rattle Lab Loop 009: the public site reduced to Home, Episodes and Blog, a handoff for episode 2's deck, and one contract for the episode labs built in parallel."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f4ec;
+        --fg: #142033;
+        --muted: #5b6678;
+        --accent: #a3410b;
+        --card: #ffffff;
+        --line: #d8d1bf;
+        --ok: #0d6b63;
+        --okbg: #d5f1ec;
+        --nr: #8a4b00;
+        --nrbg: #fff1c9;
+        --focus: #1d5fd1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1422;
+          --fg: #ebeef5;
+          --muted: #9aa5bb;
+          --accent: #ffb35c;
+          --card: #152036;
+          --line: #2a3750;
+          --ok: #6fe0d0;
+          --okbg: #0e3532;
+          --nr: #ffd27a;
+          --nrbg: #3a2e0c;
+          --focus: #8fb6ff;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          17px/1.65 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 36px 18px 80px;
+      }
+      h1,
+      h2 {
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 40px);
+        margin: 0 0 6px;
+      }
+      h2 {
+        font-size: 23px;
+        margin: 38px 0 10px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 6px;
+      }
+      a {
+        color: var(--fg);
+        text-decoration-color: var(--accent);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .lead {
+        color: var(--muted);
+        margin-top: 0;
+      }
+      .eyebrow {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 8px;
+      }
+      blockquote {
+        margin: 12px 0;
+        padding: 10px 16px;
+        border-left: 4px solid var(--accent);
+        background: var(--card);
+        border-radius: 0 8px 8px 0;
+      }
+      code {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 14px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 0 4px;
+        overflow-wrap: anywhere;
+      }
+      figure {
+        margin: 20px 0;
+      }
+      figure img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        display: block;
+      }
+      figure.phone img {
+        max-width: 300px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      figcaption {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 6px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+      }
+      td,
+      th {
+        border-bottom: 1px solid var(--line);
+        padding: 7px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .ok,
+      .bad,
+      .nr {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 1px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .ok {
+        color: var(--ok);
+        background: var(--okbg);
+      }
+      .bad {
+        color: #8a1c1c;
+        background: #fbe7e7;
+      }
+      .nr {
+        color: var(--nr);
+        background: var(--nrbg);
+      }
+      .nav {
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .entry {
+        display: block;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin: 16px 0;
+        color: inherit;
+        text-decoration: none;
+      }
+      .entry:hover {
+        border-color: var(--accent);
+      }
+      .entry small {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="nav"><a href="index.html">← Devlog</a> · <a href="../index.html">Rattle Lab</a></p>
+      <p class="eyebrow">Loop 009 · 2026-12-21</p>
+      <h1>A simpler site</h1>
+      <p class="lead">
+        The owner found the site hard to follow. It now has three ways in, and the lab's working
+        notes, like this page, stay one click away instead of in every menu.
+      </p>
+
+      <h2>Why</h2>
+      <p>The owner's words, quoted as said:</p>
+      <blockquote>
+        Owner feedback: public site is hard to follow, too many internal notes. Simplify public
+        navigation to Home (purpose), Episodes (clear roadmap/status), Blog/Experiments (curated
+        articles). Keep internal devlogs, decisions and reports in repo, remove from prominent
+        public navigation, preserve existing files/links. Coordinate with Fable for EP02 deck first;
+        share Loop008 evidence paths with editorial. No paid host, audio or video. Prepare local
+        preview before deploying redesign.
+      </blockquote>
+      <p>
+        Then, the same day, in French: episode 3 to design, episodes 4 and 5 to media, Fable and
+        editorial on episode 2 in parallel; the integrator coordinates contracts and integration.
+      </p>
+
+      <h2>What we did</h2>
+      <ul>
+        <li>
+          Wrote a handoff for Fable and editorial: every path of episode 2's evidence, the numbers
+          the slides may quote, and the line they must keep between a proof of a model in AnTT and a
+          Rattle program, which was never built.
+        </li>
+        <li>
+          Cut the main navigation to Home, Episodes and Blog on every page, and the footer to the
+          same plus three reference links. The devlog, the loop roadmap, the evidence board and the
+          first pilot plan keep their addresses and are linked from About.
+        </li>
+        <li>Added an Episodes page: five episodes, one plain status each, none published.</li>
+        <li>
+          Wrote one contract for the episode labs that design and media are building, with a checker
+          that runs them all in a single CI step, one after the other.
+        </li>
+      </ul>
+
+      <h2>What we measured</h2>
+      <section
+        class="table-wrap"
+        tabindex="0"
+        aria-label="Checks run in Loop 009 (scrolls sideways)"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Check</th>
+              <th scope="col">Result</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>npm run check</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>
+                New browser tests: the same three links on every page, five episodes, kept pages
+                reachable.
+              </td>
+            </tr>
+            <tr>
+              <td><code>episode lab contract</code></td>
+              <td><span class="ok">passed</span></td>
+              <td>15 unit tests; on GitHub, CI runs the new step.</td>
+            </tr>
+            <tr>
+              <td><code>deploy of the new site</code></td>
+              <td><span class="nr">not run</span></td>
+              <td>Waits for the owner to see the local preview.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <h2>Tried in a browser</h2>
+      <p>
+        In Chromium, on a desktop window and a 390-pixel phone: the home page shows its question,
+        three doors and a short list of what is proven; the Episodes page reads top to bottom
+        without sideways scrolling; the blog leads to the lab note and to every experiment record.
+      </p>
+
+      <h2>What we learned</h2>
+      <ul>
+        <li>
+          Both studio sessions reused episode 2's engine on their own; neither folder had a manifest
+          yet, so the contract came just in time.
+        </li>
+        <li>
+          On phones the menu hides the links, so a test that counts them must read the page, not
+          what is on screen.
+        </li>
+      </ul>
+
+      <p class="nav">
+        Mission: <code>loops/009-mission.md</code> · Report: <code>loops/009-report.json</code>
+      </p>
+    </main>
+  </body>
+</html>

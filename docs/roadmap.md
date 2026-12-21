@@ -15,12 +15,13 @@ flowchart LR
   l2e --> l2f["Loop 006a: integration rerun on narration, deck and fact check"]
   l2f --> l2g["Loop 007: audit, episode 2 roadmap, blockers register, blog plan"]
   l2g --> l2h["Loop 008: EP02 experiment in Python, Rust and AnTT; blog"]
-  l2h --> l3["Next: first Rattle build, needs 32 GiB host"]
+  l2h --> l2i["Loop 009: simpler site, episode lab contract"]
+  l2i --> l3["Next: first Rattle build, needs 32 GiB host"]
   l3 --> l4["Later loops: labs 01 to 05 checked"]
   l4 --> l5["Later: labs 06 to 09"]
 ```
 
-_Scope: the next loops as proposed after Loop 002. Last reviewed: 2026-12-21._ Loops 001 to 008 are delivered and wait for the owner's acceptance. Studio work (design, editorial, media) runs in parallel on its own branches; see [integration](integration.md). Loop 003 is blocked until a host passes the preflight and the owner approves a multi-hour bootstrap. Order after Loop 003 may change with what the first build teaches.
+_Scope: the next loops as proposed after Loop 002. Last reviewed: 2026-12-21._ Loops 001 to 009 are delivered and wait for the owner's acceptance. Studio work (design, editorial, media) runs in parallel on its own branches; see [integration](integration.md). Loop 003 is blocked until a host passes the preflight and the owner approves a multi-hour bootstrap. Order after Loop 003 may change with what the first build teaches.
 
 | Loop  | Goal                                                                                                                          | Status                     | Depends on                                   |
 | ----- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------- | -------------------------------------------- |
@@ -33,6 +34,7 @@ _Scope: the next loops as proposed after Loop 002. Last reviewed: 2026-12-21._ L
 | 006a  | Integration rerun after narration, cinematic deck and fact check; factual and merge blockers                                  | delivered, awaiting review | —                                            |
 | 007   | Audit of branches and deliverables; episode 2 roadmap; blockers register; Pages and blog plan                                 | delivered, awaiting review | —                                            |
 | 008   | EP02 experiment: one engine in Python and Rust, same tests and mutations; AnTT proof of a model; Rattle toolchain audit; blog | delivered, awaiting review | —                                            |
+| 009   | Simpler public site (preview), EP02 deck handoff, episode lab contract                                                        | delivered, awaiting review | —                                            |
 | next  | Bootstrap the Rattle compiler on an adequate host; compile lab 01; record the verdict                                         | blocked                    | a host per [build options](build-options.md) |
 | next  | Episodes pilot: episode 1 through the three owner gates; nothing published                                                    | planned                    | [narration gates](narration-production.md)   |
 | later | Labs 01–05 as working crates, each build accepted by the checker and recorded                                                 | planned                    | the Rattle build                             |

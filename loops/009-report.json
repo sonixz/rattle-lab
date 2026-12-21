@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "loop0.report/1",
+  "projectId": "rattle-lab",
+  "loopId": "loop-009",
+  "summary": "Owner feedback: the public site was hard to follow. On branch integrator/loop-009-site-redesign (not deployed, local preview), every page's main navigation is now Home, Episodes, Blog and the footer the same plus three reference links; a new Episodes page lists five episodes with one plain status each, none published; Home is rewritten to its purpose with three doors (Episodes, Blog, Code) and a short proven/not-yet list; the blog index gathers articles and links the experiment records. Devlog, loop roadmap, evidence board and the first pilot plan keep their files and URLs and are linked from About. On main: a handoff for Fable's EP02 deck and editorial with every Loop 008 evidence path, the numbers the deck may quote and the line between AnTT's proof of a model (measured) and a Rattle executable (not run); and, after the owner gave EP03 to design and EP04/05 to media, an episode lab contract (labs/epNN-*/lab.json) with a checker and sequential runner, 15 unit tests and one CI step, so branches never edit the workflow. CI and Pages green on main (e5acfc3).",
+  "delivered": [
+    "docs/handoffs/2026-12-21-ep02-deck.md (main, 887cbe7)",
+    "docs/contracts/episode-labs.md, scripts/check-episode-labs.mjs, scripts/lib/episode-labs.mjs, tests/unit/episode-labs.test.mjs, CI step (main, e5acfc3)",
+    "Site redesign on branch integrator/loop-009-site-redesign: navigation and footer on all pages, public/episodes.html, new Home, Blog index, About links, browser tests, CLAUDE.md convention",
+    "Loop records: mission, report, devlog/loop-009.html, STATUS, CHANGELOG, DECISIONS D34-D35, roadmap"
+  ],
+  "changedFiles": [
+    ".github/workflows/ci.yml",
+    "ARCHITECTURE.md",
+    "CHANGELOG.md",
+    "CLAUDE.md",
+    "DECISIONS.md",
+    "STATUS.md",
+    "devlog/index.html",
+    "devlog/loop-009.html",
+    "docs/contracts/episode-labs.md",
+    "docs/handoffs/2026-12-21-ep02-deck.md",
+    "docs/roadmap.md",
+    "loops/009-mission.md",
+    "loops/009-report.json",
+    "package.json",
+    "public/404.html",
+    "public/about.html",
+    "public/blog/2026-12-21-one-rule-three-checks.html",
+    "public/blog/index.html",
+    "public/concepts.html",
+    "public/episodes.html",
+    "public/evidence.html",
+    "public/experiments.html",
+    "public/index.html",
+    "public/learn.html",
+    "public/research.html",
+    "public/roadmap.html",
+    "public/watch.html",
+    "scripts/check-episode-labs.mjs",
+    "scripts/lib/episode-labs.mjs",
+    "tests/e2e/site.spec.mjs",
+    "tests/unit/episode-labs.test.mjs"
+  ],
+  "decisions": [
+    "Confirmed by the owner: public navigation Home, Episodes, Blog; internal records off the navigation, files and URLs kept (D34, supersedes D30).",
+    "Confirmed by the owner: the redesign is previewed locally before deploy.",
+    "Proposed: episode lab contract with one CI step for all labs (D35).",
+    "Taken in the loop: episode 1 is shown 'in review' and episodes 3-5 'started' with working titles, since editorial no longer counts the episode 1 approvals and no episode 3-5 text exists."
+  ],
+  "tests": [
+    {
+      "command": "npm run check (branch integrator/loop-009-site-redesign, Node 24)",
+      "result": "passed",
+      "notes": "format, lint, typecheck, 46 unit tests, 816 links, 72 e2e passed (incl. same three-link navigation on every page, Episodes page, kept pages reachable from About), 2 skipped."
+    },
+    {
+      "command": "First runs of the new browser tests",
+      "result": "failed",
+      "notes": "On phones the menu hides the links, and 'Devlog' matched two links on About; fixed by reading #site-nav links and exact names, then passed."
+    },
+    {
+      "command": "Playwright Chromium screenshots, desktop 1280 and phone 390: index, episodes, blog/index",
+      "result": "passed",
+      "notes": "Read by the integrator: purpose, three doors and ledger visible; Episodes page readable on the phone, no sideways scroll."
+    },
+    {
+      "command": "curl http://127.0.0.1:4174/episodes.html (local preview served from a copy of _site)",
+      "result": "passed",
+      "notes": "200."
+    },
+    {
+      "command": "node scripts/check-episode-labs.mjs --run on main; node --test tests/unit/episode-labs.test.mjs",
+      "result": "passed",
+      "notes": "0 labs on main; 15 unit tests pass (conforming lab, 11 broken rules, bad README and folder name, runner pass and fail)."
+    },
+    {
+      "command": "node scripts/check-episode-labs.mjs --root <design and media worktrees> (contract only, read-only)",
+      "result": "failed",
+      "notes": "Expected: ep03-mcp, ep04-integration and ep05-adversarial have no lab.json or README yet; recorded for the handoff, nothing changed in their worktrees."
+    },
+    {
+      "command": "GitHub Actions on e5acfc3: CI 50841270381 and Pages 50841270474",
+      "result": "passed",
+      "notes": "New 'Episode labs' step ran (0 labs)."
+    },
+    {
+      "command": "gitleaks dir and git; privacy grep",
+      "result": "passed",
+      "notes": "No leaks; only the dry-run script's generic pattern."
+    },
+    {
+      "command": "Deploy of the redesign (merge to main) and node scripts/check-live.mjs",
+      "result": "not_run",
+      "notes": "Waits for the owner to see the local preview."
+    }
+  ],
+  "blockers": [
+    "The redesign deploy waits for the owner's look at the preview.",
+    "P5: design's episode-01.html and watch.html edits will conflict with the new header and footer; resolved at merge.",
+    "D26-D30 (D30 superseded by D34), D32, D35 wait for the owner."
+  ],
+  "remainingWork": [
+    "Merge the redesign after the owner's go; run check-live.",
+    "Take episode 2-5 sentences for the Episodes page from editorial's approved text.",
+    "Model path checks (M2, M3) in AnTT.",
+    "Dry-run the studio branches once their labs carry lab.json."
+  ],
+  "recommendedNextSteps": [
+    "Owner: look at the preview and say whether to deploy.",
+    "Design and media: add lab.json and README to their labs per docs/contracts/episode-labs.md.",
+    "Integrator: AnTT model of path checks, then dry-run of the episode branches."
+  ],
+  "reportedAt": "2026-12-21T16:15:00Z",
+  "submittedBy": "Claude Code (Claude Opus 5.5)",
+  "cost": {
+    "durationSeconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "usd": null
+  }
+}
