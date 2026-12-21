@@ -1,0 +1,11 @@
+$ python3 f1_probe.py <merged>/labs/ep03-mcp <ext4 temp dir>
+/projects/alpha/plan.md		{"content": [{"type": "text", "text": "{\"decision\": {\"action\": \"read\", \"effect\": \"deny\", \"engineAction\": \"read\", \"path\": \"/projects/alpha/plan.md\", \"principal\": \"bob\", \"reason\": \"deny-rule:6\"}, 
+/projects/ALPHA/plan.md		{"content": [{"type": "text", "text": "{\"decision\": {\"action\": \"read\", \"effect\": \"allow\", \"engineAction\": \"read\", \"path\": \"/projects/ALPHA/plan.md\", \"principal\": \"bob\", \"reason\": \"allow-rule:5\"}
+/projects/alpha./plan.md		{"content": [{"type": "text", "text": "{\"decision\": {\"action\": \"read\", \"effect\": \"allow\", \"engineAction\": \"read\", \"path\": \"/projects/alpha./plan.md\", \"principal\": \"bob\", \"reason\": \"allow-rule:5\"
+
+$ python3 f1_probe.py <merged>/labs/ep03-mcp <folder under /mnt/c (WSL drvfs)>
+/projects/alpha/plan.md		{"content": [{"type": "text", "text": "{\"decision\": {\"action\": \"read\", \"effect\": \"deny\", \"engineAction\": \"read\", \"path\": \"/projects/alpha/plan.md\", \"principal\": \"bob\", \"reason\": \"deny-rule:6\"}, 
+/projects/ALPHA/plan.md	CONTENT RETURNED	{"content": [{"type": "text", "text": "{\"content\": \"# Alpha plan\\n\\nFixture file for the EP03 MCP server tests.\\n\", \"decision\": {\"action\": \"read\", \"effect\": \"allow\", \"engineAction\": \"read\", \"path\":
+/projects/alpha./plan.md		{"content": [{"type": "text", "text": "{\"decision\": {\"action\": \"read\", \"effect\": \"allow\", \"engineAction\": \"read\", \"path\": \"/projects/alpha./plan.md\", \"principal\": \"bob\", \"reason\": \"allow-rule:5\"
+kernel 6.6.87.2-microsoft-standard-WSL2
+e2dd6e2 Merge branch 'am/rattle-lab-ep04-ep05' into HEAD

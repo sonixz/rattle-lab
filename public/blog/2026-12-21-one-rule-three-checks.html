@@ -54,6 +54,12 @@
           repository. The proof is about a model of the rule, not about the code. No Rattle program
           was compiled.
         </p>
+        <p>
+          <strong>Corrected 2026-12-21:</strong> an earlier version said Rattle "would prove the
+          program itself". Its proofs are about the compiled form, and the step from source to that
+          form is trusted; the limits below now say so. A limit found later, on case-insensitive
+          disks, was added.
+        </p>
 
         <h2 id="rule">The rule</h2>
         <p>
@@ -126,8 +132,18 @@
             checks, where two of the three mutations live.
           </li>
           <li>
-            Rattle would prove the program itself. Its compiler needs 32 GiB of memory to build, and
-            this host has 15.5, so no Rattle program was compiled.
+            Rattle would go further, but not all the way to the source. Its proofs are about MIR,
+            the compiler's intermediate form, and a verified backend carries them to the executable
+            for programs without foreign code; the front end that turns source into MIR is trusted,
+            not proved. Its compiler needs 32 GiB of memory to build, and this host has 15.5, so no
+            Rattle program was compiled.
+          </li>
+          <li>
+            The rule compares paths byte for byte. On a case-insensitive disk, such as a Windows
+            drive, <code>/projects/ALPHA</code> opens the same folder as
+            <code>/projects/alpha</code>, which a deny rule protects. A server that uses this rule
+            must check the exact name on disk. The lab's adversarial tests, still in progress, found
+            this.
           </li>
           <li>Times were recorded, but this is not a speed comparison.</li>
         </ul>
@@ -151,6 +167,12 @@
               href="https://github.com/sonixz/rattle-lab/blob/main/evidence/ep02/2026-12-21-rattle-toolchain-audit.md"
               >Rattle toolchain audit</a
             >
+          </li>
+          <li>
+            <a
+              href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/README.md"
+              >Rattle's README at the pinned revision</a
+            >: proofs are about MIR; the front end from source to MIR is trusted
           </li>
         </ul>
         <p><a href="index.html">All lab notes</a></p>

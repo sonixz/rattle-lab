@@ -9,6 +9,8 @@ All notable changes to this project are documented here. The format follows [Kee
 - Changed the public site (preview, not deployed): main navigation and footer are Home, Episodes and Blog on every page; new `episodes.html` with the five episodes and a plain status; Home rewritten to purpose; the blog index gathers articles and the experiment records; internal pages keep their URLs and are linked from About.
 - Added `docs/contracts/episode-labs.md`, `scripts/check-episode-labs.mjs` and its unit tests; CI runs every episode lab in one step.
 - Added `docs/handoffs/2026-12-21-ep02-deck.md` for Fable and editorial. Decisions D34 (confirmed) and D35 (proposed).
+- Published the redesign (owner's go, 2026-12-21). Fixed the lab note: Rattle's proofs are about MIR with a trusted front end, not about the source; added the case-aliasing limit.
+- Added the integration dry-run of EP03 to EP05, the F1 probe and its evidence (EP03's server reads a denied file on a case-insensitive drive), contract v1.1 (path identity), blocker S1, and `docs/handoffs/2026-12-21-integration-ep03-05.md`.
 
 ### Loop 008
 

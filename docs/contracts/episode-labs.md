@@ -1,6 +1,6 @@
 # Contract · episode labs (`labs/epNN-<name>/`)
 
-> Version 1 · 2026-12-21 · loop 009 · Owner: the integrator. For every area that builds an episode's code: design (`labs/ep03-mcp/`), media (`labs/ep04-integration/`, `labs/ep05-adversarial/`), and any later one. Checked by `node scripts/check-episode-labs.mjs`; tested by `tests/unit/episode-labs.test.mjs`.
+> Version 1.1 (path identity added) · 2026-12-21 · loop 009 · Owner: the integrator. For every area that builds an episode's code: design (`labs/ep03-mcp/`), media (`labs/ep04-integration/`, `labs/ep05-adversarial/`), and any later one. Checked by `node scripts/check-episode-labs.mjs`; tested by `tests/unit/episode-labs.test.mjs`.
 
 ## Why
 
@@ -52,6 +52,10 @@ The curriculum labs (`labs/00-toolchain/` … `labs/09-agent-experiment/`) are n
 - **Read, do not copy,** `experiments/ep02-file-authz/vectors/` (policy, 32 cases, 6 invalid policies) and the engine in `experiments/ep02-file-authz/python/authz.py`. List them in `uses`. If a lab needs its own cases, put them in its own folder with a new name; never edit EP02's files from an episode branch.
 - **Engine line format:** one request per case, answered as `id<TAB>decision<TAB>reason`, where `decision` is `allow` or `deny` and `reason` is `allow-rule:N`, `deny-rule:N`, `no-matching-rule`, `invalid-path` or `invalid-action`. Anything else is a fault, and a fault denies (fail closed).
 - **An optional SDK** (for example an MCP SDK for an interoperability check) is allowed only outside the CI test: a separate command named in the README, run in a throw-away environment, its result recorded in `evidence/`. The `test` command must pass without it.
+
+## Path identity (F1)
+
+A lab that turns an allowed path into a file operation must operate on **exactly** the object the decision named. On a case-insensitive or normalising file system (a Windows drive under WSL, macOS by default), `/projects/ALPHA` reaches the folder that a deny rule for `/projects/alpha` protects. Each lab that touches files must either check that every opened name is byte-identical to the requested segment (and refuse trailing dots and spaces), or refuse to start on a file system that is not case-sensitive. Measured on EP03's server on 2026-12-21: [evidence](../../evidence/integration/2026-12-21-f1-ep03-case-aliasing.md). CI runs on ext4 and cannot see this; the integrator runs [the probe](../../evidence/integration/2026-12-21-f1-probe/f1_probe.py) under `/mnt/c` before merging such a lab.
 
 ## What the integrator does at merge
 

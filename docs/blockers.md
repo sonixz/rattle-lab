@@ -8,6 +8,12 @@
 - **Episode 2:** the experiment is measured (loop 008). The Rattle part has an AnTT proof of a model but no Rattle run (E1, E7); the pilot slot is still to confirm (E4).
 - **Site and blog:** a blog exists since loop 008, under the owner's authorization to publish code, blog and site after the secret checks; video stays out (P4).
 
+## Security
+
+| #   | Blocker                                                                                                                                   | State                           | Evidence                                                                | Who unblocks                      |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- | ----------------------------------------------------------------------- | --------------------------------- |
+| S1  | Security: on a Windows drive, EP03's MCP server reads a file the policy denies by case aliasing (`/projects/ALPHA`), found by media as F1 | **open**, blocks the EP03 merge | [evidence](../evidence/integration/2026-12-21-f1-ep03-case-aliasing.md) | design (`am/rattle-lab-ep03-mcp`) |
+
 ## Episode 1 · factual
 
 | #   | Blocker                                                                                                  | State               | Evidence                                                                                                                                               | Who unblocks                     |
