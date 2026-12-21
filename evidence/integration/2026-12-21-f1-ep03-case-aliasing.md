@@ -12,6 +12,10 @@ The integration dry-run merged `main` (7f2621e), `am/rattle-lab-ep03-mcp` (7c1e3
 | `/projects/ALPHA/plan.md`  | allow (rule 5)     | allowed, no file | **allowed, and the file's content is returned** |
 | `/projects/alpha./plan.md` | allow (rule 5)     | allowed, no file | allowed, no content returned in this run        |
 
+## Windows-native baseline (before any fix)
+
+Run later the same day with Windows' own Python 3.13.14 (through `cmd.exe`, nothing installed), on a `git archive` copy of `am/rattle-lab-ep03-mcp` at 7c1e3de in an NTFS folder: the server **does not start** (`AttributeError: module 'os' has no attribute 'O_DIRECTORY'`; it relies on POSIX `O_DIRECTORY`, `O_NOFOLLOW` and `dir_fd`), so every call fails and nothing is read. Raw: [`windows-native.txt`](2026-12-21-f1-probe/windows-native.txt). Today, then, the exposure on a Windows machine is through WSL on a Windows drive, measured above. A fix must hold on both: the drvfs probe must return no content, and on native Windows the server must either run with the same exact-name checks or refuse to start with a clear message.
+
 ## What it means
 
 - The EP02 rule is right about the strings it is given; the hole is between the decision and the file system. A server must open exactly the object the decision named.

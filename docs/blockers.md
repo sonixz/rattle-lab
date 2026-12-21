@@ -10,9 +10,9 @@
 
 ## Security
 
-| #   | Blocker                                                                                                                                   | State                           | Evidence                                                                | Who unblocks                      |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- | ----------------------------------------------------------------------- | --------------------------------- |
-| S1  | Security: on a Windows drive, EP03's MCP server reads a file the policy denies by case aliasing (`/projects/ALPHA`), found by media as F1 | **open**, blocks the EP03 merge | [evidence](../evidence/integration/2026-12-21-f1-ep03-case-aliasing.md) | design (`am/rattle-lab-ep03-mcp`) |
+| #   | Blocker                                                                                                                                   | State                                                                                                                                                                     | Evidence                                                                | Who unblocks                      |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | --------------------------------- |
+| S1  | Security: on a Windows drive, EP03's MCP server reads a file the policy denies by case aliasing (`/projects/ALPHA`), found by media as F1 | **open**, blocks the EP03 merge until a fix and a retest on Windows: WSL on a Windows drive (content leaked) and native Windows Python (server does not start at 7c1e3de) | [evidence](../evidence/integration/2026-12-21-f1-ep03-case-aliasing.md) | design (`am/rattle-lab-ep03-mcp`) |
 
 ## Episode 1 · factual
 

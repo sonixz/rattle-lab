@@ -1,0 +1,9 @@
+$ python f1_probe.py tree\labs\ep03-mcp parent   (Windows-native Python 3.13.14 via cmd.exe; tree = git archive of am/rattle-lab-ep03-mcp at 7c1e3de, on an NTFS folder)
+/projects/alpha/plan.md		{"error": "the server closed its stdout"}
+/projects/ALPHA/plan.md		{"error": "the server closed its stdout"}
+/projects/alpha./plan.md		{"error": "the server closed its stdout"}
+
+$ python tree\labs\ep03-mcp\server\ep03_mcp_server.py   (last lines)
+    _DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | getattr(os, "O_CLOEXEC", 0)
+                               ^^^^^^^^^^^^^^
+AttributeError: module 'os' has no attribute 'O_DIRECTORY'
